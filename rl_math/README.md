@@ -358,3 +358,34 @@ apply outer `gamma**t` from episode start and average whole episode sums.
 GAE itself computes targets only, with no normalization or parameter updates.
 Partial rollout actor weighting and comparisons across lambda settings are
 separate work.
+
+The notebook's **Compare critic error and GAE** section reads the
+[selected critic-error report](figures/gridworld/critic_error/README.md).
+It compares exact, separately learned, and deliberately perturbed critics at
+lambda=(0,.5,.95,1), with n=2 and same-table MC-baseline controls. The task now
+has horizon 3 so n=2 differs from a completed return. All methods use the same
+128 independent batches of 8 episodes; the single learned table stays frozen.
+The figure reports signed bias with exact conditional means, all-coordinate
+variance/MSE, and approximate pointwise paired bootstrap intervals. Results
+are conditional on one fit and do not imply a universal variance ordering.
+
+Collect a pilot, then the declared experiment, and replay from raw data using
+new output directories (from this checkout's `rl_math`):
+
+```bash
+uv sync --locked
+uv run --locked python -m gridworld.critic_probe run --pilot --output-dir runs/critic-pilot-review --device cuda
+uv run --locked python -m gridworld.critic_probe run --output-dir runs/critic-review --device cuda
+uv run --locked python -m gridworld.critic_probe report runs/critic-review/probe.json --output-dir runs/critic-replay-review
+cmp runs/critic-review/summary.json runs/critic-replay-review/summary.json
+cmp runs/critic-review/metrics.png runs/critic-replay-review/metrics.png
+```
+
+Raw vectors, settings, critics, exact expectations and runtimes are retained in
+`probe.json`; `report` needs no collection, fitting, exact-model evaluation or
+GPU. `collect_gradient_batches(..., gae_lambdas=..., n_steps=...)` adds these
+estimators to the shared probe. Empty settings retain its original methods.
+The notebook uses each checkout's own files: after switching review branches,
+launch Jupyter from the new worktree's `rl_math`, open a fresh notebook tab,
+restart the Python 3 (ipykernel) kernel and Run All Cells. A notebook/server
+still open in an older worktree will continue to show that older file.
