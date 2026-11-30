@@ -111,13 +111,17 @@ def summarize(root):
                                          'critic_updates':r['critic_updates'],'evaluation_interactions':r['evaluation_interactions'],
                                          'unupdated_transitions':r['unupdated_transitions'],
                                          'gradient_clip_fraction':float(np.mean([u['gradient_norm']>r['config']['max_grad_norm'] for u in r['updates']])) if r['updates'] else None,
+                                         'zero_gradient_norm_fraction':float(np.mean([u['gradient_norm']==0 for u in r['updates']])) if r['updates'] else None,
+                                         'maximum_original_episode_time':max((u.get('end_t',0) for u in r['updates']),default=0) if mode in ('td','n_step','gae') else None,
                                          'runtime_seconds':r['runtime_seconds']} for r in runs]}
     result['versions']=runs[0]['versions']
     result['architecture']=runs[0]['architecture']
     result['interpretation']={
         'returns':'stochastic capped500 evaluation mean per seed; ribbon=one sample SD across5 seeds, not CI',
         'gradients':'preclip actor gradient-norm median/IQR across updates and seeds in each interaction bin',
+        'gradient_plot_floor':1e-12,
         'gradient_limit':'changing-policy magnitude variability, NOT frozen-policy vector variance or bias; update normalizations/frequencies differ',
+        'numerics':'outer gamma**original_episode_time decays within long uncapped episodes; float32 weights/norms can underflow. Recorded norm zero need not mean an exact mathematical zero gradient.',
         'ceiling':'CartPole500 cap can hide differences; no requirement that all methods solve',
         'budget':'exact equal training interactions; evaluation counted separately; incomplete MC batches preserved and not updated',
         'scope':'one modest predeclared protocol; no post-hoc retuning, universal ordering or significance claim'}
@@ -128,27 +132,29 @@ def figures(summary):
     import matplotlib.pyplot as plt
     learning,ax=plt.subplots(figsize=(9,5),layout='constrained')
     gradients,gax=plt.subplots(figsize=(9,5),layout='constrained')
+    gradients.get_layout_engine().set(rect=(0,.035,1,.965))
     seeds,saxes=plt.subplots(2,3,figsize=(12,7),sharex=True,sharey=True,layout='constrained')
     for panel,(mode,data) in enumerate(summary['methods'].items()):
         label,color=METHODS[mode];x=np.asarray(data['times']);mean=np.asarray(data['mean']);sd=np.asarray(data['seed_standard_deviation'])
         ax.plot(x,mean,color=color,label=label);ax.fill_between(x,mean-sd,mean+sd,color=color,alpha=.1)
         norms=data['gradient_norms'];gx=[d['interactions'] for d in norms]
-        # Zero norms are retained in JSON and displayed at a declared plotting floor.
+        # All raw values stay in JSON; zeros/tiny positives share a display floor.
         floor=lambda value: np.nan if value is None else max(1e-12,value)
         gax.plot(gx,[floor(d['median']) for d in norms],color=color,label=label)
         gax.fill_between(gx,[floor(d['q25']) for d in norms],[floor(d['q75']) for d in norms],color=color,alpha=.1)
         sa=saxes.flat[panel]
         for seed,row in zip(summary['protocol']['seeds'],data['seed_returns']):sa.plot(x,row,alpha=.5,label=f'seed{seed}')
-        sa.plot(x,mean,color='black',linewidth=2);sa.set_title(label);sa.set_ylim(0,510)
+        sa.plot(x,mean,color='black',linewidth=2,label='Mean');sa.set_title(label);sa.set_ylim(0,510)
     ax.axhline(500,color='.5',linestyle=':',label='Evaluation cap 500')
     ax.set(xlabel='Training interactions (evaluation extra)',ylabel='Capped evaluation return',title='CartPole: fixed architecture and 100,000 interactions per seed\nFive seeds; mean ± one seed SD, not a confidence interval')
     ax.legend(ncol=2,fontsize=9);ax.grid(alpha=.15)
     gax.set(xlabel='Training interactions',ylabel='Pre-clipping actor gradient L2 norm (log)',
             title='Gradient-magnitude variability while policies change\nMedian/IQR of update norms; not frozen-policy vector variance')
     gax.set_yscale('log');gax.legend(ncol=2,fontsize=9);gax.grid(alpha=.15)
-    gradients.text(.5,.005,'Zero norms displayed at 1e-12; raw zeros retained. Episode/segment sums and update counts differ.',ha='center',fontsize=8)
+    gradients.text(.5,.005,'Norms < 1e-12 displayed at floor; raw values retained. Episode/segment sums and update counts differ.',ha='center',fontsize=8)
     for sa in saxes.flat:sa.grid(alpha=.15);sa.set_xlabel('Training interactions');sa.set_ylabel('Capped return')
     seeds.suptitle('Individual seed trajectories; black = mean (cap 500)',fontsize=13)
+    seeds.legend(*saxes.flat[0].get_legend_handles_labels(),loc='outside lower center',ncol=6,fontsize=9)
     return {'learning.png':learning,'gradient_norms.png':gradients,'seeds.png':seeds}
 
 
