@@ -71,6 +71,18 @@ its static figures work without the recordings. The ignored final review copy
 embeds the GIF outputs. On a fresh rerun, set `RLMATH_EMBED_RECORDINGS=1` only for
 a local ignored notebook copy.
 
+To rebuild that copy after regenerating `runs/visuals`, use a new output folder:
+
+```bash
+RLMATH_EMBED_RECORDINGS=1 uv run --locked jupyter nbconvert \
+  --to notebook --execute notebooks/02_cartpole.ipynb \
+  --output 02_cartpole.ipynb --output-dir runs/final-review-rebuilt \
+  --ExecutePreprocessor.kernel_name=python3 --ExecutePreprocessor.timeout=120
+```
+
+This executes examples and reads artifacts; it does not retrain. The source
+notebook remains unchanged. Keep the resulting recording-bearing copy ignored.
+
 ## Open the final output
 
 Launch Jupyter yourself so the login token is visible in your terminal. From the
