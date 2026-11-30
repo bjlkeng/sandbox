@@ -389,3 +389,46 @@ The notebook uses each checkout's own files: after switching review branches,
 launch Jupyter from the new worktree's `rl_math`, open a fresh notebook tab,
 restart the Python 3 (ipykernel) kernel and Run All Cells. A notebook/server
 still open in an older worktree will continue to show that older file.
+
+## CartPole neural primitives
+
+The worked [CartPole notebook](notebooks/02_cartpole.ipynb) begins with a synthetic
+four-coordinate observation: cart position/velocity, pole angle/angular velocity.
+Actions are 0=push left and 1=push right, following the
+[CartPole-v1 observation/action order](https://gymnasium.farama.org/environments/classic_control/cart_pole/).
+It evaluates two independent networks in `common/networks.py`:
+
+- `CategoricalMLPPolicy(observation_size, action_size)` implements `Policy` and
+  `nn.Module`. `actor(x)` returns raw action logits; `probabilities(x)` and stable
+  `log_probabilities(x)` retain their graphs. `distribution(x)` exposes PyTorch's
+  categorical `sample()`, `log_prob(actions)`, and `entropy()` operations. The
+  caller owns random seeding/draws; evaluation does not sample or update weights.
+- `ValueMLP(observation_size)` returns one unbounded scalar return prediction
+  per observation, with independent parameters. It preserves its critic graph;
+  actor algorithms still detach target values according to their own contracts.
+
+Both default to two 64-unit tanh hidden layers, float32, and CUDA when available.
+Observation/action dimensions and `hidden_sizes=` are configurable; empty hidden
+sizes select a linear model. `device="cpu"` and `dtype=torch.float64` support
+reference checks. Inputs are converted to the current model device/dtype, also
+after `.to(...)`; tensor input graphs remain intact. Shape `(D,)` gives actor
+logits `(A,)` and a scalar value; `(...,D)` gives `(...,A)` and `(...)`, preserving
+singleton batch dimensions. Parameters remain registered in `nn.Module` for
+future optimizers; the modules perform no updates.
+
+From the selected feature/review checkout's `rl_math` directory:
+
+```bash
+uv sync --locked
+uv run --locked python -m unittest discover -s tests -v
+uv run --locked jupyter lab notebooks/02_cartpole.ipynb
+```
+
+Use **Python 3 (ipykernel)**, restart the kernel and **Run All Cells**. The notebook
+requires CUDA, prints the resolved checkout path and versions, and runs from
+repository root, `rl_math`, or `notebooks`. A seeded default-network forward pass
+is followed by explicit tiny-network weights, hand calculations for probabilities
+(.25,.75), log-probabilities/entropy, a nonzero-state tanh calculation, and separate
+actor/value derivative checks. Its input is supplied directly; no Gymnasium
+installation, environment rollout, optimizer, or training is needed for this bead.
+The existing locked environment supplies all dependencies.
