@@ -1,0 +1,260 @@
+{
+  "selection": "seed0 every method; final checkpoint100000; recordings full_return/gae before+after on fixed first two evaluation seeds",
+  "fixed_inputs": {
+    "cart_position": 0.0,
+    "cart_velocity": 0.0
+  },
+  "device": "cuda",
+  "slices": {
+    "full_return": {
+      "checkpoint": "full_return/seed0/final.pt",
+      "train_interactions": 100000,
+      "angle_range": [
+        -0.209,
+        0.209
+      ],
+      "angular_velocity_range": [
+        -2.0,
+        2.0
+      ],
+      "grid_shape": [
+        81,
+        81
+      ]
+    },
+    "reward_to_go": {
+      "checkpoint": "reward_to_go/seed0/final.pt",
+      "train_interactions": 100000,
+      "angle_range": [
+        -0.209,
+        0.209
+      ],
+      "angular_velocity_range": [
+        -2.0,
+        2.0
+      ],
+      "grid_shape": [
+        81,
+        81
+      ]
+    },
+    "baseline": {
+      "checkpoint": "baseline/seed0/final.pt",
+      "train_interactions": 100000,
+      "angle_range": [
+        -0.209,
+        0.209
+      ],
+      "angular_velocity_range": [
+        -2.0,
+        2.0
+      ],
+      "grid_shape": [
+        81,
+        81
+      ]
+    },
+    "td": {
+      "checkpoint": "td/seed0/final.pt",
+      "train_interactions": 100000,
+      "angle_range": [
+        -0.209,
+        0.209
+      ],
+      "angular_velocity_range": [
+        -2.0,
+        2.0
+      ],
+      "grid_shape": [
+        81,
+        81
+      ]
+    },
+    "n_step": {
+      "checkpoint": "n_step/seed0/final.pt",
+      "train_interactions": 100000,
+      "angle_range": [
+        -0.209,
+        0.209
+      ],
+      "angular_velocity_range": [
+        -2.0,
+        2.0
+      ],
+      "grid_shape": [
+        81,
+        81
+      ]
+    },
+    "gae": {
+      "checkpoint": "gae/seed0/final.pt",
+      "train_interactions": 100000,
+      "angle_range": [
+        -0.209,
+        0.209
+      ],
+      "angular_velocity_range": [
+        -2.0,
+        2.0
+      ],
+      "grid_shape": [
+        81,
+        81
+      ]
+    }
+  },
+  "recordings": [
+    {
+      "file": "full_return-initial-env2000000000.gif",
+      "environment_seed": 2000000000,
+      "action_seed": 900000000,
+      "return": 43.0,
+      "length": 43,
+      "terminated": true,
+      "truncated": false,
+      "frame_count": 12,
+      "frame_stride": 4,
+      "duration_ms": 80,
+      "mode": "stochastic",
+      "method": "full_return",
+      "stage": "initial",
+      "checkpoint": "full_return/seed0/initial.pt",
+      "train_interactions": 0,
+      "saved_evaluation_matches": true
+    },
+    {
+      "file": "full_return-initial-env2000000001.gif",
+      "environment_seed": 2000000001,
+      "action_seed": 900000000,
+      "return": 36.0,
+      "length": 36,
+      "terminated": true,
+      "truncated": false,
+      "frame_count": 10,
+      "frame_stride": 4,
+      "duration_ms": 80,
+      "mode": "stochastic",
+      "method": "full_return",
+      "stage": "initial",
+      "checkpoint": "full_return/seed0/initial.pt",
+      "train_interactions": 0,
+      "saved_evaluation_matches": true
+    },
+    {
+      "file": "full_return-final-env2000000000.gif",
+      "environment_seed": 2000000000,
+      "action_seed": 900000000,
+      "return": 27.0,
+      "length": 27,
+      "terminated": true,
+      "truncated": false,
+      "frame_count": 8,
+      "frame_stride": 4,
+      "duration_ms": 80,
+      "mode": "stochastic",
+      "method": "full_return",
+      "stage": "final",
+      "checkpoint": "full_return/seed0/final.pt",
+      "train_interactions": 100000,
+      "saved_evaluation_matches": true
+    },
+    {
+      "file": "full_return-final-env2000000001.gif",
+      "environment_seed": 2000000001,
+      "action_seed": 900000000,
+      "return": 30.0,
+      "length": 30,
+      "terminated": true,
+      "truncated": false,
+      "frame_count": 9,
+      "frame_stride": 4,
+      "duration_ms": 80,
+      "mode": "stochastic",
+      "method": "full_return",
+      "stage": "final",
+      "checkpoint": "full_return/seed0/final.pt",
+      "train_interactions": 100000,
+      "saved_evaluation_matches": true
+    },
+    {
+      "file": "gae-initial-env2000000000.gif",
+      "environment_seed": 2000000000,
+      "action_seed": 900000000,
+      "return": 43.0,
+      "length": 43,
+      "terminated": true,
+      "truncated": false,
+      "frame_count": 12,
+      "frame_stride": 4,
+      "duration_ms": 80,
+      "mode": "stochastic",
+      "method": "gae",
+      "stage": "initial",
+      "checkpoint": "gae/seed0/initial.pt",
+      "train_interactions": 0,
+      "saved_evaluation_matches": true
+    },
+    {
+      "file": "gae-initial-env2000000001.gif",
+      "environment_seed": 2000000001,
+      "action_seed": 900000000,
+      "return": 36.0,
+      "length": 36,
+      "terminated": true,
+      "truncated": false,
+      "frame_count": 10,
+      "frame_stride": 4,
+      "duration_ms": 80,
+      "mode": "stochastic",
+      "method": "gae",
+      "stage": "initial",
+      "checkpoint": "gae/seed0/initial.pt",
+      "train_interactions": 0,
+      "saved_evaluation_matches": true
+    },
+    {
+      "file": "gae-final-env2000000000.gif",
+      "environment_seed": 2000000000,
+      "action_seed": 900000000,
+      "return": 500.0,
+      "length": 500,
+      "terminated": false,
+      "truncated": true,
+      "frame_count": 126,
+      "frame_stride": 4,
+      "duration_ms": 80,
+      "mode": "stochastic",
+      "method": "gae",
+      "stage": "final",
+      "checkpoint": "gae/seed0/final.pt",
+      "train_interactions": 100000,
+      "saved_evaluation_matches": true
+    },
+    {
+      "file": "gae-final-env2000000001.gif",
+      "environment_seed": 2000000001,
+      "action_seed": 900000000,
+      "return": 500.0,
+      "length": 500,
+      "terminated": false,
+      "truncated": true,
+      "frame_count": 126,
+      "frame_stride": 4,
+      "duration_ms": 80,
+      "mode": "stochastic",
+      "method": "gae",
+      "stage": "final",
+      "checkpoint": "gae/seed0/final.pt",
+      "train_interactions": 100000,
+      "saved_evaluation_matches": true
+    }
+  ],
+  "versions": {
+    "python": "3.11.15",
+    "torch": "2.15.0+cu132",
+    "gymnasium": "1.4.0",
+    "numpy": "2.4.6",
+    "pygame": "2.5.8",
+    "pillow": "13.0.0"
+  }
+}

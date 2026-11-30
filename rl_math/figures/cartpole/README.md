@@ -39,13 +39,21 @@ results and their limitations.
 
 ## Selection and interpretation
 
+![Fixed-input policy slices](policy_slices.png)
+
 `policy_slices.png` uses **seed 0 final checkpoints** for all six methods, at
 100,000 training interactions. Cart position and velocity are fixed at zero;
 the axes span pole angle ±.209 radians and angular velocity ±2 rad/s. Color is
 p(action 1 = push right); a white p(right) = .5 contour appears when it crosses
 the slice. The plot hides responses to nonzero cart position/velocity and may
 include states rarely visited by a policy. It is a view of the learned function,
-not a complete characterization of control quality.
+not a complete characterization of control quality. In these seed-0 slices,
+positive angular velocity tends toward pushing right and negative angular
+velocity toward pushing left. The full-return boundary is offset above zero;
+the bootstrapped policies have more tilted boundaries. This describes the
+selected functions, not a causal explanation or universal quality ranking.
+
+![All eight recording endpoints](recording_endpoints.png)
 
 The recording selection was declared while final jobs were running, before GAE
 final outcomes: **full-return and GAE, seed 0, initial and final checkpoints, the
@@ -60,8 +68,8 @@ encoding. Frames are 480×320, sampled every four interactions plus the ending
 frame, displayed at 80 ms/frame. A shorter final interval is shown at the same
 80 ms; playback is illustrative rather than a timing measurement. The static
 `recording_endpoints.png` retains the final frame of every clip.
-`visual_selection.json` records checkpoints, fixed inputs, complete slice arrays,
-clip returns/flags/seeds and software versions. Same-device recording returns
+`visual_selection.json` records checkpoints, fixed inputs, slice grid extents/dimensions,
+clip returns/flags/seeds and software versions. Full slice arrays remain in ignored `runs/visuals/metadata.json`. Same-device recording returns
 are checked against saved evaluation returns. CPU/CUDA action draws need not
 agree when replaying a checkpoint on a different device.
 
