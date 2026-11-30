@@ -26,7 +26,7 @@ from cartpole.evaluation import evaluate
 from cartpole.rollouts import Collector
 
 
-MODES=('full_return','reward_to_go','baseline','td')
+MODES=('full_return','reward_to_go','baseline','td','n_step')
 
 
 @dataclass(frozen=True)
@@ -46,11 +46,12 @@ class TrainConfig:
     evaluation_greedy: bool = False
     threads: int = 1
     rollout_length: int = 32
+    n_steps: int = 5
 
     def validate(self):
         if self.mode not in MODES or self.device not in ('cpu','cuda'):
             raise ValueError('unknown mode/device')
-        for name in ('budget','episodes_per_batch','critic_epochs','eval_interval','eval_episodes','threads','rollout_length'):
+        for name in ('budget','episodes_per_batch','critic_epochs','eval_interval','eval_episodes','threads','rollout_length','n_steps'):
             if type(getattr(self,name)) is not int or getattr(self,name)<1:raise ValueError(name+' must be positive integer')
         if type(self.seed) is not int or self.seed<0:raise ValueError('seed must be nonnegative integer')
         if not 0<=self.gamma<=1:raise ValueError('gamma must be in[0,1]')
@@ -96,7 +97,7 @@ def ac_update(actor,critic,ao,co,steps,cfg):
     actor_loss,critic_loss,advantage,target=actor_critic_losses(
         actor.distribution(observations).log_prob(actions),[s.reward for s in steps],values,next_values,
         [s.terminated for s in steps],[s.truncated for s in steps],[s.t for s in steps],cfg.gamma,
-        episode_count=len({s.episode_id for s in steps}))
+        episode_count=len({s.episode_id for s in steps}),n=cfg.n_steps if cfg.mode=="n_step" else 1)
     result=step_loss(actor_loss,actor.parameters(),ao,max_grad_norm=cfg.max_grad_norm)
     vm=step_loss(critic_loss,critic.parameters(),co,max_grad_norm=cfg.max_grad_norm)
     for _ in range(1,cfg.critic_epochs):
@@ -145,14 +146,14 @@ def train(cfg,output_dir):
     save_checkpoint(output_dir/'initial.pt',actor,critic,cfg,0)
     evaluate_now(0)
     batch,tail,last_rollout=[],[],[]
-    if cfg.mode=='td':
+    if cfg.mode in ('td','n_step'):
         raw['objective']['actor_weights']='sum gamma**original_episode_t per one-episode segment; policy may change between segments'
 
     with gym.make('CartPole-v1',max_episode_steps=-1) as env:
         collector=Collector(env,actor,seed_base=cfg.seed*10000000+100000,
                             action_seed=cfg.seed*10000000+200000)
         while collector.interactions<cfg.budget:
-            if cfg.mode=='td':
+            if cfg.mode in ('td','n_step'):
                 count=min(cfg.rollout_length,cfg.budget-collector.interactions,
                           cfg.eval_interval-collector.interactions%cfg.eval_interval)
                 last_rollout=collector.collect_steps(count,stop_at_boundary=True)

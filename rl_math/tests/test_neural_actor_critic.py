@@ -18,6 +18,17 @@ class NeuralActorCriticTests(unittest.TestCase):
             original=actor.grad.clone();vl.backward()
             torch.testing.assert_close(actor.grad,original)
             self.assertEqual(value.grad.item(),2*(4-expected))
+    def test_n_step_endpoint_and_reset_safe_worked_targets(self):
+        logp=torch.tensor([-.2,-.3,-.5],requires_grad=True,dtype=torch.float64)
+        values=torch.tensor([4.,5.,6.],requires_grad=True,dtype=torch.float64)
+        args=(logp,[1.,2.,100.],values,[5.,20.,8.],[False]*3,[False,True,False],[0,1,0],.5)
+        old=actor_critic_losses(*args)
+        one=actor_critic_losses(*args,n=1)
+        for a,b in zip(old,one):torch.testing.assert_close(a,b,rtol=0,atol=0)
+        _,_,adv,target=actor_critic_losses(*args,n=5,episode_count=2)
+        torch.testing.assert_close(target,values.new_tensor([7.,12.,104.]))
+        torch.testing.assert_close(adv,values.new_tensor([3.,7.,98.]))
+        self.assertFalse(target.requires_grad);self.assertFalse(adv.requires_grad)
     def test_time_validation_and_episode_normalization(self):
         logp=torch.tensor([-.5,-.5],requires_grad=True);v=torch.zeros(2,requires_grad=True)
         args=(logp,[2.,4.],v,[0.,0.],[True,True],[False,False],[0,0],.5)
