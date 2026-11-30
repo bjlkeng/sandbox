@@ -102,6 +102,7 @@ def train(cfg,output_dir):
     ao=torch.optim.Adam(actor.parameters(),lr=cfg.actor_lr)
     co=torch.optim.Adam(critic.parameters(),lr=cfg.critic_lr)
     raw={'config':asdict(cfg),'updates':[],'evaluations':[],
+         'architecture':{'observation_size':4,'action_size':2,'hidden_sizes':[64,64],'activation':'tanh','dtype':'float32'},
          'objective':{'training':'discounted return to physical termination; no external TimeLimit',
                       'actor_weights':'outer gamma**original_episode_t; mean of complete episode sums',
                       'evaluation':'separate stochastic/greedy undiscounted return capped at500'},
