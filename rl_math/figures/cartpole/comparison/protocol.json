@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "methods": [
+    "full_return",
+    "reward_to_go",
+    "baseline",
+    "td",
+    "n_step",
+    "gae"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "common_config": {
+    "mode": "baseline",
+    "seed": 0,
+    "budget": 100000,
+    "device": "cuda",
+    "gamma": 0.99,
+    "actor_lr": 0.003,
+    "critic_lr": 0.003,
+    "episodes_per_batch": 8,
+    "critic_epochs": 5,
+    "max_grad_norm": 10.0,
+    "eval_interval": 10000,
+    "eval_episodes": 5,
+    "evaluation_greedy": false,
+    "threads": 1,
+    "rollout_length": 32,
+    "n_steps": 5,
+    "gae_lambda": 0.95,
+    "advantage_normalization": false,
+    "entropy_coefficient": 0.0
+  },
+  "pilot_records": [
+    {
+      "name": "full_return-0.003-cpu",
+      "mode": "full_return",
+      "actor_lr": 0.003,
+      "device": "cpu",
+      "final_mean": 16.333333333333332,
+      "actor_updates": 17,
+      "runtime_seconds": {
+        "total": 3.009454219136387,
+        "evaluation": 0.026247549802064896
+      }
+    },
+    {
+      "name": "reward_to_go-0.003-cpu",
+      "mode": "reward_to_go",
+      "actor_lr": 0.003,
+      "device": "cpu",
+      "final_mean": 27.0,
+      "actor_updates": 14,
+      "runtime_seconds": {
+        "total": 0.5164359761402011,
+        "evaluation": 0.023812638828530908
+      }
+    },
+    {
+      "name": "baseline-0.003-cpu",
+      "mode": "baseline",
+      "actor_lr": 0.003,
+      "device": "cpu",
+      "final_mean": 67.33333333333333,
+      "actor_updates": 12,
+      "runtime_seconds": {
+        "total": 0.583972463849932,
+        "evaluation": 0.03830115566961467
+      }
+    },
+    {
+      "name": "td-0.003-cpu",
+      "mode": "td",
+      "actor_lr": 0.003,
+      "device": "cpu",
+      "final_mean": 86.33333333333333,
+      "actor_updates": 144,
+      "runtime_seconds": {
+        "total": 1.2100969450548291,
+        "evaluation": 0.04427529405802488
+      }
+    },
+    {
+      "name": "n_step-0.003-cpu",
+      "mode": "n_step",
+      "actor_lr": 0.003,
+      "device": "cpu",
+      "final_mean": 143.33333333333334,
+      "actor_updates": 119,
+      "runtime_seconds": {
+        "total": 1.1636237220373005,
+        "evaluation": 0.12174668302759528
+      }
+    },
+    {
+      "name": "gae-0.003-cpu",
+      "mode": "gae",
+      "actor_lr": 0.003,
+      "device": "cpu",
+      "final_mean": 153.0,
+      "actor_updates": 120,
+      "runtime_seconds": {
+        "total": 1.3815886720549315,
+        "evaluation": 0.08852512342855334
+      }
+    },
+    {
+      "name": "baseline-0.001-cpu",
+      "mode": "baseline",
+      "actor_lr": 0.001,
+      "device": "cpu",
+      "final_mean": 35.0,
+      "actor_updates": 13,
+      "runtime_seconds": {
+        "total": 0.583329678978771,
+        "evaluation": 0.02953881095163524
+      }
+    },
+    {
+      "name": "gae-0.001-cpu",
+      "mode": "gae",
+      "actor_lr": 0.001,
+      "device": "cpu",
+      "final_mean": 126.33333333333333,
+      "actor_updates": 128,
+      "runtime_seconds": {
+        "total": 1.2079312910791487,
+        "evaluation": 0.07892306102439761
+      }
+    },
+    {
+      "name": "gae-0.003-cuda",
+      "mode": "gae",
+      "actor_lr": 0.003,
+      "device": "cuda",
+      "final_mean": 188.66666666666666,
+      "actor_updates": 125,
+      "runtime_seconds": {
+        "total": 4.335794372949749,
+        "evaluation": 0.5582580927293748
+      }
+    }
+  ],
+  "rate_selection_scores": {
+    "0.001": 80.66666666666666,
+    "0.003": 110.16666666666666
+  },
+  "selected_actor_lr": 0.003,
+  "selection_rule": "CPU pilot seed901 baseline/GAE mean final return; tie lower rate; no post-comparison retuning",
+  "device_choice": "CUDA requested; CPU reference/timing pilots retained; not a speed-optimality claim",
+  "scope": "100000 training interactions per run; evaluation additional; five seeds; same actor capacity",
+  "normalization": false,
+  "entropy_coefficient": 0.0,
+  "workers": 3
+}

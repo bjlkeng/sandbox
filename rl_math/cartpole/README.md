@@ -68,3 +68,27 @@ Both remain disabled in the declared comparison. Policy sampling provides
 exploration; an entropy bonus can encourage less concentrated action probabilities.
 GAE changes the estimator, while PPO would change the actor objective/optimizer
 procedure; no PPO implementation is included in this epic.
+
+## Frozen six-method comparison
+
+`comparison pilot` runs CPU validation pilots at seed901, including a limited
+baseline/GAE actor-rate check(.001,.003), and a CUDA timing/functional pilot.
+The selected shared rate is.003; final jobs use CUDA as requested. Timing is
+recorded, not presented as a hardware benchmark. The frozen protocol uses six
+methods, seeds0..4,100000 training interactions each, five stochastic evaluation
+episodes every10000 interactions plus initial/final, gamma.99, rollout32,n5,
+lambda.95, two64-unit tanh MLPs, no normalization/entropy, and clip10.
+
+```bash
+uv run --locked python -m cartpole.comparison pilot --output-dir runs/pilots-review
+uv run --locked python -m cartpole.comparison run --protocol figures/cartpole/comparison/protocol.json --output-dir runs/comparison-review --workers 3
+uv run --locked python -m cartpole.comparison report runs/comparison-review --output-dir runs/comparison-report-review
+```
+
+Thirty raw runs/checkpoints remain ignored. Reports are regenerated from saved
+metrics without training/evaluation/GPU computation. Learning ribbons are sample
+SD across five seeds, not confidence intervals. Gradient norm median/IQR describes
+changing-policy magnitude variability, not frozen-policy vector covariance/bias.
+Actor update counts, clipping fractions and unused MC tails are retained so
+differences in batching/optimization are visible. No universal ordering or solved-
+task requirement is imposed, and no settings are retuned after final jobs start.
