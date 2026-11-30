@@ -5,7 +5,7 @@ import torch
 from common.returns import discounted_returns, reward_to_go_weights
 
 
-def reinforce_loss(log_probabilities, rewards, gamma=1., *, mode="full_return"):
+def reinforce_loss(log_probabilities, rewards, gamma=1., *, mode="full_return", baselines=None):
     """Negative mean of complete-episode G_0 * sum(log pi).
 
     Each input row is one nonempty COMPLETE task episode under the unchanged
@@ -14,14 +14,19 @@ def reinforce_loss(log_probabilities, rewards, gamma=1., *, mode="full_return"):
     mode="reward_to_go" instead uses gamma**t * G_t, preserving the outer
     episode-time discount and the same mean of episode sums. It removes past
     rewards from each action's signal. A rollout cutoff or external truncation
-    is not a completed task return.
+    is not a completed task return. baselines optionally subtracts frozen
+    state-only predictions from reward-to-go; their graphs detach. The caller
+    obtains these predictions BEFORE fitting this batch, then fits afterward.
+    This statistical ordering is required in addition to graph detachment.
     """
     if mode not in ("full_return", "reward_to_go"):
         raise ValueError("mode must be full_return or reward_to_go")
     if not log_probabilities or len(log_probabilities)!=len(rewards):
         raise ValueError('supply matching nonempty episode lists')
+    if baselines is not None and (mode!="reward_to_go" or len(baselines)!=len(rewards)):
+        raise ValueError("baselines require reward_to_go and one row per episode")
     losses=[]
-    for logp, observed in zip(log_probabilities,rewards):
+    for index, (logp, observed) in enumerate(zip(log_probabilities,rewards)):
         r=observed.detach().cpu().tolist() if isinstance(observed,torch.Tensor) else list(observed)
         if logp.ndim!=1 or len(logp)!=len(r) or not len(r) or not torch.isfinite(logp).all():
             raise ValueError('one finite selected log probability per reward')
@@ -30,6 +35,11 @@ def reinforce_loss(log_probabilities, rewards, gamma=1., *, mode="full_return"):
         # Full G0 weights every action; causal reward-to-go uses gamma**t * G_t.
         weights=(torch.full_like(logp,target) if mode=="full_return" else
                  logp.new_tensor(reward_to_go_weights(r,gamma)))
+        if baselines is not None:
+            b=torch.as_tensor(baselines[index],dtype=logp.dtype,device=logp.device).detach()
+            if b.shape!=logp.shape or not torch.isfinite(b).all():raise ValueError("one finite baseline per action")
+            times=torch.arange(len(logp),dtype=logp.dtype,device=logp.device)
+            weights=weights-gamma**times*b
         if not torch.isfinite(weights).all():raise ValueError("weights must be finite")
         losses.append(-torch.dot(weights,logp))
     return torch.stack(losses).mean()
