@@ -16,6 +16,7 @@ import numpy as np
 import torch
 
 from algorithms.actor_critic import one_step_td_gradient
+from algorithms.advantages import gae_advantages, n_step_advantages
 from algorithms.reinforce import full_return_gradient, reward_to_go_gradient
 from common.gradient_metrics import summarize_gradients
 from gridworld.baselines import MonteCarloBaseline, fit_monte_carlo_baseline
@@ -35,6 +36,8 @@ def collect_gradient_batches(
     gamma: float,
     reward_noise_std: float,
     imperfect_critic: Mapping[State, float | torch.Tensor] | None = None,
+    gae_lambdas: Sequence[float] = (),
+    n_steps: Sequence[int] = (),
 ) -> dict:
     """Compare Monte Carlo and optional TD estimators on paired independent batches.
 
@@ -58,6 +61,12 @@ def collect_gradient_batches(
     the short TD probe deliberately perturbs exact V to isolate critic error.
     Omit it to retain the original four-method Monte Carlo comparison.
 
+    gae_lambdas and n_steps optionally add those advantages using exact V,
+    the supplied learned baseline as a frozen critic, and imperfect_critic
+    when present. Each uses whole complete episodes and outer gamma**t.
+    Save method settings and copied critic tables; empty settings preserve the
+    original comparison. Lambda 0 is TD; lambda 1 is the matching MC control.
+
     Learned-baseline results are conditional on this ONE fit. Its training
     seeds/counts are recorded separately; equal probe episode budgets do not
     imply equal total sampling costs. Caller supplies the matching world/policy
@@ -75,6 +84,12 @@ def collect_gradient_batches(
         raise ValueError("gamma must lie in [0, 1] and match the fitted baseline")
     if not np.isfinite(reward_noise_std) or reward_noise_std < 0:
         raise ValueError("reward_noise_std must be finite and nonnegative")
+
+    lambdas = tuple(float(x) for x in gae_lambdas)
+    steps = tuple(n_steps)
+    if (any(not 0 <= x <= 1 for x in lambdas) or len(set(lambdas)) != len(lambdas)
+            or any(type(n) is not int or n < 1 for n in steps) or len(set(steps)) != len(steps)):
+        raise ValueError("supply distinct lambda values in [0,1] and distinct positive integer n_steps")
 
     states = tuple(policy.logits)
     parameters = tuple(policy.logits.values())
@@ -95,6 +110,19 @@ def collect_gradient_batches(
     estimates = {name: [] for name in ("full_return", "reward_to_go", "exact_v", "learned_mc")}
     if critic_values is not None:
         estimates.update({name: [] for name in ("imperfect_v", "td_exact", "td_imperfect")})
+    tables, methods = {}, {}
+    if lambdas or steps:
+        tables = {"exact": exact_values,
+                  "learned": {s: parameters[0].new_tensor(baseline(s)) for s in states}}
+        if critic_values is not None:
+            tables["imperfect"] = critic_values
+        for critic in tables:
+            for kind, settings in (("gae", lambdas), ("n_step", steps)):
+                for setting in settings:
+                    name = advantage_name(kind, critic, setting)
+                    methods[name] = {"kind": kind, "critic": critic,
+                                     "lambda" if kind == "gae" else "n": setting}
+                    estimates[name] = []
     transitions = []
     for batch in batches:
         episode_gradients = {name: [] for name in estimates}
@@ -106,7 +134,20 @@ def collect_gradient_batches(
             for name in estimates:
                 # Each estimator consumes its graph, so evaluate fresh log pi.
                 logp = episode.log_probabilities(policy.log_probabilities)
-                if name == "full_return":
+                if name in methods:
+                    spec = methods[name]
+                    table = tables[spec["critic"]]
+                    args = (rewards, torch.stack([table[x.state] for x in episode.steps]),
+                            torch.stack([logp.new_zeros(()) if x.terminated else table[x.next_state]
+                                         for x in episode.steps]),
+                            [x.terminated for x in episode.steps], [False]*len(episode.steps), gamma)
+                    advantage = (gae_advantages(*args, lambda_=spec["lambda"]) if spec["kind"] == "gae"
+                                 else n_step_advantages(*args, n=spec["n"]))
+                    times = logp.new_tensor([x.t for x in episode.steps])
+                    surrogate = torch.dot(gamma**times * advantage, logp)
+                    gradient = torch.autograd.grad(surrogate, parameters, materialize_grads=True)
+                    gradient = tuple(g.detach() for g in gradient)
+                elif name == "full_return":
                     gradient = full_return_gradient(logp, rewards, parameters, gamma)
                 elif name in ("td_exact", "td_imperfect"):
                     table = exact_values if name == "td_exact" else critic_values
@@ -183,8 +224,21 @@ def collect_gradient_batches(
             for name, label, table in (("td_exact", "exact V at frozen policy", exact_values),
                                       ("td_imperfect", "caller-supplied imperfect table", critic_values))
         }
+    if methods:
+        result["advantage_methods"] = methods
+        result["advantage_critics"] = {
+            name: {"values": [table[s].item() for s in states], "value_order": "policy.rows",
+                   "terminal_bootstrap": 0., "fixed_during_probe": True}
+            for name, table in tables.items()}
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
     result["runtime_seconds"] = {"measurement": perf_counter() - started}
     return result
+
+
+def advantage_name(kind: str, critic: str, setting: float | int) -> str:
+    """Stable JSON key shared by collector and reports."""
+    return f"{kind}_{critic}_{setting:g}"
 
 
 def run_short_probe(*, device: str = "cuda", include_td: bool = False) -> dict:
