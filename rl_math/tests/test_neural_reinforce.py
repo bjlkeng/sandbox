@@ -12,6 +12,14 @@ class NeuralReinforceTests(unittest.TestCase):
         result=step_loss(loss,(theta,),torch.optim.SGD([theta],lr=.1))
         torch.testing.assert_close(theta,theta.new_tensor([.05,-.05]))
         self.assertAlmostEqual(result['gradient_norm'],2**.5*.5)
+    def test_reward_to_go_keeps_outer_discount_and_episode_average(self):
+        theta=torch.nn.Parameter(torch.zeros(2,dtype=torch.float64))
+        logp=theta.log_softmax(0)
+        loss=reinforce_loss([logp[[0]],logp[[1,0]]],[[2.],[-1.,4.]],.5,mode="reward_to_go")
+        torch.testing.assert_close(loss,-(2*logp[0]+logp[1]+2*logp[0])/2)
+        step_loss(loss,(theta,),torch.optim.SGD([theta],lr=.1))
+        torch.testing.assert_close(theta,theta.new_tensor([.075,-.075]))
+        with self.assertRaises(ValueError):reinforce_loss([theta[[0]]],[[1.]],mode="unknown")
     def test_rewards_detach_and_invalid_batches(self):
         p=torch.nn.Parameter(torch.zeros(2));r=torch.tensor([2.],requires_grad=True)
         loss=reinforce_loss([p.log_softmax(0)[[0]]],[r])

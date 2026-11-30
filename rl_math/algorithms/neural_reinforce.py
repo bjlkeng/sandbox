@@ -2,17 +2,22 @@
 
 import math
 import torch
-from common.returns import discounted_returns
+from common.returns import discounted_returns, reward_to_go_weights
 
 
-def reinforce_loss(log_probabilities, rewards, gamma=1.):
+def reinforce_loss(log_probabilities, rewards, gamma=1., *, mode="full_return"):
     """Negative mean of complete-episode G_0 * sum(log pi).
 
     Each input row is one nonempty COMPLETE task episode under the unchanged
     collecting policy. Full return has no extra outer gamma**t. Recorded rewards
     detach; only fresh selected-action log probabilities keep their graph.
-    A rollout cutoff or external truncation is not a completed task return.
+    mode="reward_to_go" instead uses gamma**t * G_t, preserving the outer
+    episode-time discount and the same mean of episode sums. It removes past
+    rewards from each action's signal. A rollout cutoff or external truncation
+    is not a completed task return.
     """
+    if mode not in ("full_return", "reward_to_go"):
+        raise ValueError("mode must be full_return or reward_to_go")
     if not log_probabilities or len(log_probabilities)!=len(rewards):
         raise ValueError('supply matching nonempty episode lists')
     losses=[]
@@ -22,7 +27,11 @@ def reinforce_loss(log_probabilities, rewards, gamma=1.):
             raise ValueError('one finite selected log probability per reward')
         target=discounted_returns(r,gamma)[0]
         if not math.isfinite(target):raise ValueError('returns must be finite')
-        losses.append(-target*logp.sum())
+        # Full G0 weights every action; causal reward-to-go uses gamma**t * G_t.
+        weights=(torch.full_like(logp,target) if mode=="full_return" else
+                 logp.new_tensor(reward_to_go_weights(r,gamma)))
+        if not torch.isfinite(weights).all():raise ValueError("weights must be finite")
+        losses.append(-torch.dot(weights,logp))
     return torch.stack(losses).mean()
 
 
