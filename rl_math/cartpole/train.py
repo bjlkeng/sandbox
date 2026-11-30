@@ -19,13 +19,14 @@ import torch
 
 from algorithms.neural_reinforce import reinforce_loss, step_loss
 from algorithms.neural_value import value_loss
+from algorithms.neural_actor_critic import actor_critic_losses
 from common.networks import CategoricalMLPPolicy, ValueMLP
 from common.returns import discounted_returns
 from cartpole.evaluation import evaluate
 from cartpole.rollouts import Collector
 
 
-MODES=('full_return','reward_to_go','baseline')
+MODES=('full_return','reward_to_go','baseline','td')
 
 
 @dataclass(frozen=True)
@@ -44,11 +45,12 @@ class TrainConfig:
     eval_episodes: int = 5
     evaluation_greedy: bool = False
     threads: int = 1
+    rollout_length: int = 32
 
     def validate(self):
         if self.mode not in MODES or self.device not in ('cpu','cuda'):
             raise ValueError('unknown mode/device')
-        for name in ('budget','episodes_per_batch','critic_epochs','eval_interval','eval_episodes','threads'):
+        for name in ('budget','episodes_per_batch','critic_epochs','eval_interval','eval_episodes','threads','rollout_length'):
             if type(getattr(self,name)) is not int or getattr(self,name)<1:raise ValueError(name+' must be positive integer')
         if type(self.seed) is not int or self.seed<0:raise ValueError('seed must be nonnegative integer')
         if not 0<=self.gamma<=1:raise ValueError('gamma must be in[0,1]')
@@ -83,6 +85,25 @@ def mc_update(actor,critic,actor_optimizer,critic_optimizer,episodes,cfg):
         metrics['value_loss']=vm['loss'];metrics['critic_updates']=cfg.critic_epochs
     metrics['episode_lengths']=[len(e) for e in episodes]
     return metrics
+
+
+def ac_update(actor,critic,ao,co,steps,cfg):
+    observations=torch.tensor([s.observation for s in steps])
+    successors=torch.tensor([s.next_observation for s in steps])
+    actions=torch.tensor([s.action for s in steps],device=cfg.device)
+    values=critic(observations)
+    with torch.no_grad():next_values=critic(successors)
+    actor_loss,critic_loss,advantage,target=actor_critic_losses(
+        actor.distribution(observations).log_prob(actions),[s.reward for s in steps],values,next_values,
+        [s.terminated for s in steps],[s.truncated for s in steps],[s.t for s in steps],cfg.gamma,
+        episode_count=len({s.episode_id for s in steps}))
+    result=step_loss(actor_loss,actor.parameters(),ao,max_grad_norm=cfg.max_grad_norm)
+    vm=step_loss(critic_loss,critic.parameters(),co,max_grad_norm=cfg.max_grad_norm)
+    for _ in range(1,cfg.critic_epochs):
+        vm=step_loss(value_loss(critic(observations),target),critic.parameters(),co,max_grad_norm=cfg.max_grad_norm)
+    result.update(value_loss=vm['loss'],critic_updates=cfg.critic_epochs,rollout_length=len(steps),
+                  start_t=steps[0].t,end_t=steps[-1].t,mean_advantage=advantage.mean().item(),target_mean=target.mean().item())
+    return result
 
 
 def save_checkpoint(path,actor,critic,cfg,step):
@@ -123,23 +144,35 @@ def train(cfg,output_dir):
         print(f'{cfg.mode} seed{cfg.seed} train={step}/{cfg.budget} eval={item["mean_return"]:.1f}',flush=True)
     save_checkpoint(output_dir/'initial.pt',actor,critic,cfg,0)
     evaluate_now(0)
-    batch,tail=[],[]
+    batch,tail,last_rollout=[],[],[]
+    if cfg.mode=='td':
+        raw['objective']['actor_weights']='sum gamma**original_episode_t per one-episode segment; policy may change between segments'
+
     with gym.make('CartPole-v1',max_episode_steps=-1) as env:
         collector=Collector(env,actor,seed_base=cfg.seed*10000000+100000,
                             action_seed=cfg.seed*10000000+200000)
         while collector.interactions<cfg.budget:
-            step,=collector.collect_steps(1);tail.append(step)
-            if step.terminated or step.truncated:
-                batch.append(tail);tail=[]
-                if len(batch)==cfg.episodes_per_batch:
-                    item=mc_update(actor,critic,ao,co,batch,cfg)
-                    item['train_interactions']=collector.interactions;raw['updates'].append(item);batch=[]
+            if cfg.mode=='td':
+                count=min(cfg.rollout_length,cfg.budget-collector.interactions,
+                          cfg.eval_interval-collector.interactions%cfg.eval_interval)
+                last_rollout=collector.collect_steps(count,stop_at_boundary=True)
+                item=ac_update(actor,critic,ao,co,last_rollout,cfg)
+                item['train_interactions']=collector.interactions;raw['updates'].append(item)
+            else:
+                step,=collector.collect_steps(1);tail.append(step)
+                if step.terminated or step.truncated:
+                    batch.append(tail);tail=[]
+                    if len(batch)==cfg.episodes_per_batch:
+                        item=mc_update(actor,critic,ao,co,batch,cfg)
+                        item['train_interactions']=collector.interactions;raw['updates'].append(item);batch=[]
             if collector.interactions%cfg.eval_interval==0:evaluate_now(collector.interactions)
+        raw['continuation']={'observation':collector.observation,'episode_t':collector.t,'episode_id':collector.episode_id}
         raw['train_interactions']=collector.interactions
         raw['training_reset_seeds']=list(range(collector.seed_base,collector.seed_base+collector.episode_id+1))
     # Budget tails stay raw. Never call an incomplete reward sum a complete MC return.
     pending={'complete_episodes':[[asdict(s) for s in e] for e in batch],
-             'unfinished_episode':[asdict(s) for s in tail]}
+             'unfinished_episode':[asdict(s) for s in tail],
+             'last_updated_rollout':[asdict(s) for s in last_rollout]}
     (output_dir/'pending.json').write_text(json.dumps(pending,indent=2)+'\n')
     raw['unupdated_transitions']=sum(map(len,batch))+len(tail)
     raw['actor_updates']=len(raw['updates'])
