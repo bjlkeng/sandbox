@@ -390,7 +390,7 @@ launch Jupyter from the new worktree's `rl_math`, open a fresh notebook tab,
 restart the Python 3 (ipykernel) kernel and Run All Cells. A notebook/server
 still open in an older worktree will continue to show that older file.
 
-## CartPole neural primitives
+## CartPole: neural policy gradients and measured learning
 
 The worked [CartPole notebook](notebooks/02_cartpole.ipynb) begins with a synthetic
 four-coordinate observation: cart position/velocity, pole angle/angular velocity.
@@ -429,6 +429,16 @@ requires CUDA, prints the resolved checkout path and versions, and runs from
 repository root, `rl_math`, or `notebooks`. A seeded default-network forward pass
 is followed by explicit tiny-network weights, hand calculations for probabilities
 (.25,.75), log-probabilities/entropy, a nonzero-state tanh calculation, and separate
-actor/value derivative checks. Its input is supplied directly; no Gymnasium
-installation, environment rollout, optimizer, or training is needed for this bead.
-The existing locked environment supplies all dependencies.
+actor/value derivative checks. Those opening examples use supplied inputs.
+Later sections collect seven illustrative transitions, work through full-return,
+reward-to-go, learned-baseline, TD, n-step and GAE losses, then read the saved
+six-method comparison and checkpoint visualizations. Run All does not retrain
+the comparison. The locked environment includes Gymnasium's rendering extra.
+
+The [final report and review instructions](figures/cartpole/README.md) give the
+frozen protocol, limitations, replay commands and exact Jupyter startup command.
+Selected figures and static notebook outputs are versioned; raw metrics,
+checkpoints and GIFs remain ignored. The prepared local
+`runs/final-review/02_cartpole.ipynb` embeds all eight fixed-selection recordings
+for final-output review. Use the top stack checkout for that complete notebook;
+earlier PRs isolate code changes and retain the initial notebook.
