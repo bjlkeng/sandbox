@@ -74,14 +74,14 @@ a local ignored notebook copy.
 ## Open the final output
 
 Launch Jupyter yourself so the login token is visible in your terminal. From the
-final stack checkout's `rl_math` directory, with the local review copy present:
+final stack checkout's `rl_math` directory, with the local review copy present (replace the example hostname for remote use):
 
 ```bash
 uv sync --locked
 uv run --locked jupyter lab runs/final-review/02_cartpole.ipynb --no-browser \
   --ServerApp.root_dir="$PWD" --ServerApp.ip=127.0.0.1 \
   --ServerApp.port=8889 --ServerApp.port_retries=0 \
-  --ServerApp.local_hostnames='["localhost","ubuntu-desktop.taila88fc6.ts.net"]'
+  --ServerApp.local_hostnames='["localhost","your-machine.your-tailnet.ts.net"]'
 ```
 
 Open `http://localhost:8889/lab/tree/runs/final-review/02_cartpole.ipynb` and use
@@ -96,7 +96,7 @@ tailscale serve --https=8443 off
 ```
 
 The remote notebook URL is
-`https://ubuntu-desktop.taila88fc6.ts.net:8443/lab/tree/runs/final-review/02_cartpole.ipynb`.
+`https://your-machine.your-tailnet.ts.net:8443/lab/tree/runs/final-review/02_cartpole.ipynb`.
 Use Jupyter's printed token. This leaves the default HTTPS Serve mapping alone.
 Server/proxy startup is provided for manual review; no review server is started
 by the implementation checks.
