@@ -47,3 +47,11 @@ A2C commonly collects synchronously then updates from the resulting advantages.
 A3C uses asynchronous workers updating shared parameters. These are collection/
 update arrangements around actor-critic, not new advantage identities. This
 implementation has one synchronous environment and no worker system.
+
+The `n_step` mode reuses exactly the same update and rollout structure, selecting
+`n_steps` rewards in the shared boundary-aware helper (default5). n=1 is identical
+to TD on the same batch. A reset stops reward accumulation, while external
+truncation and rollout cutoffs retain their own pre-reset final values. Original
+times and update counts remain recorded. A worked reset-inside-batch test checks
+targets(7,12,104) with n covering the available segments; it never includes the
+reset episode's reward in an earlier target.
