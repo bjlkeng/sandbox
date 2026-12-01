@@ -76,3 +76,44 @@ of terms whose gradient clipping removes: advantage sign matters.
 ```bash
 uv run --locked python -m unittest discover -s tests -p test_ppo_batch.py -v
 ```
+
+## Seeded PPO collect/optimize/evaluate cycle
+
+`cartpole.ppo_train` uses the existing collector, independent actor/critic,
+shared GAE and fixed-packet optimizer. Every cycle collects fresh transitions
+under the updated actor, freezes old-policy data, then performs a bounded number
+of shuffled epochs. Reusing only that recent on-policy packet is why PPO is
+usually classified as on-policy. Online/offline describes where experience
+comes from; it is a different distinction. This is online environment collection
+with a temporary offline optimization phase, not historical off-policy replay.
+
+Train to physical termination without an external time cap; evaluate separately
+with cap500. Keep original episode-time discounts through rollouts. Exact
+interaction budgets, actual optimizer counts, packet counts, shuffle seeds,
+versions and runtime are recorded. Values/targets are fixed through each cycle.
+Config reruns start from the saved seed; they do not resume optimizer/env state.
+Every evaluation also saves a real checkpoint for the final animation timeline.
+
+Two bounded CUDA pilots at seed901 used10000 interactions each, actor rates
+.0003/.001, critic rate.003, gamma.99, lambda.95, rollout256, four epochs,
+minibatch64, epsilon.2, KL-stop.03, clipnorm10, no normalization or entropy bonus.
+Five episodes are the runner default; these pilots used three at0/5000/10000.
+The larger final pilot mean selects the rate for the later demonstration (ties
+choose lower). This limited heuristic does not establish optimal settings.
+Retained diagnostics include sampled/exact KL, outside-band fraction, entropy,
+actual update counts and runtime. No requirement to solve/beat actor-critic.
+
+From `rl_math`, choose new directories:
+
+```bash
+uv run --locked python -m cartpole.ppo_train run --seed 901 --budget 10000 --device cuda --actor-lr .001 --eval-interval 5000 --eval-episodes 3 --output-dir runs/ppo-smoke-review
+uv run --locked python -m cartpole.ppo_train run --config runs/ppo-smoke-review/config.json --output-dir runs/ppo-smoke-replay
+uv run --locked python -m cartpole.ppo_train show runs/ppo-smoke-review
+uv run --locked python -m cartpole.ppo_diagnostics runs/ppo-smoke-review --output-dir runs/ppo-diagnostics-review
+```
+
+The selected `figures/cartpole/ppo/pilot_diagnostics.png` and pilot summary
+rebuild byte-for-byte from raw metrics without training/evaluation/GPU work.
+KL stopping is approximate; repeated use of a frozen packet and clipping do not
+guarantee monotonic real returns. Stochastic evaluation and the cap also limit
+what a short pilot can establish. Final notebook review remains in the last PR.
