@@ -93,12 +93,12 @@ def page_data(raw):
     return data
 
 
-def write_page(raw, output_dir, figure_dir):
+def write_page(raw, output_dir, figure_dir, *, template=None):
     """Inline data and plots: file:// works with no server, CDN, or network request."""
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=False)
     (output/'trajectories.json').write_text(json.dumps(raw, allow_nan=False, separators=(',', ':'))+'\n')
-    html = Path(__file__).with_name('explorer.html').read_text()
+    html = (Path(template) if template is not None else Path(__file__).with_name('explorer.html')).read_text()
     payload = json.dumps(page_data(raw), allow_nan=False, separators=(',', ':')).encode()
     data = base64.b64encode(gzip.compress(payload, mtime=0)).decode('ascii')
     html = html.replace('__TRAJECTORIES__', data)
