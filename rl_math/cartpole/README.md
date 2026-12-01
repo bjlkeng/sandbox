@@ -105,3 +105,36 @@ uv run --locked python -m cartpole.visuals runs/comparison --output-dir runs/vis
 Use a new directory. The final [notebook/report instructions](../figures/cartpole/README.md)
 document selection, failures, output-only review, versions and all replay/startup
 commands. Generated GIFs and checkpoints remain ignored.
+
+## Selectable animation explorer
+
+The explorer links the saved learning curves to synchronized cart/pole motion
+for all six algorithms. Select a training seed (0–4), either of the first two
+fixed evaluation episodes, and the initial or final checkpoint. Compare all six
+at once or enlarge one algorithm; pause, scrub, restart or change playback speed.
+Failed episodes hold their final frame while longer episodes continue.
+
+From this checkout's `rl_math`, with the retained comparison data available:
+
+```bash
+uv sync --locked
+uv run --locked python -m cartpole.explorer runs/comparison --output-dir runs/explorer --device cuda
+# Open runs/explorer/cartpole-explorer.html directly in a browser; no server.
+# Rebuild from saved trajectories without policy evaluation or CUDA work:
+uv run --locked python -m cartpole.explorer runs/explorer/trajectories.json --replay --output-dir runs/explorer-replay
+```
+
+Choose new output directories. The generator loads the original-device saved
+policies without training, reuses the saved stochastic evaluation seeds/action
+streams, and requires all 120 replay returns and lengths to match the original
+evaluations. It keeps full observations/actions in ignored `trajectories.json`;
+the standalone HTML embeds gzip-compressed x/angle coordinates rounded to six decimals and both
+selected PNG charts. It needs no network resources and works with `file://` in a current browser supporting `DecompressionStream`.
+Raw trajectories and generated HTML stay ignored, like the existing recordings.
+
+The drawing is a schematic replay of observed states, interpolated between 20 ms
+observations. It does not run alternative physics in the browser. Only initial/
+final checkpoints exist; intermediate learning-curve points have no recordings.
+Examples are the first two evaluations for every training seed, without choosing
+winners. Individual animation scores are not the chart's five-seed averages.
+The page explains the 500-step ceiling and the meaning of the SD bands.

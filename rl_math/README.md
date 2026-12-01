@@ -442,3 +442,8 @@ checkpoints and GIFs remain ignored. The prepared local
 `runs/final-review/02_cartpole.ipynb` embeds all eight fixed-selection recordings
 for final-output review. Use the top stack checkout for that complete notebook;
 earlier PRs isolate code changes and retain the initial notebook.
+
+The [selectable CartPole animation explorer](cartpole/README.md#selectable-animation-explorer)
+connects those curves to synchronized saved-policy trajectories for every method.
+It produces a self-contained HTML page with algorithm, seed, example, checkpoint
+and playback controls; no server or retraining is needed to view it.
