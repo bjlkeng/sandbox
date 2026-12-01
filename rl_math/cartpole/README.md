@@ -92,3 +92,16 @@ changing-policy magnitude variability, not frozen-policy vector covariance/bias.
 Actor update counts, clipping fractions and unused MC tails are retained so
 differences in batching/optimization are visible. No universal ordering or solved-
 task requirement is imposed, and no settings are retuned after final jobs start.
+
+## Inspect saved policies
+
+`visuals` loads existing checkpoints, plots fixed-input policy slices, and
+records the predetermined before/after episodes without retraining:
+
+```bash
+uv run --locked python -m cartpole.visuals runs/comparison --output-dir runs/visuals --device cuda
+```
+
+Use a new directory. The final [notebook/report instructions](../figures/cartpole/README.md)
+document selection, failures, output-only review, versions and all replay/startup
+commands. Generated GIFs and checkpoints remain ignored.
