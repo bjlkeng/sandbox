@@ -11,7 +11,7 @@ from common.networks import CategoricalMLPPolicy
 from cartpole.rollouts import Collector
 from cartpole.evaluation import evaluate
 
-def run_smoke(*,device='cuda',seed=7,updates=3):
+def run_smoke(*,device='cuda',seed=7,updates=3,mode='full_return'):
     torch.set_num_threads(1);torch.manual_seed(seed)
     policy=CategoricalMLPPolicy(4,2,device=device)
     optimizer=torch.optim.Adam(policy.parameters(),lr=.003)
@@ -30,11 +30,11 @@ def run_smoke(*,device='cuda',seed=7,updates=3):
                 actions=torch.tensor([s.action for s in episode],device=device)
                 logps.append(policy.distribution(obs).log_prob(actions))
                 rewards.append([s.reward for s in episode])
-            loss=reinforce_loss(logps,rewards,.99)
+            loss=reinforce_loss(logps,rewards,.99,mode=mode)
             metric=step_loss(loss,policy.parameters(),optimizer,max_grad_norm=10.)
             metric['train_interactions']=collector.interactions;metrics.append(metric)
         interactions=collector.interactions
-    return {'config':{'seed':seed,'device':device,'updates':updates,'gamma':.99,'lr':.003,'batch_episodes':4,
+    return {'config':{'mode':mode,'seed':seed,'device':device,'updates':updates,'gamma':.99,'lr':.003,'batch_episodes':4,
                       'training_time_limit':None,'evaluation_time_limit':500,'max_grad_norm':10.},
             'updates':metrics,'before':before,'after':evaluate(policy,[100000+seed,100001+seed]),
             'train_interactions':interactions,'seconds':perf_counter()-started,
@@ -45,10 +45,11 @@ def main(argv=None):
     parser.add_argument('--device',choices=('cpu','cuda'),default='cuda')
     parser.add_argument('--seed',type=int,default=7)
     parser.add_argument('--updates',type=int,default=3)
+    parser.add_argument('--mode',choices=('full_return','reward_to_go'),default='full_return')
     parser.add_argument('--output-dir',type=Path,required=True)
     args=parser.parse_args(argv)
     if args.output_dir.exists():parser.error('choose a new output directory')
-    raw=run_smoke(device=args.device,seed=args.seed,updates=args.updates)
+    raw=run_smoke(device=args.device,seed=args.seed,updates=args.updates,mode=args.mode)
     args.output_dir.mkdir(parents=True,exist_ok=False)
     (args.output_dir/'smoke.json').write_text(json.dumps(raw,indent=2,allow_nan=False)+'\n')
     print(f'{raw["train_interactions"]} training steps; separate eval before/after {raw["before"]["returns"]}/{raw["after"]["returns"]}; {raw["seconds"]:.3f}s')
