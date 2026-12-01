@@ -18,7 +18,7 @@ log-probabilities retain a graph; old log-probabilities, advantages and time
 weights detach. At ratio1, the actor derivative agrees with a vanilla advantage
 objective under matching weights, although the scalar loss values differ.
 
-Hand example: epsilon.2, A=2 and ratios(.5,1,1.5) give terms(1,2,2.4).
+Hand example: epsilon .2, A=2 and ratios(.5,1,1.5) give terms(1,2,2.4).
 For A=-2 they give(-1.6,-2,-3). This changes the actor objective, while GAE
 changes the advantage estimate supplied to it; the two choices are independent.
 
@@ -94,9 +94,9 @@ versions and runtime are recorded. Values/targets are fixed through each cycle.
 Config reruns start from the saved seed; they do not resume optimizer/env state.
 Every evaluation also saves a real checkpoint for the final animation timeline.
 
-Two bounded CUDA pilots at seed901 used10000 interactions each, actor rates
-.0003/.001, critic rate.003, gamma.99, lambda.95, rollout256, four epochs,
-minibatch64, epsilon.2, KL-stop.03, clipnorm10, no normalization or entropy bonus.
+Two bounded CUDA pilots at seed 901 used 10,000 interactions each, actor rates
+.0003/.001, critic rate .003, gamma .99, lambda .95, rollout 256, four epochs,
+minibatch 64, epsilon .2, KL-stop .03, clip norm 10, no normalization or entropy bonus.
 Five episodes are the runner default; these pilots used three at0/5000/10000.
 The larger final pilot mean selects the rate for the later demonstration (ties
 choose lower). This limited heuristic does not establish optimal settings.
@@ -117,3 +117,13 @@ rebuild byte-for-byte from raw metrics without training/evaluation/GPU work.
 KL stopping is approximate; repeated use of a frozen packet and clipping do not
 guarantee monotonic real returns. Stochastic evaluation and the cap also limit
 what a short pilot can establish. Final notebook review remains in the last PR.
+
+## Final learning-stage artifacts
+
+The [final notebook/report guide](../figures/cartpole/ppo/README.md) connects the
+surrogate, snapshots, optimizer checks and saved experiments. The user-requested
+new short demonstration includes all seven methods and genuine checkpoints every
+5,000 interactions. Its self-contained explorer supports stage/seed/example
+selection, synchronized playback, actual optimizer counts and chart-linked stage
+markers. It is separate from the earlier100k/five-seed experiment, with the
+cadence/normalization/workload limitations stated explicitly.

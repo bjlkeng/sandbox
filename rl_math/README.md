@@ -447,3 +447,8 @@ The [selectable CartPole animation explorer](cartpole/README.md#selectable-anima
 connects those curves to synchronized saved-policy trajectories for every method.
 It produces a self-contained HTML page with algorithm, seed, example, checkpoint
 and playback controls; no server or retraining is needed to view it.
+
+The [PPO notebook](notebooks/02b_ppo.ipynb) adds the clipped objective, frozen-batch
+updates and seeded diagnostics. The [PPO review guide](figures/cartpole/ppo/README.md)
+includes a separate short seven-method demonstration and an offline explorer
+with actual intermediate training checkpoints and matched animation examples.

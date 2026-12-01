@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CartPole · watch policies learn</title>
+<style>
+:root { color-scheme:light dark; font-family:var(--font-sans,system-ui,sans-serif); color:var(--foreground,light-dark(#18212d,#e5e9f0)); --cp-muted:var(--muted-foreground,light-dark(#596473,#aab5c3)); --cp-line:var(--border,light-dark(#d9dfe6,#3a4553)); --cp-card:var(--card,light-dark(#f5f7f9,#202934)); --cp-ink:var(--foreground,light-dark(#18212d,#e5e9f0)); --cp-accent:var(--primary,light-dark(#243c56,#d5e5f5)); --cp-on-accent:var(--primary-foreground,light-dark(#fff,#17212d)); }
+* { box-sizing:border-box; } body { margin:0; } #cartpole-explorer { max-width:1100px; margin:0 auto; }
+h1,h2,h3,p { margin:0; } h1 { font-size:1.5rem; font-weight:500; } h2 { font-size:1.15rem; font-weight:500; } h3 { font-size:1rem; font-weight:500; }
+header { margin:0 0 18px; } p { line-height:1.5; } .muted { color:var(--cp-muted); font-size:.9rem; } header p { margin-top:6px; }
+.controls { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:12px; } label { display:grid; gap:5px; font-size:.9rem; }
+select,button { font:inherit; color:var(--cp-ink); background:var(--cp-card); border:1px solid var(--cp-line); border-radius:var(--radius,7px); padding:9px 12px; min-height:42px; }
+button { cursor:pointer; } button.primary { background:var(--cp-accent); color:var(--cp-on-accent); }
+.playback { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:12px 0; } #scrub { flex:1; min-width:140px; accent-color:var(--cp-accent); } #clock { font-variant-numeric:tabular-nums; min-width:100px; font-size:.9rem; }
+#selection { margin-bottom:14px; } .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.grid.focused { grid-template-columns:minmax(0,1fr); max-width:680px; margin:0 auto; }
+.algorithm { padding:14px; background:var(--cp-card); border-radius:var(--radius,9px); min-width:0; }
+.card-head { display:flex; justify-content:space-between; gap:8px; align-items:baseline; flex-wrap:wrap; }
+.score { font-variant-numeric:tabular-nums; font-size:.9rem; } canvas { display:block; width:100%; aspect-ratio:2/1; margin-top:8px; }
+.card-foot { display:flex; gap:5px; justify-content:space-between; flex-wrap:wrap; font-size:.8rem; min-height:22px; color:var(--cp-muted); }
+.status { color:var(--cp-ink); } .done .status { font-weight:500; } .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; background:var(--series); }
+section { margin-top:22px; } .chart-wrap { position:relative; } #stage-marker { position:absolute; border-left:2px dashed var(--cp-ink); pointer-events:none; }
+.chart { display:block; width:100%; height:auto; margin-top:10px; border-radius:var(--radius,8px); } details { margin-top:14px; } summary { cursor:pointer; font-size:1rem; padding:8px 0; }
+.note { margin-top:12px; } .legend { margin-top:10px; } .sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); }
+@media(max-width:760px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:420px) { .controls { gap:8px; } .controls label { flex:1 1 140px; } .grid.focused { grid-template-columns:minmax(0,1fr); max-width:680px; margin:0 auto; }
+.algorithm { padding:10px; } .card-head { gap:2px; } .score { width:100%; } .card-foot { font-size:.75rem; } }
+@media(prefers-reduced-motion:reduce) { * { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<main id="cartpole-explorer">
+<header>
+<h1>Watch policies learn</h1>
+<p class="muted">Seven algorithms · three seeds · 30,000 interactions per seed. Choose a saved training stage, then press Play.</p>
+</header>
+<div class="controls">
+<label>Algorithm<select id="algorithm"><option value="all">Compare all seven</option></select></label>
+<label>Training seed<select id="seed" aria-label="Training seed"></select></label>
+<label>Evaluation example<select id="example"><option value="0">Example 1</option><option value="1">Example 2</option></select></label>
+<label>Training stage<select id="stage" aria-label="Training stage"></select></label>
+<label>Speed<select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1× real time</option><option value="2">2×</option></select></label>
+</div>
+<p id="selection" class="muted" aria-live="polite"></p>
+<div class="playback">
+<button id="play" class="primary" type="button">Pause</button><button id="restart" type="button">Restart</button>
+<label for="scrub" class="sr-only">Playback step</label><input id="scrub" type="range" min="0" max="500" step="1" value="0">
+<span id="clock">0.00 / 10.00 s</span>
+</div>
+<div id="algorithms" class="grid"></div>
+<p class="muted legend">Each card’s return is one episode’s surviving steps, out of the 500-step evaluation cap. Ended episodes hold their last frame. Dashed ground marks are the cart’s travel limits.</p>
+<section aria-labelledby="curves-title">
+<h2 id="curves-title">The learning curves behind the motion</h2>
+<p id="checkpoint-note" class="muted note">Choose a saved training stage to connect motion to these curves.</p>
+<div class="chart-wrap" id="learning-chart"><img class="chart" src="__LEARNING_IMAGE__" alt="Seven-method learning-stage curves: capped evaluation return versus training interactions; mean and one sample standard deviation across three training seeds."><div id="stage-marker" aria-hidden="true"></div></div>
+<details open><summary>Individual training seeds</summary>
+<img class="chart" src="__SEED_IMAGE__" alt="Individual-seed learning curves for full return, reward-to-go, Monte Carlo baseline, TD, five-step actor-critic, GAE and PPO, with the mean in black.">
+</details>
+</section>
+<details><summary>How these examples relate to the charts</summary>
+<p class="muted">All three training seeds and seven saved stages are available. This is a short 30,000-interaction demonstration, separate from the earlier 100,000-interaction, five-seed comparison. Examples 1 and 2 are the first two of each run’s five saved evaluation episodes; none were picked for a high score. Stochastic actions and episode returns match the saved evaluations. Each selectable stage has genuine saved weights. No intermediate policies are synthesized. Unchanged policies at adjacent stages are possible, for example while a Monte Carlo batch is incomplete. The curves average five evaluation episodes per training seed, then three training seeds, so a single animation need not match a curve’s mean.</p>
+<p class="muted note">These are recorded state/action trajectories replayed with a schematic cart and pole, interpolated between 20 ms observations. The drawing does not simulate a different controller. Training had no external time limit; evaluation stops at 500 steps. Reaching that cap is not proof of indefinite balancing. The shaded chart bands are seed standard deviations, not confidence intervals. Packet sizes, learning rates and optimizer workloads differ. Original episode-time discount weights can vanish in long surviving episodes; a flat curve alone does not prove stable ongoing learning.</p>
+</details>
+</main>
+<script id="trajectory-data" type="application/octet-stream">__TRAJECTORIES__</script>
+<script>
+(async()=>{
+'use strict';
+const root=document.getElementById('cartpole-explorer');
+const $=id=>root.querySelector('#'+id);
+const packed=Uint8Array.from(atob(document.getElementById('trajectory-data').textContent),c=>c.charCodeAt(0));
+const stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
+const data=JSON.parse(await new Response(stream).text());
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let position=0,maxStep=500,playing=false,lastTime=null,current=[],drawn=[];
+const cards=Object.entries(data.methods).map(([mode,method])=>{
+ const option=document.createElement('option');option.value=mode;option.textContent=method.label;$('algorithm').append(option);
+ const article=document.createElement('article');article.className='algorithm';article.dataset.mode=mode;
+ article.style.setProperty('--series',method.color);
+ article.innerHTML='<div class="card-head"><h3><span class="dot" aria-hidden="true"></span>'+method.label+'</h3><span class="score"></span></div><canvas width="600" height="300" role="img"></canvas><div class="card-foot"><span class="status"></span><span class="action"></span></div><div class="muted work"></div>';
+ $('algorithms').append(article);
+ return {mode,method,article,canvas:article.querySelector('canvas'),score:article.querySelector('.score'),status:article.querySelector('.status'),action:article.querySelector('.action'),work:article.querySelector('.work')};
+});
+for(const stage of data.stages){const option=document.createElement('option');option.value=stage;option.textContent=Number(stage).toLocaleString()+' interactions';$('stage').append(option);}
+for(const seed of data.seeds){const option=document.createElement('option');option.value=seed;option.textContent='Seed '+seed;$('seed').append(option);}
+function theme(){const css=getComputedStyle(root);return {ink:css.color,line:css.getPropertyValue('--cp-line').trim(),muted:css.getPropertyValue('--cp-muted').trim()};}
+// Canvas APIs cannot resolve var()/light-dark() strings. Resolve via a real element.
+function color(value){const probe=document.createElement('span');probe.style.color=value;root.append(probe);const resolved=getComputedStyle(probe).color;probe.remove();return resolved;}
+let palette,themeSignature;
+function refreshPalette(){const t=theme(),signature=JSON.stringify(t);if(signature===themeSignature)return;themeSignature=signature;palette={ink:t.ink,line:color(t.line),muted:color(t.muted)};drawn=[];render();}
+function ending(trace){if(trace.truncated)return '500-step cap';const s=trace.states.at(-1);return Math.abs(s[0])>2.4?'Cart travel limit':Math.abs(s[1])>.20944?'Pole angle limit':'Episode ended';}
+function draw(card,trace,step){
+ const canvas=card.canvas,ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+ const index=Math.min(Math.floor(step),trace.length),next=Math.min(index+1,trace.length),fraction=index===trace.length?0:step-Math.floor(step);
+ const a=trace.states[index],b=trace.states[next],x=a[0]+fraction*(b[0]-a[0]),theta=a[1]+fraction*(b[1]-a[1]);
+ const scale=w/5.6,ground=h*.78,cx=w/2+x*scale,pivot=ground-22;
+ ctx.clearRect(0,0,w,h);ctx.strokeStyle=palette.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(10,ground);ctx.lineTo(w-10,ground);ctx.stroke();
+ ctx.setLineDash([5,6]);for(const limit of [-2.4,2.4]){const px=w/2+limit*scale;ctx.beginPath();ctx.moveTo(px,ground-15);ctx.lineTo(px,ground+15);ctx.stroke();}ctx.setLineDash([]);
+ ctx.fillStyle=palette.ink;ctx.fillRect(cx-23,pivot-10,46,24);for(const offset of [-14,14]){ctx.beginPath();ctx.arc(cx+offset,ground-2,5,0,Math.PI*2);ctx.fill();}
+ ctx.strokeStyle=card.method.color;ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx,pivot);ctx.lineTo(cx+Math.sin(theta)*scale,pivot-Math.cos(theta)*scale);ctx.stroke();ctx.lineCap='butt';
+ ctx.fillStyle=palette.ink;ctx.beginPath();ctx.arc(cx,pivot,5,0,Math.PI*2);ctx.fill();
+ const ended=step>=trace.length;card.article.classList.toggle('done',ended);
+ card.status.textContent=ended?ending(trace):'Step '+index+' / '+trace.length;
+ const action=trace.actions[Math.min(index,trace.length-1)];card.action.textContent=ended?'Ended at '+(trace.length*.02).toFixed(2)+' s':(action===1?'Push right →':'← Push left');
+}
+function render(){
+ for(let i=0;i<cards.length;i++){
+  // Ended trajectories need no further redraw until a seek or selection change.
+  const frame=Math.min(position,current[i]?.length??0);
+  if(current[i]&&drawn[i]!==frame){draw(cards[i],current[i],frame);drawn[i]=frame;}
+ }
+ $('scrub').value=Math.floor(position);$('clock').textContent=(position*.02).toFixed(2)+' / '+(maxStep*.02).toFixed(2)+' s';
+ $('play').textContent=playing?'Pause':position>=maxStep?'Replay':'Play';
+ $('play').setAttribute('aria-label',playing?'Pause animations':position>=maxStep?'Replay animations':'Play animations');
+}
+function select(event){
+ const seed=$('seed').value,stage=$('stage').value,example=Number($('example').value);
+ current=cards.map(card=>data.traces[card.mode][seed][stage][example]);maxStep=Math.max(...current.map(t=>t.length));position=0;lastTime=null;playing=Boolean(event)&&!reduced.matches;drawn=[];
+ $('scrub').max=maxStep;
+ cards.forEach((card,i)=>{card.score.textContent=current[i].return_+' / 500';card.work.textContent=current[i].actor_updates+' actor updates · '+current[i].cycles+' collection/update batches';card.canvas.setAttribute('aria-label',card.method.label+', training seed '+seed+', example '+(example+1)+', '+stage+' checkpoint. Episode return '+current[i].return_+'.');});
+ $('selection').textContent='Training seed '+seed+' · evaluation seed '+current[0].environment_seed+' · '+(stage==='0'?'before training':'after '+Number(stage).toLocaleString()+' interactions')+' · stochastic actions';
+ if(data.chart_bounds){const b=data.chart_bounds,m=$('stage-marker');m.style.left=((b.x0+(b.x1-b.x0)*Number(stage)/data.stages.at(-1))*100)+'%';m.style.top=((1-b.y1)*100)+'%';m.style.height=((b.y1-b.y0)*100)+'%';}
+ $('checkpoint-note').textContent='Selected checkpoint: '+Number(stage).toLocaleString()+' interactions. Click the chart to select a saved stage. Card scores are single episodes; curves average five evaluations per seed and three training seeds.';
+ render();
+}
+$('algorithm').addEventListener('change',()=>{const selected=$('algorithm').value;cards.forEach(card=>{card.article.hidden=selected!=='all'&&card.mode!==selected;});$('algorithms').classList.toggle('focused',selected!=='all');});
+$('learning-chart').addEventListener('click',event=>{if(!data.chart_bounds)return;const box=$('learning-chart').getBoundingClientRect(),b=data.chart_bounds;const fraction=Math.max(0,Math.min(1,((event.clientX-box.left)/box.width-b.x0)/(b.x1-b.x0)));$('stage').selectedIndex=Math.round(fraction*(data.stages.length-1));select(event);});
+for(const id of ['seed','example','stage'])$(id).addEventListener('change',select);
+$('play').addEventListener('click',()=>{if(position>=maxStep)position=0;playing=!playing;lastTime=null;render();});
+$('restart').addEventListener('click',()=>{position=0;playing=true;lastTime=null;drawn=[];render();});
+$('scrub').addEventListener('input',()=>{position=Number($('scrub').value);playing=false;lastTime=null;drawn=[];render();});
+function tick(now){if(lastTime!==null&&playing){position=Math.min(maxStep,position+(now-lastTime)/1000/data.timestep_seconds*Number($('speed').value));if(position>=maxStep)playing=false;render();}lastTime=now;requestAnimationFrame(tick);}
+refreshPalette();select();requestAnimationFrame(tick);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',refreshPalette);
+new MutationObserver(refreshPalette).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
+reduced.addEventListener('change',()=>{if(reduced.matches){playing=false;render();}});
+})().catch(error=>{const node=document.getElementById('selection');node.textContent='Unable to load replay data. Open in a current browser with gzip decompression support.';node.setAttribute('role','alert');console.error(error);});
+</script>
+</body>
+</html>
