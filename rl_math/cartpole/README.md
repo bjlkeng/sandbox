@@ -55,3 +55,16 @@ truncation and rollout cutoffs retain their own pre-reset final values. Original
 times and update counts remain recorded. A worked reset-inside-batch test checks
 targets(7,12,104) with n covering the available segments; it never includes the
 reset episode's reward in an earlier target.
+
+The `gae` mode selects the shared GAE helper (default lambda.95) with the same
+frozen rollout-time predictions and Adam update. Its critic target is Ahat+Vhat,
+formed BEFORE any optional actor-advantage normalization, and detached for every
+critic epoch. Lambda0 matches TD; lambda1 matches the full bootstrapped rollout
+return, with terminal/truncation/reset semantics inherited from the shared helper.
+Configuration records lambda, rollout length, advantage_normalization(defaultfalse)
+and entropy_coefficient(default0). Optional normalization changes only the actor
+signal; an optional entropy bonus uses the same outer episode-time weights.
+Both remain disabled in the declared comparison. Policy sampling provides
+exploration; an entropy bonus can encourage less concentrated action probabilities.
+GAE changes the estimator, while PPO would change the actor objective/optimizer
+procedure; no PPO implementation is included in this epic.

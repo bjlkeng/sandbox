@@ -26,7 +26,7 @@ from cartpole.evaluation import evaluate
 from cartpole.rollouts import Collector
 
 
-MODES=('full_return','reward_to_go','baseline','td','n_step')
+MODES=('full_return','reward_to_go','baseline','td','n_step','gae')
 
 
 @dataclass(frozen=True)
@@ -47,6 +47,9 @@ class TrainConfig:
     threads: int = 1
     rollout_length: int = 32
     n_steps: int = 5
+    gae_lambda: float = .95
+    advantage_normalization: bool = False
+    entropy_coefficient: float = 0.
 
     def validate(self):
         if self.mode not in MODES or self.device not in ('cpu','cuda'):
@@ -55,6 +58,11 @@ class TrainConfig:
             if type(getattr(self,name)) is not int or getattr(self,name)<1:raise ValueError(name+' must be positive integer')
         if type(self.seed) is not int or self.seed<0:raise ValueError('seed must be nonnegative integer')
         if not 0<=self.gamma<=1:raise ValueError('gamma must be in[0,1]')
+        if not 0<=self.gae_lambda<=1:raise ValueError('lambda must be in[0,1]')
+        if type(self.advantage_normalization) is not bool:raise ValueError('normalization must be boolean')
+        if not math.isfinite(self.entropy_coefficient) or self.entropy_coefficient<0:raise ValueError('invalid entropy coefficient')
+        if self.mode in ('full_return','reward_to_go','baseline') and (self.advantage_normalization or self.entropy_coefficient):
+            raise ValueError('MC comparison keeps normalization/entropy disabled')
         for x in (self.actor_lr,self.critic_lr,self.max_grad_norm):
             if not math.isfinite(x) or x<=0:raise ValueError('rates/clip must be positive finite')
 
@@ -94,16 +102,19 @@ def ac_update(actor,critic,ao,co,steps,cfg):
     actions=torch.tensor([s.action for s in steps],device=cfg.device)
     values=critic(observations)
     with torch.no_grad():next_values=critic(successors)
+    distribution=actor.distribution(observations)
     actor_loss,critic_loss,advantage,target=actor_critic_losses(
-        actor.distribution(observations).log_prob(actions),[s.reward for s in steps],values,next_values,
+        distribution.log_prob(actions),[s.reward for s in steps],values,next_values,
         [s.terminated for s in steps],[s.truncated for s in steps],[s.t for s in steps],cfg.gamma,
-        episode_count=len({s.episode_id for s in steps}),n=cfg.n_steps if cfg.mode=="n_step" else 1)
+        episode_count=len({s.episode_id for s in steps}),n=cfg.n_steps if cfg.mode=="n_step" else 1,
+        lambda_=cfg.gae_lambda if cfg.mode=='gae' else None,normalize_advantages=cfg.advantage_normalization,
+        entropy=distribution.entropy(),entropy_coefficient=cfg.entropy_coefficient)
     result=step_loss(actor_loss,actor.parameters(),ao,max_grad_norm=cfg.max_grad_norm)
     vm=step_loss(critic_loss,critic.parameters(),co,max_grad_norm=cfg.max_grad_norm)
     for _ in range(1,cfg.critic_epochs):
         vm=step_loss(value_loss(critic(observations),target),critic.parameters(),co,max_grad_norm=cfg.max_grad_norm)
     result.update(value_loss=vm['loss'],critic_updates=cfg.critic_epochs,rollout_length=len(steps),
-                  start_t=steps[0].t,end_t=steps[-1].t,mean_advantage=advantage.mean().item(),target_mean=target.mean().item())
+                  start_t=steps[0].t,end_t=steps[-1].t,mean_advantage=advantage.mean().item(),target_mean=target.mean().item(),policy_entropy=distribution.entropy().detach().mean().item())
     return result
 
 
@@ -146,14 +157,14 @@ def train(cfg,output_dir):
     save_checkpoint(output_dir/'initial.pt',actor,critic,cfg,0)
     evaluate_now(0)
     batch,tail,last_rollout=[],[],[]
-    if cfg.mode in ('td','n_step'):
+    if cfg.mode in ('td','n_step','gae'):
         raw['objective']['actor_weights']='sum gamma**original_episode_t per one-episode segment; policy may change between segments'
 
     with gym.make('CartPole-v1',max_episode_steps=-1) as env:
         collector=Collector(env,actor,seed_base=cfg.seed*10000000+100000,
                             action_seed=cfg.seed*10000000+200000)
         while collector.interactions<cfg.budget:
-            if cfg.mode in ('td','n_step'):
+            if cfg.mode in ('td','n_step','gae'):
                 count=min(cfg.rollout_length,cfg.budget-collector.interactions,
                           cfg.eval_interval-collector.interactions%cfg.eval_interval)
                 last_rollout=collector.collect_steps(count,stop_at_boundary=True)
