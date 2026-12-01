@@ -33,3 +33,17 @@ uv run --locked python -m cartpole.train show runs/train-review
 fixed-seed CPU update/evaluation values are tested for agreement. Defaults are
 separate two64-unit tanh MLPs, float32, Adam, recorded gradient clipping (raw
 pre-clip norms retained), one CPU thread, no advantage normalization/entropy bonus.
+
+The `td` mode updates from bounded one-episode segments (at most32 steps), using
+r+gamma*V(next) with zero bootstrap only at physical termination. A cutoff or
+external truncation retains the final observation's value. Targets freeze before
+both actor/critic steps; critic regression reuses those targets across its epochs.
+Actor weights retain original episode times and SUM each segment (one episode
+represented per update), rather than averaging transitions. Policies may change
+between segments, so these training steps are not exact frozen full-episode
+policy gradients. Raw update counts/segment times are recorded.
+
+A2C commonly collects synchronously then updates from the resulting advantages.
+A3C uses asynchronous workers updating shared parameters. These are collection/
+update arrangements around actor-critic, not new advantage identities. This
+implementation has one synchronous environment and no worker system.
