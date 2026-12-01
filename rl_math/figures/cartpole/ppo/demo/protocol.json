@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "methods": [
+    "full_return",
+    "reward_to_go",
+    "baseline",
+    "td",
+    "n_step",
+    "gae",
+    "ppo"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "checkpoints": [
+    0,
+    5000,
+    10000,
+    15000,
+    20000,
+    25000,
+    30000
+  ],
+  "configs": {
+    "full_return": {
+      "mode": "full_return",
+      "seed": 0,
+      "budget": 30000,
+      "device": "cuda",
+      "gamma": 0.99,
+      "actor_lr": 0.003,
+      "critic_lr": 0.003,
+      "episodes_per_batch": 8,
+      "critic_epochs": 5,
+      "max_grad_norm": 10.0,
+      "eval_interval": 5000,
+      "eval_episodes": 5,
+      "evaluation_greedy": false,
+      "threads": 1,
+      "rollout_length": 32,
+      "n_steps": 5,
+      "gae_lambda": 0.95,
+      "advantage_normalization": false,
+      "entropy_coefficient": 0.0
+    },
+    "reward_to_go": {
+      "mode": "reward_to_go",
+      "seed": 0,
+      "budget": 30000,
+      "device": "cuda",
+      "gamma": 0.99,
+      "actor_lr": 0.003,
+      "critic_lr": 0.003,
+      "episodes_per_batch": 8,
+      "critic_epochs": 5,
+      "max_grad_norm": 10.0,
+      "eval_interval": 5000,
+      "eval_episodes": 5,
+      "evaluation_greedy": false,
+      "threads": 1,
+      "rollout_length": 32,
+      "n_steps": 5,
+      "gae_lambda": 0.95,
+      "advantage_normalization": false,
+      "entropy_coefficient": 0.0
+    },
+    "baseline": {
+      "mode": "baseline",
+      "seed": 0,
+      "budget": 30000,
+      "device": "cuda",
+      "gamma": 0.99,
+      "actor_lr": 0.003,
+      "critic_lr": 0.003,
+      "episodes_per_batch": 8,
+      "critic_epochs": 5,
+      "max_grad_norm": 10.0,
+      "eval_interval": 5000,
+      "eval_episodes": 5,
+      "evaluation_greedy": false,
+      "threads": 1,
+      "rollout_length": 32,
+      "n_steps": 5,
+      "gae_lambda": 0.95,
+      "advantage_normalization": false,
+      "entropy_coefficient": 0.0
+    },
+    "td": {
+      "mode": "td",
+      "seed": 0,
+      "budget": 30000,
+      "device": "cuda",
+      "gamma": 0.99,
+      "actor_lr": 0.003,
+      "critic_lr": 0.003,
+      "episodes_per_batch": 8,
+      "critic_epochs": 5,
+      "max_grad_norm": 10.0,
+      "eval_interval": 5000,
+      "eval_episodes": 5,
+      "evaluation_greedy": false,
+      "threads": 1,
+      "rollout_length": 32,
+      "n_steps": 5,
+      "gae_lambda": 0.95,
+      "advantage_normalization": false,
+      "entropy_coefficient": 0.0
+    },
+    "n_step": {
+      "mode": "n_step",
+      "seed": 0,
+      "budget": 30000,
+      "device": "cuda",
+      "gamma": 0.99,
+      "actor_lr": 0.003,
+      "critic_lr": 0.003,
+      "episodes_per_batch": 8,
+      "critic_epochs": 5,
+      "max_grad_norm": 10.0,
+      "eval_interval": 5000,
+      "eval_episodes": 5,
+      "evaluation_greedy": false,
+      "threads": 1,
+      "rollout_length": 32,
+      "n_steps": 5,
+      "gae_lambda": 0.95,
+      "advantage_normalization": false,
+      "entropy_coefficient": 0.0
+    },
+    "gae": {
+      "mode": "gae",
+      "seed": 0,
+      "budget": 30000,
+      "device": "cuda",
+      "gamma": 0.99,
+      "actor_lr": 0.003,
+      "critic_lr": 0.003,
+      "episodes_per_batch": 8,
+      "critic_epochs": 5,
+      "max_grad_norm": 10.0,
+      "eval_interval": 5000,
+      "eval_episodes": 5,
+      "evaluation_greedy": false,
+      "threads": 1,
+      "rollout_length": 32,
+      "n_steps": 5,
+      "gae_lambda": 0.95,
+      "advantage_normalization": false,
+      "entropy_coefficient": 0.0
+    }
+  },
+  "ppo_config": {
+    "mode": "ppo",
+    "seed": 0,
+    "budget": 30000,
+    "device": "cuda",
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "actor_lr": 0.001,
+    "critic_lr": 0.003,
+    "rollout_length": 256,
+    "epochs": 4,
+    "minibatch_size": 64,
+    "clip_range": 0.2,
+    "target_kl": 0.03,
+    "max_grad_norm": 10.0,
+    "advantage_normalization": false,
+    "entropy_coefficient": 0.0,
+    "eval_interval": 5000,
+    "eval_episodes": 5,
+    "evaluation_greedy": false,
+    "threads": 1
+  },
+  "pilot_summary": {
+    "pilots": [
+      {
+        "config": {
+          "mode": "ppo",
+          "seed": 901,
+          "budget": 10000,
+          "device": "cuda",
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "actor_lr": 0.0003,
+          "critic_lr": 0.003,
+          "rollout_length": 256,
+          "epochs": 4,
+          "minibatch_size": 64,
+          "clip_range": 0.2,
+          "target_kl": 0.03,
+          "max_grad_norm": 10.0,
+          "advantage_normalization": false,
+          "entropy_coefficient": 0.0,
+          "eval_interval": 5000,
+          "eval_episodes": 3,
+          "evaluation_greedy": false,
+          "threads": 1
+        },
+        "evaluations": [
+          {
+            "seeds": [
+              2009010000,
+              2009010001,
+              2009010002
+            ],
+            "returns": [
+              40.0,
+              36.0,
+              25.0
+            ],
+            "lengths": [
+              40,
+              36,
+              25
+            ],
+            "interactions": 101,
+            "mode": "stochastic",
+            "cap": 500,
+            "train_interactions": 0,
+            "mean_return": 33.666666666666664,
+            "actor_updates": 0,
+            "cycles": 0
+          },
+          {
+            "seeds": [
+              2009010000,
+              2009010001,
+              2009010002
+            ],
+            "returns": [
+              141.0,
+              113.0,
+              45.0
+            ],
+            "lengths": [
+              141,
+              113,
+              45
+            ],
+            "interactions": 299,
+            "mode": "stochastic",
+            "cap": 500,
+            "train_interactions": 5000,
+            "mean_return": 99.66666666666667,
+            "actor_updates": 316,
+            "cycles": 20
+          },
+          {
+            "seeds": [
+              2009010000,
+              2009010001,
+              2009010002
+            ],
+            "returns": [
+              134.0,
+              264.0,
+              339.0
+            ],
+            "lengths": [
+              134,
+              264,
+              339
+            ],
+            "interactions": 737,
+            "mode": "stochastic",
+            "cap": 500,
+            "train_interactions": 10000,
+            "mean_return": 245.66666666666666,
+            "actor_updates": 632,
+            "cycles": 40
+          }
+        ],
+        "versions": {
+          "python": "3.11.15",
+          "numpy": "2.4.6",
+          "torch": "2.15.0+cu132",
+          "cuda": "13.2",
+          "gymnasium": "1.4.0"
+        },
+        "actor_updates": 632,
+        "cycles": 40,
+        "early_stopped_cycles": 0,
+        "runtime_seconds": {
+          "total": 11.072288298979402,
+          "evaluation": 0.6447632829658687
+        },
+        "maximum_approx_kl": 0.015984270721673965,
+        "maximum_exact_kl": 0.016717996448278427
+      },
+      {
+        "config": {
+          "mode": "ppo",
+          "seed": 901,
+          "budget": 10000,
+          "device": "cuda",
+          "gamma": 0.99,
+          "gae_lambda": 0.95,
+          "actor_lr": 0.001,
+          "critic_lr": 0.003,
+          "rollout_length": 256,
+          "epochs": 4,
+          "minibatch_size": 64,
+          "clip_range": 0.2,
+          "target_kl": 0.03,
+          "max_grad_norm": 10.0,
+          "advantage_normalization": false,
+          "entropy_coefficient": 0.0,
+          "eval_interval": 5000,
+          "eval_episodes": 3,
+          "evaluation_greedy": false,
+          "threads": 1
+        },
+        "evaluations": [
+          {
+            "seeds": [
+              2009010000,
+              2009010001,
+              2009010002
+            ],
+            "returns": [
+              40.0,
+              36.0,
+              25.0
+            ],
+            "lengths": [
+              40,
+              36,
+              25
+            ],
+            "interactions": 101,
+            "mode": "stochastic",
+            "cap": 500,
+            "train_interactions": 0,
+            "mean_return": 33.666666666666664,
+            "actor_updates": 0,
+            "cycles": 0
+          },
+          {
+            "seeds": [
+              2009010000,
+              2009010001,
+              2009010002
+            ],
+            "returns": [
+              130.0,
+              142.0,
+              155.0
+            ],
+            "lengths": [
+              130,
+              142,
+              155
+            ],
+            "interactions": 427,
+            "mode": "stochastic",
+            "cap": 500,
+            "train_interactions": 5000,
+            "mean_return": 142.33333333333334,
+            "actor_updates": 313,
+            "cycles": 20
+          },
+          {
+            "seeds": [
+              2009010000,
+              2009010001,
+              2009010002
+            ],
+            "returns": [
+              327.0,
+              249.0,
+              218.0
+            ],
+            "lengths": [
+              327,
+              249,
+              218
+            ],
+            "interactions": 794,
+            "mode": "stochastic",
+            "cap": 500,
+            "train_interactions": 10000,
+            "mean_return": 264.6666666666667,
+            "actor_updates": 628,
+            "cycles": 40
+          }
+        ],
+        "versions": {
+          "python": "3.11.15",
+          "numpy": "2.4.6",
+          "torch": "2.15.0+cu132",
+          "cuda": "13.2",
+          "gymnasium": "1.4.0"
+        },
+        "actor_updates": 628,
+        "cycles": 40,
+        "early_stopped_cycles": 2,
+        "runtime_seconds": {
+          "total": 9.836085377028212,
+          "evaluation": 0.6794198059942573
+        },
+        "maximum_approx_kl": 0.03500857204198837,
+        "maximum_exact_kl": 0.03720119595527649
+      }
+    ],
+    "selection": "larger final pilot mean; tie lower actor rate; freeze before final demonstration"
+  },
+  "workers": 3,
+  "selection": "First two evaluation episodes for every seed, method and saved stage; no best-case selection",
+  "scope": "Short 30k-interaction/3-seed learning-stage demonstration; distinct from prior 100k/5-seed experiment",
+  "objective": "Preserve original discounted-start-state time weights; uncapped training / capped500 evaluation",
+  "limits": "Different packet sizes, actor/critic update counts, learning rates and clipping; no isolated optimizer or universal ranking claim"
+}

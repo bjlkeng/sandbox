@@ -124,10 +124,11 @@ def save_checkpoint(path,actor,critic,cfg,step):
                 'config':asdict(cfg),'train_interactions':step},path)
 
 
-def train(cfg,output_dir):
+def train(cfg,output_dir,*,save_evaluation_checkpoints=False):
     cfg.validate();output_dir=Path(output_dir)
     output_dir.mkdir(parents=True,exist_ok=False)
     (output_dir/'config.json').write_text(json.dumps(asdict(cfg),indent=2)+'\n')
+    if save_evaluation_checkpoints:(output_dir/'checkpoints').mkdir()
     torch.set_num_threads(cfg.threads);torch.manual_seed(cfg.seed)
     started=perf_counter()
     actor=CategoricalMLPPolicy(4,2,device=cfg.device)
@@ -143,6 +144,8 @@ def train(cfg,output_dir):
                      'cuda':torch.version.cuda,'gymnasium':gym.__version__},
          'device':str(next(actor.parameters()).device),
          'gpu':torch.cuda.get_device_name() if cfg.device=='cuda' else None}
+    raw['checkpoints']=[]
+    raw['checkpoint_policy']='every evaluation' if save_evaluation_checkpoints else 'initial/final only'
     evaluation_seconds=0.
     def evaluate_now(step):
         nonlocal evaluation_seconds
@@ -151,6 +154,11 @@ def train(cfg,output_dir):
         item=evaluate(actor,seeds,action_seed=900000000+cfg.seed,greedy=cfg.evaluation_greedy)
         item['train_interactions']=step;item['mean_return']=float(np.mean(item['returns']))
         raw['evaluations'].append(item);evaluation_seconds+=perf_counter()-start
+        if save_evaluation_checkpoints:
+            relative=f'checkpoints/step{step:08d}.pt'
+            save_checkpoint(output_dir/relative,actor,critic,cfg,step)
+            raw['checkpoints'].append(dict(train_interactions=step,path=relative,
+                actor_updates=len(raw['updates']),cycles=len(raw['updates'])))
         raw['runtime_seconds']={'total':perf_counter()-started,'evaluation':evaluation_seconds}
         (output_dir/'metrics.json').write_text(json.dumps(raw,indent=2,allow_nan=False)+'\n')
         print(f'{cfg.mode} seed{cfg.seed} train={step}/{cfg.budget} eval={item["mean_return"]:.1f}',flush=True)
@@ -203,6 +211,7 @@ def main(argv=None):
     run=commands.add_parser('run')
     run.add_argument('--config',type=Path)
     run.add_argument('--output-dir',type=Path,required=True)
+    run.add_argument('--save-evaluation-checkpoints',action='store_true')
     for name,kind in (('mode',str),('seed',int),('budget',int),('device',str),('eval-interval',int),('eval-episodes',int)):
         run.add_argument('--'+name,type=kind)
     show=commands.add_parser('show');show.add_argument('path',type=Path)
@@ -213,6 +222,6 @@ def main(argv=None):
         print('Final capped evaluation:',raw['evaluations'][-1]['returns']);return
     cfg=TrainConfig(**json.loads(args.config.read_text())) if args.config else TrainConfig()
     overrides={k:getattr(args,k) for k in ('mode','seed','budget','device','eval_interval','eval_episodes') if getattr(args,k) is not None}
-    train(replace(cfg,**overrides),args.output_dir)
+    train(replace(cfg,**overrides),args.output_dir,save_evaluation_checkpoints=args.save_evaluation_checkpoints)
 
 if __name__=='__main__':main()
