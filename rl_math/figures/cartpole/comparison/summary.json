@@ -1,0 +1,1950 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "schema_version": 1,
+    "methods": [
+      "full_return",
+      "reward_to_go",
+      "baseline",
+      "td",
+      "n_step",
+      "gae"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "common_config": {
+      "mode": "baseline",
+      "seed": 0,
+      "budget": 100000,
+      "device": "cuda",
+      "gamma": 0.99,
+      "actor_lr": 0.003,
+      "critic_lr": 0.003,
+      "episodes_per_batch": 8,
+      "critic_epochs": 5,
+      "max_grad_norm": 10.0,
+      "eval_interval": 10000,
+      "eval_episodes": 5,
+      "evaluation_greedy": false,
+      "threads": 1,
+      "rollout_length": 32,
+      "n_steps": 5,
+      "gae_lambda": 0.95,
+      "advantage_normalization": false,
+      "entropy_coefficient": 0.0
+    },
+    "pilot_records": [
+      {
+        "name": "full_return-0.003-cpu",
+        "mode": "full_return",
+        "actor_lr": 0.003,
+        "device": "cpu",
+        "final_mean": 16.333333333333332,
+        "actor_updates": 17,
+        "runtime_seconds": {
+          "total": 3.009454219136387,
+          "evaluation": 0.026247549802064896
+        }
+      },
+      {
+        "name": "reward_to_go-0.003-cpu",
+        "mode": "reward_to_go",
+        "actor_lr": 0.003,
+        "device": "cpu",
+        "final_mean": 27.0,
+        "actor_updates": 14,
+        "runtime_seconds": {
+          "total": 0.5164359761402011,
+          "evaluation": 0.023812638828530908
+        }
+      },
+      {
+        "name": "baseline-0.003-cpu",
+        "mode": "baseline",
+        "actor_lr": 0.003,
+        "device": "cpu",
+        "final_mean": 67.33333333333333,
+        "actor_updates": 12,
+        "runtime_seconds": {
+          "total": 0.583972463849932,
+          "evaluation": 0.03830115566961467
+        }
+      },
+      {
+        "name": "td-0.003-cpu",
+        "mode": "td",
+        "actor_lr": 0.003,
+        "device": "cpu",
+        "final_mean": 86.33333333333333,
+        "actor_updates": 144,
+        "runtime_seconds": {
+          "total": 1.2100969450548291,
+          "evaluation": 0.04427529405802488
+        }
+      },
+      {
+        "name": "n_step-0.003-cpu",
+        "mode": "n_step",
+        "actor_lr": 0.003,
+        "device": "cpu",
+        "final_mean": 143.33333333333334,
+        "actor_updates": 119,
+        "runtime_seconds": {
+          "total": 1.1636237220373005,
+          "evaluation": 0.12174668302759528
+        }
+      },
+      {
+        "name": "gae-0.003-cpu",
+        "mode": "gae",
+        "actor_lr": 0.003,
+        "device": "cpu",
+        "final_mean": 153.0,
+        "actor_updates": 120,
+        "runtime_seconds": {
+          "total": 1.3815886720549315,
+          "evaluation": 0.08852512342855334
+        }
+      },
+      {
+        "name": "baseline-0.001-cpu",
+        "mode": "baseline",
+        "actor_lr": 0.001,
+        "device": "cpu",
+        "final_mean": 35.0,
+        "actor_updates": 13,
+        "runtime_seconds": {
+          "total": 0.583329678978771,
+          "evaluation": 0.02953881095163524
+        }
+      },
+      {
+        "name": "gae-0.001-cpu",
+        "mode": "gae",
+        "actor_lr": 0.001,
+        "device": "cpu",
+        "final_mean": 126.33333333333333,
+        "actor_updates": 128,
+        "runtime_seconds": {
+          "total": 1.2079312910791487,
+          "evaluation": 0.07892306102439761
+        }
+      },
+      {
+        "name": "gae-0.003-cuda",
+        "mode": "gae",
+        "actor_lr": 0.003,
+        "device": "cuda",
+        "final_mean": 188.66666666666666,
+        "actor_updates": 125,
+        "runtime_seconds": {
+          "total": 4.335794372949749,
+          "evaluation": 0.5582580927293748
+        }
+      }
+    ],
+    "rate_selection_scores": {
+      "0.001": 80.66666666666666,
+      "0.003": 110.16666666666666
+    },
+    "selected_actor_lr": 0.003,
+    "selection_rule": "CPU pilot seed901 baseline/GAE mean final return; tie lower rate; no post-comparison retuning",
+    "device_choice": "CUDA requested; CPU reference/timing pilots retained; not a speed-optimality claim",
+    "scope": "100000 training interactions per run; evaluation additional; five seeds; same actor capacity",
+    "normalization": false,
+    "entropy_coefficient": 0.0,
+    "workers": 3
+  },
+  "execution": {
+    "runs": [
+      {
+        "mode": "full_return",
+        "seed": 1,
+        "path": "full_return/seed1",
+        "final_mean": 149.4
+      },
+      {
+        "mode": "full_return",
+        "seed": 0,
+        "path": "full_return/seed0",
+        "final_mean": 34.0
+      },
+      {
+        "mode": "full_return",
+        "seed": 2,
+        "path": "full_return/seed2",
+        "final_mean": 32.4
+      },
+      {
+        "mode": "full_return",
+        "seed": 3,
+        "path": "full_return/seed3",
+        "final_mean": 74.4
+      },
+      {
+        "mode": "full_return",
+        "seed": 4,
+        "path": "full_return/seed4",
+        "final_mean": 160.8
+      },
+      {
+        "mode": "reward_to_go",
+        "seed": 0,
+        "path": "reward_to_go/seed0",
+        "final_mean": 451.2
+      },
+      {
+        "mode": "reward_to_go",
+        "seed": 1,
+        "path": "reward_to_go/seed1",
+        "final_mean": 319.0
+      },
+      {
+        "mode": "reward_to_go",
+        "seed": 2,
+        "path": "reward_to_go/seed2",
+        "final_mean": 362.6
+      },
+      {
+        "mode": "reward_to_go",
+        "seed": 3,
+        "path": "reward_to_go/seed3",
+        "final_mean": 457.8
+      },
+      {
+        "mode": "reward_to_go",
+        "seed": 4,
+        "path": "reward_to_go/seed4",
+        "final_mean": 213.4
+      },
+      {
+        "mode": "baseline",
+        "seed": 0,
+        "path": "baseline/seed0",
+        "final_mean": 217.4
+      },
+      {
+        "mode": "baseline",
+        "seed": 1,
+        "path": "baseline/seed1",
+        "final_mean": 408.6
+      },
+      {
+        "mode": "baseline",
+        "seed": 2,
+        "path": "baseline/seed2",
+        "final_mean": 288.8
+      },
+      {
+        "mode": "baseline",
+        "seed": 3,
+        "path": "baseline/seed3",
+        "final_mean": 345.6
+      },
+      {
+        "mode": "baseline",
+        "seed": 4,
+        "path": "baseline/seed4",
+        "final_mean": 284.6
+      },
+      {
+        "mode": "td",
+        "seed": 0,
+        "path": "td/seed0",
+        "final_mean": 500.0
+      },
+      {
+        "mode": "td",
+        "seed": 1,
+        "path": "td/seed1",
+        "final_mean": 500.0
+      },
+      {
+        "mode": "td",
+        "seed": 2,
+        "path": "td/seed2",
+        "final_mean": 500.0
+      },
+      {
+        "mode": "td",
+        "seed": 3,
+        "path": "td/seed3",
+        "final_mean": 500.0
+      },
+      {
+        "mode": "td",
+        "seed": 4,
+        "path": "td/seed4",
+        "final_mean": 500.0
+      },
+      {
+        "mode": "n_step",
+        "seed": 0,
+        "path": "n_step/seed0",
+        "final_mean": 500.0
+      },
+      {
+        "mode": "n_step",
+        "seed": 1,
+        "path": "n_step/seed1",
+        "final_mean": 500.0
+      },
+      {
+        "mode": "n_step",
+        "seed": 2,
+        "path": "n_step/seed2",
+        "final_mean": 500.0
+      },
+      {
+        "mode": "n_step",
+        "seed": 3,
+        "path": "n_step/seed3",
+        "final_mean": 500.0
+      },
+      {
+        "mode": "n_step",
+        "seed": 4,
+        "path": "n_step/seed4",
+        "final_mean": 500.0
+      },
+      {
+        "mode": "gae",
+        "seed": 0,
+        "path": "gae/seed0",
+        "final_mean": 500.0
+      },
+      {
+        "mode": "gae",
+        "seed": 1,
+        "path": "gae/seed1",
+        "final_mean": 500.0
+      },
+      {
+        "mode": "gae",
+        "seed": 2,
+        "path": "gae/seed2",
+        "final_mean": 500.0
+      },
+      {
+        "mode": "gae",
+        "seed": 3,
+        "path": "gae/seed3",
+        "final_mean": 500.0
+      },
+      {
+        "mode": "gae",
+        "seed": 4,
+        "path": "gae/seed4",
+        "final_mean": 500.0
+      }
+    ],
+    "workers": 3,
+    "wall_seconds": 2163.4736202450003
+  },
+  "methods": {
+    "full_return": {
+      "times": [
+        0,
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000,
+        100000
+      ],
+      "seed_returns": [
+        [
+          29.4,
+          85.4,
+          73.0,
+          33.8,
+          70.6,
+          24.8,
+          66.4,
+          66.6,
+          29.6,
+          31.4,
+          34.0
+        ],
+        [
+          24.2,
+          67.6,
+          63.2,
+          45.4,
+          51.6,
+          47.4,
+          59.2,
+          74.0,
+          65.8,
+          101.4,
+          149.4
+        ],
+        [
+          21.8,
+          97.2,
+          102.8,
+          88.0,
+          82.4,
+          66.8,
+          189.8,
+          266.2,
+          240.4,
+          181.6,
+          32.4
+        ],
+        [
+          23.2,
+          26.6,
+          54.2,
+          65.2,
+          30.6,
+          66.6,
+          52.2,
+          59.0,
+          53.2,
+          56.2,
+          74.4
+        ],
+        [
+          14.8,
+          60.6,
+          66.8,
+          42.8,
+          61.8,
+          75.0,
+          105.2,
+          70.8,
+          92.2,
+          58.6,
+          160.8
+        ]
+      ],
+      "mean": [
+        22.68,
+        67.48,
+        72.0,
+        55.04,
+        59.4,
+        56.120000000000005,
+        94.56,
+        107.31999999999998,
+        96.24,
+        85.84,
+        90.20000000000002
+      ],
+      "seed_standard_deviation": [
+        5.258516901180407,
+        27.032055045815515,
+        18.513238506539043,
+        21.699493081636724,
+        19.688067452139634,
+        20.231954922844206,
+        57.0560075715082,
+        88.99399979773916,
+        83.69341670645309,
+        59.15308952201905,
+        61.72098508611152
+      ],
+      "gradient_norms": [
+        {
+          "interactions": 10000,
+          "count": 222,
+          "q25": 16.580036163330078,
+          "median": 51.98918914794922,
+          "q75": 121.25124168395996,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 20000,
+          "count": 90,
+          "q25": 151.86399841308594,
+          "median": 230.2127227783203,
+          "q75": 364.490234375,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 30000,
+          "count": 114,
+          "q25": 91.58469581604004,
+          "median": 150.8571014404297,
+          "q75": 275.33453369140625,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 40000,
+          "count": 102,
+          "q25": 109.58562278747559,
+          "median": 186.63572692871094,
+          "q75": 282.95692443847656,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 50000,
+          "count": 137,
+          "q25": 78.23681640625,
+          "median": 135.1200408935547,
+          "q75": 260.96881103515625,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 60000,
+          "count": 107,
+          "q25": 88.4407958984375,
+          "median": 172.1582489013672,
+          "q75": 319.80653381347656,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 70000,
+          "count": 84,
+          "q25": 127.852783203125,
+          "median": 229.11273193359375,
+          "q75": 357.1996841430664,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 80000,
+          "count": 99,
+          "q25": 91.18306732177734,
+          "median": 152.53536987304688,
+          "q75": 250.639892578125,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 90000,
+          "count": 106,
+          "q25": 68.98271942138672,
+          "median": 138.9907684326172,
+          "q75": 268.30628967285156,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 100000,
+          "count": 105,
+          "q25": 77.63078308105469,
+          "median": 205.92308044433594,
+          "q75": 442.3388977050781,
+          "zero_fraction": 0.0
+        }
+      ],
+      "runs": [
+        {
+          "seed": 0,
+          "actor_updates": 321,
+          "critic_updates": 0,
+          "evaluation_interactions": 2725,
+          "unupdated_transitions": 241,
+          "gradient_clip_fraction": 0.9937694704049844,
+          "zero_gradient_norm_fraction": 0.0,
+          "maximum_original_episode_time": null,
+          "runtime_seconds": {
+            "total": 136.20792070915923,
+            "evaluation": 3.5643501963932067
+          }
+        },
+        {
+          "seed": 1,
+          "actor_updates": 229,
+          "critic_updates": 0,
+          "evaluation_interactions": 3746,
+          "unupdated_transitions": 216,
+          "gradient_clip_fraction": 1.0,
+          "zero_gradient_norm_fraction": 0.0,
+          "maximum_original_episode_time": null,
+          "runtime_seconds": {
+            "total": 135.61976196197793,
+            "evaluation": 4.625851982738823
+          }
+        },
+        {
+          "seed": 2,
+          "actor_updates": 139,
+          "critic_updates": 0,
+          "evaluation_interactions": 6847,
+          "unupdated_transitions": 229,
+          "gradient_clip_fraction": 1.0,
+          "zero_gradient_norm_fraction": 0.0,
+          "maximum_original_episode_time": null,
+          "runtime_seconds": {
+            "total": 136.4418611919973,
+            "evaluation": 8.124907978344709
+          }
+        },
+        {
+          "seed": 3,
+          "actor_updates": 296,
+          "critic_updates": 0,
+          "evaluation_interactions": 2807,
+          "unupdated_transitions": 395,
+          "gradient_clip_fraction": 0.9054054054054054,
+          "zero_gradient_norm_fraction": 0.0,
+          "maximum_original_episode_time": null,
+          "runtime_seconds": {
+            "total": 133.69010094297118,
+            "evaluation": 3.6073459566105157
+          }
+        },
+        {
+          "seed": 4,
+          "actor_updates": 181,
+          "critic_updates": 0,
+          "evaluation_interactions": 4047,
+          "unupdated_transitions": 445,
+          "gradient_clip_fraction": 0.994475138121547,
+          "zero_gradient_norm_fraction": 0.0,
+          "maximum_original_episode_time": null,
+          "runtime_seconds": {
+            "total": 133.60158508387394,
+            "evaluation": 5.0084847854450345
+          }
+        }
+      ]
+    },
+    "reward_to_go": {
+      "times": [
+        0,
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000,
+        100000
+      ],
+      "seed_returns": [
+        [
+          29.4,
+          184.0,
+          200.6,
+          143.8,
+          287.6,
+          312.6,
+          293.6,
+          323.4,
+          342.4,
+          453.6,
+          451.2
+        ],
+        [
+          24.2,
+          50.4,
+          179.6,
+          249.2,
+          457.4,
+          311.8,
+          251.2,
+          180.4,
+          247.2,
+          418.6,
+          319.0
+        ],
+        [
+          21.8,
+          89.2,
+          170.4,
+          332.4,
+          340.0,
+          258.4,
+          349.0,
+          355.4,
+          229.6,
+          243.0,
+          362.6
+        ],
+        [
+          23.2,
+          136.4,
+          153.8,
+          156.4,
+          258.4,
+          370.6,
+          398.4,
+          386.0,
+          446.2,
+          413.0,
+          457.8
+        ],
+        [
+          14.8,
+          114.2,
+          181.0,
+          200.0,
+          244.4,
+          288.8,
+          201.4,
+          201.2,
+          209.8,
+          184.0,
+          213.4
+        ]
+      ],
+      "mean": [
+        22.68,
+        114.84,
+        177.08,
+        216.35999999999999,
+        317.56000000000006,
+        308.44,
+        298.71999999999997,
+        289.28,
+        295.03999999999996,
+        342.44,
+        360.80000000000007
+      ],
+      "seed_standard_deviation": [
+        5.258516901180407,
+        50.14546838947663,
+        17.040305161586744,
+        76.9278103159059,
+        86.32594048141033,
+        41.177032433141676,
+        77.81344356857623,
+        92.87589568881691,
+        98.6524606890269,
+        120.54786601180463,
+        101.3143622592572
+      ],
+      "gradient_norms": [
+        {
+          "interactions": 10000,
+          "count": 120,
+          "q25": 40.62083625793457,
+          "median": 68.31339645385742,
+          "q75": 115.10933876037598,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 20000,
+          "count": 46,
+          "q25": 184.8835906982422,
+          "median": 218.0941925048828,
+          "q75": 291.3907699584961,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 30000,
+          "count": 29,
+          "q25": 162.00245666503906,
+          "median": 303.9775390625,
+          "q75": 420.84417724609375,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 40000,
+          "count": 25,
+          "q25": 233.06333923339844,
+          "median": 362.883056640625,
+          "q75": 576.1493530273438,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 50000,
+          "count": 18,
+          "q25": 319.35831451416016,
+          "median": 385.7045440673828,
+          "q75": 632.7588043212891,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 60000,
+          "count": 20,
+          "q25": 206.79534912109375,
+          "median": 386.2421112060547,
+          "q75": 583.0481872558594,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 70000,
+          "count": 23,
+          "q25": 235.48619079589844,
+          "median": 311.44622802734375,
+          "q75": 402.2090301513672,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 80000,
+          "count": 21,
+          "q25": 295.46893310546875,
+          "median": 574.5202026367188,
+          "q75": 682.2706909179688,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 90000,
+          "count": 22,
+          "q25": 197.5612678527832,
+          "median": 256.02601623535156,
+          "q75": 511.6284942626953,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 100000,
+          "count": 16,
+          "q25": 272.4655303955078,
+          "median": 427.0967102050781,
+          "q75": 621.0208282470703,
+          "zero_fraction": 0.0
+        }
+      ],
+      "runs": [
+        {
+          "seed": 0,
+          "actor_updates": 65,
+          "critic_updates": 0,
+          "evaluation_interactions": 15111,
+          "unupdated_transitions": 1570,
+          "gradient_clip_fraction": 0.9692307692307692,
+          "zero_gradient_norm_fraction": 0.0,
+          "maximum_original_episode_time": null,
+          "runtime_seconds": {
+            "total": 141.76972413808107,
+            "evaluation": 19.883739398093894
+          }
+        },
+        {
+          "seed": 1,
+          "actor_updates": 63,
+          "critic_updates": 0,
+          "evaluation_interactions": 13445,
+          "unupdated_transitions": 2858,
+          "gradient_clip_fraction": 1.0,
+          "zero_gradient_norm_fraction": 0.0,
+          "maximum_original_episode_time": null,
+          "runtime_seconds": {
+            "total": 172.27674351190217,
+            "evaluation": 20.438965196022764
+          }
+        },
+        {
+          "seed": 2,
+          "actor_updates": 68,
+          "critic_updates": 0,
+          "evaluation_interactions": 13759,
+          "unupdated_transitions": 24,
+          "gradient_clip_fraction": 1.0,
+          "zero_gradient_norm_fraction": 0.0,
+          "maximum_original_episode_time": null,
+          "runtime_seconds": {
+            "total": 172.5572072218638,
+            "evaluation": 20.28369548614137
+          }
+        },
+        {
+          "seed": 3,
+          "actor_updates": 61,
+          "critic_updates": 0,
+          "evaluation_interactions": 16001,
+          "unupdated_transitions": 936,
+          "gradient_clip_fraction": 0.9836065573770492,
+          "zero_gradient_norm_fraction": 0.0,
+          "maximum_original_episode_time": null,
+          "runtime_seconds": {
+            "total": 172.83007276197895,
+            "evaluation": 24.48493429645896
+          }
+        },
+        {
+          "seed": 4,
+          "actor_updates": 83,
+          "critic_updates": 0,
+          "evaluation_interactions": 10265,
+          "unupdated_transitions": 1863,
+          "gradient_clip_fraction": 1.0,
+          "zero_gradient_norm_fraction": 0.0,
+          "maximum_original_episode_time": null,
+          "runtime_seconds": {
+            "total": 166.7461508999113,
+            "evaluation": 15.28660435997881
+          }
+        }
+      ]
+    },
+    "baseline": {
+      "times": [
+        0,
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000,
+        100000
+      ],
+      "seed_returns": [
+        [
+          29.4,
+          152.4,
+          192.0,
+          246.2,
+          197.6,
+          356.2,
+          287.4,
+          260.8,
+          367.4,
+          339.6,
+          217.4
+        ],
+        [
+          24.2,
+          89.4,
+          162.8,
+          225.2,
+          388.2,
+          371.4,
+          294.0,
+          305.4,
+          500.0,
+          395.6,
+          408.6
+        ],
+        [
+          21.8,
+          103.8,
+          349.8,
+          298.8,
+          238.6,
+          298.2,
+          360.2,
+          376.8,
+          230.8,
+          184.2,
+          288.8
+        ],
+        [
+          23.2,
+          198.4,
+          173.4,
+          247.6,
+          198.0,
+          187.4,
+          261.0,
+          421.2,
+          449.6,
+          500.0,
+          345.6
+        ],
+        [
+          14.8,
+          94.4,
+          243.6,
+          289.6,
+          199.0,
+          287.8,
+          388.0,
+          356.4,
+          241.6,
+          273.4,
+          284.6
+        ]
+      ],
+      "mean": [
+        22.68,
+        127.67999999999999,
+        224.32,
+        261.48,
+        244.28000000000003,
+        300.2,
+        318.12,
+        344.12,
+        357.88,
+        338.56000000000006,
+        309.0
+      ],
+      "seed_standard_deviation": [
+        5.258516901180407,
+        46.78559607400552,
+        76.71226759782297,
+        31.3284535207214,
+        82.33524154333914,
+        72.60688672570942,
+        53.48394151518753,
+        62.45311841693736,
+        120.80112582256838,
+        119.78141759054283,
+        71.85694120960063
+      ],
+      "gradient_norms": [
+        {
+          "interactions": 10000,
+          "count": 108,
+          "q25": 32.537537574768066,
+          "median": 51.332889556884766,
+          "q75": 86.22489738464355,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 20000,
+          "count": 34,
+          "q25": 115.58430862426758,
+          "median": 182.30191040039062,
+          "q75": 234.66887664794922,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 30000,
+          "count": 23,
+          "q25": 144.96249389648438,
+          "median": 203.6803436279297,
+          "q75": 327.8894805908203,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 40000,
+          "count": 22,
+          "q25": 160.16751098632812,
+          "median": 204.16607666015625,
+          "q75": 322.32330322265625,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 50000,
+          "count": 24,
+          "q25": 138.41570281982422,
+          "median": 200.08946228027344,
+          "q75": 267.73287200927734,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 60000,
+          "count": 22,
+          "q25": 116.17658805847168,
+          "median": 158.5773696899414,
+          "q75": 241.42526245117188,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 70000,
+          "count": 20,
+          "q25": 133.53120231628418,
+          "median": 179.63420867919922,
+          "q75": 254.6036033630371,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 80000,
+          "count": 17,
+          "q25": 87.17829132080078,
+          "median": 156.4425048828125,
+          "q75": 251.55453491210938,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 90000,
+          "count": 17,
+          "q25": 127.98070526123047,
+          "median": 157.31317138671875,
+          "q75": 201.65721130371094,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 100000,
+          "count": 17,
+          "q25": 120.49531555175781,
+          "median": 166.75112915039062,
+          "q75": 271.7349853515625,
+          "zero_fraction": 0.0
+        }
+      ],
+      "runs": [
+        {
+          "seed": 0,
+          "actor_updates": 63,
+          "critic_updates": 315,
+          "evaluation_interactions": 13232,
+          "unupdated_transitions": 1248,
+          "gradient_clip_fraction": 0.9841269841269841,
+          "zero_gradient_norm_fraction": 0.0,
+          "maximum_original_episode_time": null,
+          "runtime_seconds": {
+            "total": 171.06876415014267,
+            "evaluation": 19.798288114368916
+          }
+        },
+        {
+          "seed": 1,
+          "actor_updates": 55,
+          "critic_updates": 275,
+          "evaluation_interactions": 15824,
+          "unupdated_transitions": 3942,
+          "gradient_clip_fraction": 1.0,
+          "zero_gradient_norm_fraction": 0.0,
+          "maximum_original_episode_time": null,
+          "runtime_seconds": {
+            "total": 174.35769009497017,
+            "evaluation": 23.3313370780088
+          }
+        },
+        {
+          "seed": 2,
+          "actor_updates": 61,
+          "critic_updates": 305,
+          "evaluation_interactions": 13759,
+          "unupdated_transitions": 2038,
+          "gradient_clip_fraction": 0.9672131147540983,
+          "zero_gradient_norm_fraction": 0.0,
+          "maximum_original_episode_time": null,
+          "runtime_seconds": {
+            "total": 171.2898600779008,
+            "evaluation": 20.38003624556586
+          }
+        },
+        {
+          "seed": 3,
+          "actor_updates": 61,
+          "critic_updates": 305,
+          "evaluation_interactions": 15027,
+          "unupdated_transitions": 2739,
+          "gradient_clip_fraction": 0.9836065573770492,
+          "zero_gradient_norm_fraction": 0.0,
+          "maximum_original_episode_time": null,
+          "runtime_seconds": {
+            "total": 173.05377774010412,
+            "evaluation": 22.66978395031765
+          }
+        },
+        {
+          "seed": 4,
+          "actor_updates": 64,
+          "critic_updates": 320,
+          "evaluation_interactions": 13366,
+          "unupdated_transitions": 2257,
+          "gradient_clip_fraction": 1.0,
+          "zero_gradient_norm_fraction": 0.0,
+          "maximum_original_episode_time": null,
+          "runtime_seconds": {
+            "total": 171.19213030696847,
+            "evaluation": 19.401990382932127
+          }
+        }
+      ]
+    },
+    "td": {
+      "times": [
+        0,
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000,
+        100000
+      ],
+      "seed_returns": [
+        [
+          29.4,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ],
+        [
+          24.2,
+          59.6,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ],
+        [
+          21.8,
+          335.8,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ],
+        [
+          23.2,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ],
+        [
+          14.8,
+          123.0,
+          478.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ]
+      ],
+      "mean": [
+        22.68,
+        303.68,
+        495.6,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0
+      ],
+      "seed_standard_deviation": [
+        5.258516901180407,
+        206.35835820242417,
+        9.838699100999074,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gradient_norms": [
+        {
+          "interactions": 10000,
+          "count": 1894,
+          "q25": 1.6611021161079407,
+          "median": 5.881414890289307,
+          "q75": 18.301117420196533,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 20000,
+          "count": 1644,
+          "q25": 0.0010088739945786074,
+          "median": 1.4904521107673645,
+          "q75": 7.013617515563965,
+          "zero_fraction": 0.12652068126520682
+        },
+        {
+          "interactions": 30000,
+          "count": 1572,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 3.1333603788853692e-12,
+          "zero_fraction": 0.6068702290076335
+        },
+        {
+          "interactions": 40000,
+          "count": 1565,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 0.9399361022364218
+        },
+        {
+          "interactions": 50000,
+          "count": 1565,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 1.0
+        },
+        {
+          "interactions": 60000,
+          "count": 1565,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 1.0
+        },
+        {
+          "interactions": 70000,
+          "count": 1565,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 1.0
+        },
+        {
+          "interactions": 80000,
+          "count": 1573,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 0.8258105530832803
+        },
+        {
+          "interactions": 90000,
+          "count": 1565,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 0.9456869009584664
+        },
+        {
+          "interactions": 100000,
+          "count": 1565,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 1.0
+        }
+      ],
+      "runs": [
+        {
+          "seed": 0,
+          "actor_updates": 3209,
+          "critic_updates": 16045,
+          "evaluation_interactions": 25147,
+          "unupdated_transitions": 0,
+          "gradient_clip_fraction": 0.062013088189467123,
+          "zero_gradient_norm_fraction": 0.7438454347148644,
+          "maximum_original_episode_time": 81525,
+          "runtime_seconds": {
+            "total": 280.82237043394707,
+            "evaluation": 37.76371420384385
+          }
+        },
+        {
+          "seed": 1,
+          "actor_updates": 3225,
+          "critic_updates": 16125,
+          "evaluation_interactions": 22919,
+          "unupdated_transitions": 0,
+          "gradient_clip_fraction": 0.09550387596899225,
+          "zero_gradient_norm_fraction": 0.7457364341085271,
+          "maximum_original_episode_time": 81843,
+          "runtime_seconds": {
+            "total": 278.1708671080414,
+            "evaluation": 33.49354938371107
+          }
+        },
+        {
+          "seed": 2,
+          "actor_updates": 3226,
+          "critic_updates": 16130,
+          "evaluation_interactions": 24288,
+          "unupdated_transitions": 0,
+          "gradient_clip_fraction": 0.07935523868567886,
+          "zero_gradient_norm_fraction": 0.6419714817110973,
+          "maximum_original_episode_time": 53959,
+          "runtime_seconds": {
+            "total": 278.8448730998207,
+            "evaluation": 35.23559586587362
+          }
+        },
+        {
+          "seed": 3,
+          "actor_updates": 3182,
+          "critic_updates": 15910,
+          "evaluation_interactions": 25116,
+          "unupdated_transitions": 0,
+          "gradient_clip_fraction": 0.03771213073538655,
+          "zero_gradient_norm_fraction": 0.852294154619736,
+          "maximum_original_episode_time": 91594,
+          "runtime_seconds": {
+            "total": 279.997619566042,
+            "evaluation": 37.3713339373935
+          }
+        },
+        {
+          "seed": 4,
+          "actor_updates": 3231,
+          "critic_updates": 16155,
+          "evaluation_interactions": 23079,
+          "unupdated_transitions": 0,
+          "gradient_clip_fraction": 0.07985143918291551,
+          "zero_gradient_norm_fraction": 0.649025069637883,
+          "maximum_original_episode_time": 72170,
+          "runtime_seconds": {
+            "total": 278.59512649383396,
+            "evaluation": 33.696093226084486
+          }
+        }
+      ]
+    },
+    "n_step": {
+      "times": [
+        0,
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000,
+        100000
+      ],
+      "seed_returns": [
+        [
+          29.4,
+          148.8,
+          500.0,
+          440.2,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ],
+        [
+          24.2,
+          185.6,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ],
+        [
+          21.8,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          383.6,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ],
+        [
+          23.2,
+          410.8,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ],
+        [
+          14.8,
+          288.0,
+          421.6,
+          421.6,
+          421.6,
+          421.6,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ]
+      ],
+      "mean": [
+        22.68,
+        306.64,
+        484.32,
+        472.36,
+        484.32,
+        484.32,
+        476.71999999999997,
+        500.0,
+        500.0,
+        500.0,
+        500.0
+      ],
+      "seed_standard_deviation": [
+        5.258516901180407,
+        148.44947962185654,
+        35.061545887196694,
+        38.41468469218509,
+        35.061545887196694,
+        35.061545887196694,
+        52.05566251619509,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gradient_norms": [
+        {
+          "interactions": 10000,
+          "count": 1760,
+          "q25": 0.6216047704219818,
+          "median": 6.674281358718872,
+          "q75": 20.476989269256592,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 20000,
+          "count": 1596,
+          "q25": 5.926196274159967e-12,
+          "median": 9.833695730776526e-05,
+          "q75": 0.6113049238920212,
+          "zero_fraction": 0.05639097744360902
+        },
+        {
+          "interactions": 30000,
+          "count": 1567,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 0.8289725590299937
+        },
+        {
+          "interactions": 40000,
+          "count": 1567,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 0.7989789406509253
+        },
+        {
+          "interactions": 50000,
+          "count": 1565,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 0.9763578274760384
+        },
+        {
+          "interactions": 60000,
+          "count": 1566,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 0.8180076628352491
+        },
+        {
+          "interactions": 70000,
+          "count": 1579,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 0.7846738442051931
+        },
+        {
+          "interactions": 80000,
+          "count": 1565,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 1.0
+        },
+        {
+          "interactions": 90000,
+          "count": 1565,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 1.0
+        },
+        {
+          "interactions": 100000,
+          "count": 1565,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 1.0
+        }
+      ],
+      "runs": [
+        {
+          "seed": 0,
+          "actor_updates": 3178,
+          "critic_updates": 15890,
+          "evaluation_interactions": 23092,
+          "unupdated_transitions": 0,
+          "gradient_clip_fraction": 0.051919446192573944,
+          "zero_gradient_norm_fraction": 0.6249213341724354,
+          "maximum_original_episode_time": 63624,
+          "runtime_seconds": {
+            "total": 279.38811884308234,
+            "evaluation": 34.79279272304848
+          }
+        },
+        {
+          "seed": 1,
+          "actor_updates": 3192,
+          "critic_updates": 15960,
+          "evaluation_interactions": 23549,
+          "unupdated_transitions": 0,
+          "gradient_clip_fraction": 0.07706766917293233,
+          "zero_gradient_norm_fraction": 0.7481203007518797,
+          "maximum_original_episode_time": 47246,
+          "runtime_seconds": {
+            "total": 280.5171655160375,
+            "evaluation": 34.71435781242326
+          }
+        },
+        {
+          "seed": 2,
+          "actor_updates": 3179,
+          "critic_updates": 15895,
+          "evaluation_interactions": 24527,
+          "unupdated_transitions": 0,
+          "gradient_clip_fraction": 0.06291286568103177,
+          "zero_gradient_norm_fraction": 0.6983328090594526,
+          "maximum_original_episode_time": 45012,
+          "runtime_seconds": {
+            "total": 281.690064544091,
+            "evaluation": 35.23594251461327
+          }
+        },
+        {
+          "seed": 3,
+          "actor_updates": 3167,
+          "critic_updates": 15835,
+          "evaluation_interactions": 24670,
+          "unupdated_transitions": 0,
+          "gradient_clip_fraction": 0.05431007262393432,
+          "zero_gradient_norm_fraction": 0.7597095042627092,
+          "maximum_original_episode_time": 81900,
+          "runtime_seconds": {
+            "total": 281.0156291341409,
+            "evaluation": 36.8332891932223
+          }
+        },
+        {
+          "seed": 4,
+          "actor_updates": 3179,
+          "critic_updates": 15895,
+          "evaluation_interactions": 22446,
+          "unupdated_transitions": 0,
+          "gradient_clip_fraction": 0.05536332179930796,
+          "zero_gradient_norm_fraction": 0.7499213589178987,
+          "maximum_original_episode_time": 43472,
+          "runtime_seconds": {
+            "total": 243.75541476393119,
+            "evaluation": 28.623868414666504
+          }
+        }
+      ]
+    },
+    "gae": {
+      "times": [
+        0,
+        10000,
+        20000,
+        30000,
+        40000,
+        50000,
+        60000,
+        70000,
+        80000,
+        90000,
+        100000
+      ],
+      "seed_returns": [
+        [
+          29.4,
+          500.0,
+          500.0,
+          225.2,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ],
+        [
+          24.2,
+          179.6,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          433.8,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ],
+        [
+          21.8,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ],
+        [
+          23.2,
+          493.2,
+          500.0,
+          500.0,
+          491.4,
+          109.6,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ],
+        [
+          14.8,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0,
+          500.0
+        ]
+      ],
+      "mean": [
+        22.68,
+        434.56000000000006,
+        500.0,
+        445.03999999999996,
+        498.28000000000003,
+        421.91999999999996,
+        486.76000000000005,
+        500.0,
+        500.0,
+        500.0,
+        500.0
+      ],
+      "seed_standard_deviation": [
+        5.258516901180407,
+        142.55738493673346,
+        0.0,
+        122.89429604338844,
+        3.8460369212996484,
+        174.59218768318357,
+        29.605540022097212,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gradient_norms": [
+        {
+          "interactions": 10000,
+          "count": 1765,
+          "q25": 0.3151778280735016,
+          "median": 5.7893757820129395,
+          "q75": 29.14438247680664,
+          "zero_fraction": 0.0
+        },
+        {
+          "interactions": 20000,
+          "count": 1603,
+          "q25": 4.391896568645137e-12,
+          "median": 0.0001718001440167427,
+          "q75": 0.17641247808933258,
+          "zero_fraction": 0.14971927635683094
+        },
+        {
+          "interactions": 30000,
+          "count": 1578,
+          "q25": 4.7053007184520025e-22,
+          "median": 4.4823403322347133e-10,
+          "q75": 0.0028223356348462403,
+          "zero_fraction": 0.23827629911280102
+        },
+        {
+          "interactions": 40000,
+          "count": 1587,
+          "q25": 0.0,
+          "median": 4.2444345260683747e-10,
+          "q75": 0.004142732359468937,
+          "zero_fraction": 0.32829237555135476
+        },
+        {
+          "interactions": 50000,
+          "count": 1571,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 8.435338202678749e-14,
+          "zero_fraction": 0.6327180140038192
+        },
+        {
+          "interactions": 60000,
+          "count": 1577,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 7.839090704689355e-13,
+          "zero_fraction": 0.699429296131896
+        },
+        {
+          "interactions": 70000,
+          "count": 1588,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 2.775543907773681e-05,
+          "zero_fraction": 0.5384130982367759
+        },
+        {
+          "interactions": 80000,
+          "count": 1569,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 0.8170809432759719
+        },
+        {
+          "interactions": 90000,
+          "count": 1565,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 0.9482428115015974
+        },
+        {
+          "interactions": 100000,
+          "count": 1565,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "zero_fraction": 0.9099041533546326
+        }
+      ],
+      "runs": [
+        {
+          "seed": 0,
+          "actor_updates": 3190,
+          "critic_updates": 15950,
+          "evaluation_interactions": 23773,
+          "unupdated_transitions": 0,
+          "gradient_clip_fraction": 0.07398119122257053,
+          "zero_gradient_norm_fraction": 0.596551724137931,
+          "maximum_original_episode_time": 63538,
+          "runtime_seconds": {
+            "total": 246.59059771406464,
+            "evaluation": 29.93064212286845
+          }
+        },
+        {
+          "seed": 1,
+          "actor_updates": 3211,
+          "critic_updates": 16055,
+          "evaluation_interactions": 23188,
+          "unupdated_transitions": 0,
+          "gradient_clip_fraction": 0.06664590470258487,
+          "zero_gradient_norm_fraction": 0.5228900654001869,
+          "maximum_original_episode_time": 25013,
+          "runtime_seconds": {
+            "total": 243.80043198890053,
+            "evaluation": 28.757008112501353
+          }
+        },
+        {
+          "seed": 2,
+          "actor_updates": 3208,
+          "critic_updates": 16040,
+          "evaluation_interactions": 25109,
+          "unupdated_transitions": 0,
+          "gradient_clip_fraction": 0.08198254364089776,
+          "zero_gradient_norm_fraction": 0.5,
+          "maximum_original_episode_time": 30352,
+          "runtime_seconds": {
+            "total": 271.6119701480493,
+            "evaluation": 36.1193907065317
+          }
+        },
+        {
+          "seed": 3,
+          "actor_updates": 3189,
+          "critic_updates": 15945,
+          "evaluation_interactions": 23087,
+          "unupdated_transitions": 0,
+          "gradient_clip_fraction": 0.062088428974600186,
+          "zero_gradient_norm_fraction": 0.34242709313264347,
+          "maximum_original_episode_time": 36281,
+          "runtime_seconds": {
+            "total": 269.7905463441275,
+            "evaluation": 31.783509105443954
+          }
+        },
+        {
+          "seed": 4,
+          "actor_updates": 3170,
+          "critic_updates": 15850,
+          "evaluation_interactions": 25074,
+          "unupdated_transitions": 0,
+          "gradient_clip_fraction": 0.0555205047318612,
+          "zero_gradient_norm_fraction": 0.6312302839116719,
+          "maximum_original_episode_time": 58658,
+          "runtime_seconds": {
+            "total": 267.59976397198625,
+            "evaluation": 33.95456426311284
+          }
+        }
+      ]
+    }
+  },
+  "versions": {
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "gymnasium": "1.4.0"
+  },
+  "architecture": {
+    "observation_size": 4,
+    "action_size": 2,
+    "hidden_sizes": [
+      64,
+      64
+    ],
+    "activation": "tanh",
+    "dtype": "float32"
+  },
+  "interpretation": {
+    "returns": "stochastic capped500 evaluation mean per seed; ribbon=one sample SD across5 seeds, not CI",
+    "gradients": "preclip actor gradient-norm median/IQR across updates and seeds in each interaction bin",
+    "gradient_plot_floor": 1e-12,
+    "gradient_limit": "changing-policy magnitude variability, NOT frozen-policy vector variance or bias; update normalizations/frequencies differ",
+    "numerics": "outer gamma**original_episode_time decays within long uncapped episodes; float32 weights/norms can underflow. Recorded norm zero need not mean an exact mathematical zero gradient.",
+    "ceiling": "CartPole500 cap can hide differences; no requirement that all methods solve",
+    "budget": "exact equal training interactions; evaluation counted separately; incomplete MC batches preserved and not updated",
+    "scope": "one modest predeclared protocol; no post-hoc retuning, universal ordering or significance claim"
+  }
+}
