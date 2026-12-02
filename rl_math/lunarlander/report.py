@@ -50,6 +50,8 @@ def summarize(root):
     summary['totals']={k:sum(r[k] for d in summary['methods'].values() for r in d['runs'])
                        for k in ('train_interactions','evaluation_interactions','actor_updates','critic_updates','unupdated_transitions')}
     summary['versions']=runs[0]['versions']
+    if (root/'recovery-summary.json').exists():
+        summary['recovery']=json.loads((root/'recovery-summary.json').read_text())
     return summary
 
 
@@ -70,10 +72,10 @@ def report(root, output_dir):
         a.set_xlabel('Training interactions');a.grid(alpha=.18);a.ticklabel_format(axis='x',style='sci',scilimits=(0,0))
     axes[0].set_ylabel('Evaluation return')
     individual.legend(*axes[0].get_legend_handles_labels(),loc='outside lower center',ncol=6)
-    individual.suptitle('All five training seeds; black = mean. Five fixed evaluations per point.')
+    individual.suptitle(f'All {len(s["protocol"]["seeds"])} training seeds; black = mean. Five fixed evaluations per point.')
     ax.axhline(200,color='.55',linestyle=':',label='200 return reference')
     ax.set(xlabel='Training interactions (evaluation additional)',ylabel='Stochastic evaluation return (1,000-step horizon)',
-           title='LunarLander: fixed architecture and 1,024,000 interactions per seed\nFive seeds; mean ± one seed SD, not a confidence interval')
+           title=f'LunarLander: fixed architecture and 1,024,000 interactions per seed\n{len(s["protocol"]["seeds"])} seeds; mean ± one seed SD, not a confidence interval')
     ax.set_xlim(0,s['protocol']['stages'][-1]);ax.grid(alpha=.18);ax.legend(loc='best',fontsize=9)
     fig.savefig(out/'learning.png',dpi=160,facecolor='white')
     individual.savefig(out/'seeds.png',dpi=160,facecolor='white')
@@ -84,13 +86,13 @@ def report(root, output_dir):
         label,color=METHODS[mode];x=np.array(d['stages'])
         for a,key,title in zip(oa.flat,('landed','crash','out_of_bounds','timeout','length','elapsed_seconds'),
             ('Settled non-crashing landing rate','Body-collision rate','Out-of-bounds rate','External timeout rate',
-             'Mean evaluation episode length','Elapsed seconds per concurrent run')):
+             'Mean evaluation episode length','Elapsed seconds per completed run')):
             curve=d['curves'][key];y=np.array(curve['mean']);sd=np.array(curve['seed_standard_deviation'])
             a.plot(x,y,label=label,color=color);a.fill_between(x,y-sd,y+sd,color=color,alpha=.1)
             a.set(xlabel='Training interactions',ylabel=title);a.grid(alpha=.18)
             if key in OUTCOMES:a.set_ylim(-.03,1.03)
     oa[0,0].legend(fontsize=8)
-    outcome.suptitle('Physical outcomes, length and time; mean ± one training-seed SD\nLandings include off-pad rest; time is observed workload, not an isolated speed benchmark')
+    outcome.suptitle('Physical outcomes, length and completed-run time; mean ± one training-seed SD\nLandings include off-pad rest; retry costs are separate; no isolated speed benchmark')
     outcome.savefig(out/'outcomes.png',dpi=150,facecolor='white');plt.close(outcome)
     diagnostic,da=plt.subplots(2,2,figsize=(11,6.8),layout='constrained')
     for seed in s['protocol']['seeds']:
@@ -110,10 +112,15 @@ def report(root, output_dir):
         label,color=METHODS[mode]
         for a,key,title in zip(wa,('actor_updates','critic_updates','unupdated_transitions'),
                                ('Actor optimizer steps','Critic optimizer steps','Collected transitions left unfitted')):
-            a.bar(np.arange(len(d['runs']))+(offset-1)*.25,[r[key] for r in d['runs']],width=.24,color=color,label=label)
+            x=np.arange(len(d['runs']))+(offset-1)*.25
+            y=[r[key] for r in d['runs']]
+            if key=='unupdated_transitions':a.bar(x,y,width=.24,color=color,label=label)
+            else:
+                a.scatter(x,y,color=color,label=label)
+                a.set_yscale('log');title+=' (log scale)'
             a.set(xlabel='Training seed',ylabel=title);a.set_xticks(np.arange(len(s['protocol']['seeds'])),s['protocol']['seeds'])
             a.grid(axis='y',alpha=.18)
-    wa[0].legend(fontsize=8);work.suptitle('Equal training interactions still entail different update opportunities')
+    wa[0].legend(fontsize=8);work.suptitle('Optimizer work and unfitted data by training seed')
     work.savefig(out/'work.png',dpi=150,facecolor='white');plt.close(work)
     (out/'summary.json').write_text(json.dumps(s,indent=2,allow_nan=False)+'\n')
     return s

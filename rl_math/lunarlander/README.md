@@ -103,10 +103,20 @@ required for exact training continuation. No exact mid-run resume is claimed.
 
 `figures/lunarlander/protocol.json` was committed before any final jobs. It
 declares all settings, seeds 0–4, 1,024,000 training interactions per run and
-11 real evaluation/checkpoint stages. Three algorithms give 15,360,000 training
-interactions total; evaluations and animation replays are additional. The
+11 real evaluation/checkpoint stages. Fifteen completed runs give 15,360,000
+training interactions; pilots, interrupted attempts, evaluations and animation
+replays are additional. The
 driver runs three independent subprocesses on the GPU, retains logs and failed
 directories, and audits budgets, configs, outcome counts and every checkpoint.
+
+The original collection command was externally terminated with exit143 after
+ten completed jobs. Three partial attempts are preserved in `runs/comparison`.
+Their last saved checkpoints bound additional training work at 1,228,800–1,536,000
+interactions; exact in-flight counters were lost. The unchanged remaining jobs
+restart from seed in fresh `runs/comparison-recovery` directories, reusing the
+ten completed jobs through local ignored symlinks. No partial attempt is chosen
+for its score. The collection manifest and raw recovery summary disclose these
+costs and separate completed-run timings from end-to-end elapsed time.
 
 ```bash
 uv run --locked --extra lander python -m lunarlander.comparison run figures/lunarlander/protocol.json --output-dir runs/lander-comparison
