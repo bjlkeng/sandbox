@@ -98,3 +98,22 @@ seed/config from scratch. Existing directories are rejected. Run status,
 failures and incomplete MC packets are retained. Checkpoints contain actor/critic
 weights for evaluation; they do not contain the Box2D, optimizer and RNG state
 required for exact training continuation. No exact mid-run resume is claimed.
+
+## Frozen five-seed comparison
+
+`figures/lunarlander/protocol.json` was committed before any final jobs. It
+declares all settings, seeds 0–4, 1,024,000 training interactions per run and
+11 real evaluation/checkpoint stages. Three algorithms give 15,360,000 training
+interactions total; evaluations and animation replays are additional. The
+driver runs three independent subprocesses on the GPU, retains logs and failed
+directories, and audits budgets, configs, outcome counts and every checkpoint.
+
+```bash
+uv run --locked --extra lander python -m lunarlander.comparison run figures/lunarlander/protocol.json --output-dir runs/lander-comparison
+uv run --locked --extra lander python -m lunarlander.comparison audit runs/lander-comparison
+```
+
+`run ... --resume` accepts the identical protocol and skips only fully audited
+completed jobs. It never overwrites a running/failed directory or pretends to
+resume its physics. Preserve failures and restart into a new output root if
+necessary. The index exposes failure status instead of dropping those seeds.
