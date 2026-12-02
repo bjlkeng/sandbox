@@ -82,6 +82,10 @@ def report(root, output_dir, *, annotate_settings=False):
         ax.set_title(f'LunarLander: revised joint setup; {s["protocol"]["stages"][-1]:,} interactions/seed\n{len(s["protocol"]["seeds"])} seeds; mean ± one seed SD, not a confidence interval')
         individual.suptitle('Revised setup: all five training seeds; black = mean; five stochastic evaluations per point')
         annotate(fig,s['protocol']);annotate(individual,s['protocol'])
+        # The original outside-figure legend would overlap the new setup footer.
+        for legend in list(individual.legends):legend.remove()
+        individual.legend(*axes[0].get_legend_handles_labels(),loc='lower center',
+                          bbox_to_anchor=(.5,1.02/individual.get_size_inches()[1]),ncol=6,fontsize=9)
     fig.savefig(out/'learning.png',dpi=160,facecolor='white')
     individual.savefig(out/'seeds.png',dpi=160,facecolor='white')
     bounds=ax.get_position();s['chart_bounds']=dict(x0=bounds.x0,x1=bounds.x1,y0=bounds.y0,y1=bounds.y1)

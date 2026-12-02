@@ -3,16 +3,17 @@
 The revised follow-up requested longer planning, lower/decaying PPO actor rates
 and smaller complete MC batches. It uses `figures/lunarlander/revised-protocol.json`:
 gamma=.999 for all, lambda=.98 for GAE/PPO, four complete episodes per MC packet,
-and PPO16x1024 packets/minibatch64/entropy.01/actor.0003 linearly to0. The rate is
+and PPO 16×1024 packets, minibatch 64, entropy .01 and actor .0003 linearly to 0. The rate is
 set at each packet's start, fixed through its minibatches. GAE keeps its original
-16x128 packet/actor.001/entropy0 because its update-frequency change was not
-requested. Critics, network, clipping, rewards, budgets and evaluation settings
-are unchanged. These are bundled changes, not an isolated ablation.
+16×128 packet, actor .001 and entropy 0 because its update-frequency change was not
+requested. Critic rates/fitting rules, network, clipping, rewards, budgets and
+evaluation settings are unchanged. PPO's total actor/critic update counts
+change with its minibatch size. These are bundled changes, not an isolated ablation.
 
 Original protocols/default Config records and figures remain available. The
 schedule is opt-in through ScheduledConfig, so old config JSON still round-trips
 without acquiring new fields. Actual optimizer rates and packet starts are logged.
-All three65,536-step seed91 smoke runs completed before the revised15-run protocol
+All three 65,536-step seed 91 smoke runs completed before the revised 15-run protocol
 was frozen. They check numerical behavior/runtime, not score-based selection;
 their shorter run budgets produce faster decay than final runs.
 
@@ -27,6 +28,8 @@ uv run --locked --extra lander python -m lunarlander.revised_report runs/new-rev
 uv run --locked --extra lander python -m lunarlander.explorer runs/new-revised-comparison --figure-dir runs/new-revised-report --output-dir runs/new-revised-explorer --device cuda
 ```
 
+The full follow-up setup and reproduction notes are in
+[REVISED.md](../figures/lunarlander/REVISED.md).
 Every revised figure includes setup settings; `settings.png`, setup-comparison
 JSON and the report expose all algorithm-specific values. The before/after
 figure uses identical seed labels and evaluation stages. The animation page has

@@ -83,6 +83,8 @@ def write_page(data, output_dir, figure_dir):
     payload=base64.b64encode(gzip.compress(json.dumps(data,separators=(',',':'),allow_nan=False).encode(),mtime=0)).decode()
     html=Path(__file__).with_name('explorer.html').read_text().replace('__TRAJECTORIES__',payload)
     if 'setup_configs' in data:
+        # A final-stage marker can extend a pixel beyond the newly labeled plot.
+        html=html.replace('</style>','.chart-wrap { overflow:hidden; }\n</style>',1)
         from html import escape
         from lunarlander.settings import setup_rows
         keys,rows=setup_rows({'configs':data['setup_configs'],'methods':list(data['methods'])})
@@ -93,6 +95,10 @@ def write_page(data, output_dir, figure_dir):
         brief=(f"gamma {c['ppo']['gamma']:g}; GAE/PPO lambda {c['ppo']['gae_lambda']:g}; MC {c['baseline']['num_envs']} complete episodes/packet; "
                f"PPO {c['ppo']['num_envs']} x {c['ppo']['rollout_length']}, minibatch {c['ppo']['minibatch_size']}, actor LR {actor_rate_label(c['ppo'])}, entropy {c['ppo']['entropy_coefficient']:g}.")
         block='<p class="muted">'+escape(brief)+'</p><details><summary>All revised setup settings (combined changes)</summary><div style="overflow-x:auto"><table style="font-size:.85rem;border-spacing:12px 6px;text-align:left">'+header+body+'</table></div></details>'
+        comparison=Path(figure_dir)/'before_after.png'
+        if comparison.exists():
+            image='data:image/png;base64,'+base64.b64encode(comparison.read_bytes()).decode()
+            block+='<section><h2>Original and revised setups</h2><p class="muted">Same five seed labels, training budgets and stochastic evaluation. Several settings changed together; this comparison does not isolate their individual effects.</p><img class="chart" src="'+image+'" alt="Original versus revised learning curves for all three methods, with setup parameters printed on the figure."></section>'
         html=html.replace('</header>','</header>'+block,1).replace('<h1>Watch policies learn</h1>','<h1>LunarLander · revised setup</h1>')
     for token,name in (('__LEARNING_IMAGE__','learning.png'),('__SEED_IMAGE__','seeds.png'),('__OUTCOME_IMAGE__','outcomes.png')):
         html=html.replace(token,'data:image/png;base64,'+base64.b64encode((Path(figure_dir)/name).read_bytes()).decode())

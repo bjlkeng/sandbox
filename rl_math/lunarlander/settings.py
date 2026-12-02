@@ -22,7 +22,7 @@ def setup_rows(p):
         ('Training budget',lambda c:f"{c['budget']:,}"),
         ('Device',lambda c:c['device']),
         ('Evaluation',lambda c:f"{c['eval_episodes']} stochastic; cap {c['eval_cap']}"),
-        ('Actor/critic architecture',lambda c:'8 -> 64 -> 64; actor4 / critic1; tanh'),
+        ('Actor/critic architecture',lambda c:'8 -> 64 -> 64; actor 4 / critic 1; tanh'),
         ('Actor weighting',lambda c:'uniform transition mean'),
         ('Training horizon',lambda c:'physical termination; no TimeLimit')]
     return keys,[(label,[fn(configs[k]) for k in keys]) for label,fn in rows]
@@ -31,11 +31,11 @@ def setup_rows(p):
 def caption(p):
     b,g,q=(p['configs'][k] for k in ('baseline','gae','ppo'))
     return '\n'.join([
-        f"All: gamma={b['gamma']:g}; separate64-64 tanh networks; uniform actor mean; advantage norm on; critic LR={b['critic_lr']:g}; grad norm<={b['max_grad_norm']:g}.",
+        f"All: gamma={b['gamma']:g}; separate 64-64 tanh nets; uniform actor mean; advantage norm on; critic LR={b['critic_lr']:g}; grad norm<={b['max_grad_norm']:g}.",
         f"MC: {b['num_envs']} complete episodes/packet; actor LR {actor_rate_label(b)}; critic {b['critic_epochs']} steps; entropy={b['entropy_coefficient']:g}.",
         f"GAE: {g['num_envs']}x{g['rollout_length']} transitions; lambda={g['gae_lambda']:g}; actor LR {actor_rate_label(g)}; critic {g['critic_epochs']} steps; entropy={g['entropy_coefficient']:g}.",
         f"PPO: {q['num_envs']}x{q['rollout_length']}; lambda={q['gae_lambda']:g}; LR {actor_rate_label(q)}; mini={q['minibatch_size']}, epochs<={q['epochs']}; entropy={q['entropy_coefficient']:g}; clip={q['clip_range']:g}, KL={q['target_kl']}.",
-        f"Device {b['device']}; seeds {','.join(map(str,p['seeds']))}; {b['budget']:,} train/seed; {b['eval_episodes']} stochastic evals/stage, cap{b['eval_cap']}; uncapped training. Joint changes, not isolated effects."])
+        f"Device {b['device']}; seeds {','.join(map(str,p['seeds']))}; {b['budget']:,} train/seed; {b['eval_episodes']} stochastic evals/stage, cap {b['eval_cap']}; uncapped training. Joint changes, not isolated effects."])
 
 
 def annotate(fig,p):

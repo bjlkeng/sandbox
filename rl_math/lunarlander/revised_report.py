@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import numpy as np
 from lunarlander.report import report,METHODS
-from lunarlander.settings import annotate,setup_rows,actor_rate_label
+from lunarlander.settings import annotate,setup_rows
 
 
 def paired(original, revised, output):
@@ -30,9 +30,9 @@ def paired(original, revised, output):
     fig.suptitle('Original versus revised setup: same five seed labels, budgets and evaluation settings\nMean ± sample seed SD; bundled changes do not isolate any one cause')
     annotate(fig,new['protocol'])
     # Keep the original settings on this diagram as well as the revised footer.
-    fig.text(.012,.16,'Original: gamma=.99; lambda=.95; MC16 episodes; GAE/PPO16x128; actor.001 constant; PPOmini256, entropy0; other controls unchanged.',fontsize=8.3)
+    fig.text(.012,.16,'Original: gamma=.99; lambda=.95; MC 16 episodes; GAE/PPO 16x128; actor .001 constant; PPO mini 256, entropy 0; other controls unchanged.',fontsize=8.3)
     fig.savefig(Path(output)/'before_after.png',dpi=150,facecolor='white');plt.close(fig)
-    keys,oldrows=setup_rows(old['protocol']);_,newrows=setup_rows(new['protocol'])
+    _,oldrows=setup_rows(old['protocol']);_,newrows=setup_rows(new['protocol'])
     setup=dict(original=old['protocol']['configs'],revised=new['protocol']['configs'],
                rows=[dict(setting=a[0],original=a[1],revised=b[1]) for a,b in zip(oldrows,newrows)])
     (Path(output)/'setup-comparison.json').write_text(json.dumps(setup,indent=2)+'\n')
