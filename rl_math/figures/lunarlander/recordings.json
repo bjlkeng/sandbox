@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "algorithms": [
+    "baseline",
+    "gae",
+    "ppo"
+  ],
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "stages": [
+    0,
+    102400,
+    204800,
+    307200,
+    409600,
+    512000,
+    614400,
+    716800,
+    819200,
+    921600,
+    1024000
+  ],
+  "examples_per_selection": 2,
+  "selection": "First two evaluation episodes of every method, seed and stage for animations; no best-run selection.",
+  "default_view": "First training seed, first evaluation example, final saved stage; no score-based selection",
+  "trajectories": 330,
+  "captured_episode_transitions": 163184,
+  "captured_frames": 163514,
+  "all_original_evaluation_episodes_replayed": 825,
+  "additional_replay_interactions": 424260,
+  "every_saved_return_length_outcome_matches": true,
+  "geometry": "Recorded Box2D body and two-leg poses/vertices plus terrain; interpolated50Hz replay, no new policy simulation",
+  "source_collection_sha256": "aa571c658a6277c14d023cf8c4cad453244312d03a4bc7987b21123775708992",
+  "trajectory_json_sha256": "bb34c79ff88f7eff640f1b7471cc8b004c56eedc6a2d0e5d51e4a0d2da3b1660",
+  "html_sha256": "bebe6b62cf9d2e38798a9d0b622e4d0165c4f3f4ae39b53e82ad12f92f790fce",
+  "generated_html_bytes": 11100600,
+  "generated_files": "Ignored runs/explorer-final and runs/final-review; primary runs/lunarlander-review copies",
+  "validation": {
+    "unit_tests": 180,
+    "unit_seconds": 18.688,
+    "notebook_cells": 25,
+    "notebook_code_cells": 11,
+    "notebook_working_directories": [
+      "repository root",
+      "rl_math",
+      "notebooks"
+    ],
+    "browser": "Headless Chromium: all330selections/counts/focus/playback/seek/speed/restart/chartclick;320\u20131100px; dark theme; no errors/HTTPrequests/overflow",
+    "pure_json_replay": "Byte-identical finalHTML with CUDAhidden; no training/model evaluation",
+    "inline_preview": "T3 html_preview timed out at20seconds; independent Chromium fullpage checks pass"
+  }
+}
