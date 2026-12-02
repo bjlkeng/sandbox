@@ -55,10 +55,11 @@ def summarize(root):
     return summary
 
 
-def report(root, output_dir):
+def report(root, output_dir, *, annotate_settings=False):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
+    from lunarlander.settings import annotate,table
     s=summarize(root)
     out=Path(output_dir);out.mkdir(parents=True,exist_ok=False)
     fig,ax=plt.subplots(figsize=(10,5.4),layout='constrained')
@@ -77,6 +78,8 @@ def report(root, output_dir):
     ax.set(xlabel='Training interactions (evaluation additional)',ylabel='Stochastic evaluation return (1,000-step horizon)',
            title=f'LunarLander: fixed architecture and 1,024,000 interactions per seed\n{len(s["protocol"]["seeds"])} seeds; mean ± one seed SD, not a confidence interval')
     ax.set_xlim(0,s['protocol']['stages'][-1]);ax.grid(alpha=.18);ax.legend(loc='best',fontsize=9)
+    if annotate_settings:
+        annotate(fig,s['protocol']);annotate(individual,s['protocol'])
     fig.savefig(out/'learning.png',dpi=160,facecolor='white')
     individual.savefig(out/'seeds.png',dpi=160,facecolor='white')
     bounds=ax.get_position();s['chart_bounds']=dict(x0=bounds.x0,x1=bounds.x1,y0=bounds.y0,y1=bounds.y1)
@@ -93,6 +96,7 @@ def report(root, output_dir):
             if key in OUTCOMES:a.set_ylim(-.03,1.03)
     oa[0,0].legend(fontsize=8)
     outcome.suptitle('Physical outcomes, length and completed-run time; mean ± one training-seed SD\nLandings include off-pad rest; retry costs are separate; no isolated speed benchmark')
+    if annotate_settings:annotate(outcome,s['protocol'])
     outcome.savefig(out/'outcomes.png',dpi=150,facecolor='white');plt.close(outcome)
     diagnostic,da=plt.subplots(2,2,figsize=(11,6.8),layout='constrained')
     for seed in s['protocol']['seeds']:
@@ -106,6 +110,7 @@ def report(root, output_dir):
     da[0,0].axhline(s['protocol']['configs']['ppo']['target_kl'],color='.4',ls=':',label='KL stopping threshold')
     da[0,0].legend(fontsize=8)
     diagnostic.suptitle('PPO diagnostics: all seeds, no smoothing\nOne step can overshoot KL; outside-band ratios need not be zero-gradient terms')
+    if annotate_settings:annotate(diagnostic,s['protocol'])
     diagnostic.savefig(out/'ppo_diagnostics.png',dpi=150,facecolor='white');plt.close(diagnostic)
     work,wa=plt.subplots(1,3,figsize=(12,4),layout='constrained')
     for offset,(mode,d) in enumerate(s['methods'].items()):
@@ -121,7 +126,9 @@ def report(root, output_dir):
             a.set(xlabel='Training seed',ylabel=title);a.set_xticks(np.arange(len(s['protocol']['seeds'])),s['protocol']['seeds'])
             a.grid(axis='y',alpha=.18)
     wa[0].legend(fontsize=8);work.suptitle('Optimizer work and unfitted data by training seed')
+    if annotate_settings:annotate(work,s['protocol'])
     work.savefig(out/'work.png',dpi=150,facecolor='white');plt.close(work)
+    if annotate_settings:table(s['protocol'],out/'settings.png')
     (out/'summary.json').write_text(json.dumps(s,indent=2,allow_nan=False)+'\n')
     return s
 

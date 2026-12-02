@@ -68,6 +68,33 @@ class Config:
             raise ValueError('normalization/evaluation settings must be boolean')
 
 
+@dataclass(frozen=True)
+class ScheduledConfig(Config):
+    """Opt-in schedule; old Config serialization stays byte-compatible."""
+    actor_lr_schedule: str = 'linear'
+
+    def validate(self):
+        super().validate()
+        if self.actor_lr_schedule not in ('constant','linear'):
+            raise ValueError('actor_lr_schedule must be constant or linear')
+
+
+def config_from_dict(values):
+    cls=ScheduledConfig if 'actor_lr_schedule' in values else Config
+    return cls(**values)
+
+
+def actor_learning_rate(cfg, packet_start):
+    """Set once per fresh packet, not per minibatch or evaluation.
+
+    Linear decay is eta0*(1-packet_start/budget). The first packet uses eta0;
+    the final partial packet retains a small positive rate. At the budget the
+    schedule reaches zero, with no further packet to optimize.
+    """
+    if getattr(cfg,'actor_lr_schedule','constant')=='constant':return cfg.actor_lr
+    return cfg.actor_lr*max(0.,1-packet_start/cfg.budget)
+
+
 @torch.no_grad()
 def freeze_packet(actor, critic, streams, cfg):
     """GAE is computed per stream, never across independent environments.
@@ -192,6 +219,9 @@ def train(cfg, output_dir):
             ready = collector.packet_complete if cfg.mode=='baseline' else sum(map(len,packet))==cfg.rollout_length*cfg.num_envs
             if ready or (at_end and cfg.mode!='baseline'):
                 batch = freeze_packet(actor,critic,packet,cfg)
+                packet_start=collector.interactions-len(batch.actions)
+                rate=actor_learning_rate(cfg,packet_start)
+                for group in ao.param_groups:group['lr']=rate
                 result = update(actor,critic,ao,co,batch,cfg,len(raw['updates']))
                 # Keep aggregates; per-minibatch diagnostics can be numerous.
                 minis = result.pop('minibatches',[])
@@ -199,7 +229,7 @@ def train(cfg, output_dir):
                     for key in ('actor_loss','value_loss','gradient_norm','critic_gradient_norm'):
                         result[key]=float(np.mean([m[key] for m in minis]))
                 result.update(train_interactions=collector.interactions,transitions=len(batch.actions),
-                              episode_segments=batch.episode_segments)
+                              episode_segments=batch.episode_segments,actor_lr=rate,packet_start=packet_start)
                 raw['updates'].append(result)
                 raw['actor_updates']+=result['actor_updates']; raw['critic_updates']+=result['critic_updates']
                 packet = [[] for _ in range(cfg.num_envs)]
@@ -232,7 +262,7 @@ def main(argv=None):
     for name,kind in (('seed',int),('budget',int),('device',str),('actor-lr',float),('eval-interval',int),('eval-episodes',int)):
         parser.add_argument('--'+name,type=kind)
     args=parser.parse_args(argv)
-    cfg=Config(**json.loads(args.config.read_text())) if args.config else Config()
+    cfg=config_from_dict(json.loads(args.config.read_text())) if args.config else Config()
     overrides={k:getattr(args,k) for k in ('mode','seed','budget','device','actor_lr','eval_interval','eval_episodes')
                if getattr(args,k) is not None}
     train(replace(cfg,**overrides),args.output_dir)
