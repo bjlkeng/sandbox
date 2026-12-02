@@ -79,6 +79,8 @@ def report(root, output_dir, *, annotate_settings=False):
            title=f'LunarLander: fixed architecture and 1,024,000 interactions per seed\n{len(s["protocol"]["seeds"])} seeds; mean ± one seed SD, not a confidence interval')
     ax.set_xlim(0,s['protocol']['stages'][-1]);ax.grid(alpha=.18);ax.legend(loc='best',fontsize=9)
     if annotate_settings:
+        ax.set_title(f'LunarLander: revised joint setup; {s["protocol"]["stages"][-1]:,} interactions/seed\n{len(s["protocol"]["seeds"])} seeds; mean ± one seed SD, not a confidence interval')
+        individual.suptitle('Revised setup: all five training seeds; black = mean; five stochastic evaluations per point')
         annotate(fig,s['protocol']);annotate(individual,s['protocol'])
     fig.savefig(out/'learning.png',dpi=160,facecolor='white')
     individual.savefig(out/'seeds.png',dpi=160,facecolor='white')

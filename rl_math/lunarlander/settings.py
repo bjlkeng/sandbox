@@ -20,8 +20,9 @@ def setup_rows(p):
         ('Gradient norm limit',lambda c:f"{c['max_grad_norm']:g}"),
         ('PPO clip / KL guard',lambda c:f"{c['clip_range']:g} / {c['target_kl']}" if c['mode']=='ppo' else '--'),
         ('Training budget',lambda c:f"{c['budget']:,}"),
+        ('Device',lambda c:c['device']),
         ('Evaluation',lambda c:f"{c['eval_episodes']} stochastic; cap {c['eval_cap']}"),
-        ('Actor/critic architecture',lambda c:'8 -> 64 -> 64 tanh; separate'),
+        ('Actor/critic architecture',lambda c:'8 -> 64 -> 64; actor4 / critic1; tanh'),
         ('Actor weighting',lambda c:'uniform transition mean'),
         ('Training horizon',lambda c:'physical termination; no TimeLimit')]
     return keys,[(label,[fn(configs[k]) for k in keys]) for label,fn in rows]
@@ -30,18 +31,18 @@ def setup_rows(p):
 def caption(p):
     b,g,q=(p['configs'][k] for k in ('baseline','gae','ppo'))
     return '\n'.join([
-        f"All: gamma={b['gamma']:g}; separate64x64-tanh actor/critic; uniform actor mean; advantage standardization on; critic LR={b['critic_lr']:g}; grad norm<={b['max_grad_norm']:g}.",
+        f"All: gamma={b['gamma']:g}; separate64-64 tanh networks; uniform actor mean; advantage norm on; critic LR={b['critic_lr']:g}; grad norm<={b['max_grad_norm']:g}.",
         f"MC: {b['num_envs']} complete episodes/packet; actor LR {actor_rate_label(b)}; critic {b['critic_epochs']} steps; entropy={b['entropy_coefficient']:g}.",
         f"GAE: {g['num_envs']}x{g['rollout_length']} transitions; lambda={g['gae_lambda']:g}; actor LR {actor_rate_label(g)}; critic {g['critic_epochs']} steps; entropy={g['entropy_coefficient']:g}.",
-        f"PPO: {q['num_envs']}x{q['rollout_length']}; lambda={q['gae_lambda']:g}; actor LR {actor_rate_label(q)}; minibatch={q['minibatch_size']} x <={q['epochs']}epochs; entropy={q['entropy_coefficient']:g}; clip={q['clip_range']:g}; KL={q['target_kl']}.",
-        f"Seeds {','.join(map(str,p['seeds']))}; {b['budget']:,} train interactions/seed; {b['eval_episodes']} stochastic evaluations/stage, cap{b['eval_cap']}; uncapped training. Combined changes, not isolated effects."])
+        f"PPO: {q['num_envs']}x{q['rollout_length']}; lambda={q['gae_lambda']:g}; LR {actor_rate_label(q)}; mini={q['minibatch_size']}, epochs<={q['epochs']}; entropy={q['entropy_coefficient']:g}; clip={q['clip_range']:g}, KL={q['target_kl']}.",
+        f"Device {b['device']}; seeds {','.join(map(str,p['seeds']))}; {b['budget']:,} train/seed; {b['eval_episodes']} stochastic evals/stage, cap{b['eval_cap']}; uncapped training. Joint changes, not isolated effects."])
 
 
 def annotate(fig,p):
     width,height=fig.get_size_inches()
     fig.set_size_inches(width,height+1.35)
     fig.get_layout_engine().set(rect=(0,1.3/(height+1.35),1,1-1.3/(height+1.35)))
-    fig.text(.012,.015,caption(p),fontsize=7.2,va='bottom',ha='left',linespacing=1.35)
+    fig.text(.012,.015,caption(p),fontsize=8.3,va='bottom',ha='left',linespacing=1.35)
 
 
 def table(p,path):

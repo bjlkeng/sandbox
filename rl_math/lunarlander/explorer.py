@@ -82,6 +82,18 @@ def write_page(data, output_dir, figure_dir):
     (output/'trajectories.json').write_text(json.dumps(data,separators=(',',':'),allow_nan=False)+'\n')
     payload=base64.b64encode(gzip.compress(json.dumps(data,separators=(',',':'),allow_nan=False).encode(),mtime=0)).decode()
     html=Path(__file__).with_name('explorer.html').read_text().replace('__TRAJECTORIES__',payload)
+    if 'setup_configs' in data:
+        from html import escape
+        from lunarlander.settings import setup_rows
+        keys,rows=setup_rows({'configs':data['setup_configs'],'methods':list(data['methods'])})
+        header='<tr><th>Setting</th>'+''.join('<th>'+escape(data['methods'][k]['label'])+'</th>' for k in keys)+'</tr>'
+        body=''.join('<tr><th>'+escape(label)+'</th>'+''.join('<td>'+escape(v)+'</td>' for v in values)+'</tr>' for label,values in rows)
+        from lunarlander.settings import actor_rate_label
+        c=data['setup_configs']
+        brief=(f"gamma {c['ppo']['gamma']:g}; GAE/PPO lambda {c['ppo']['gae_lambda']:g}; MC {c['baseline']['num_envs']} complete episodes/packet; "
+               f"PPO {c['ppo']['num_envs']} x {c['ppo']['rollout_length']}, minibatch {c['ppo']['minibatch_size']}, actor LR {actor_rate_label(c['ppo'])}, entropy {c['ppo']['entropy_coefficient']:g}.")
+        block='<p class="muted">'+escape(brief)+'</p><details><summary>All revised setup settings (combined changes)</summary><div style="overflow-x:auto"><table style="font-size:.85rem;border-spacing:12px 6px;text-align:left">'+header+body+'</table></div></details>'
+        html=html.replace('</header>','</header>'+block,1).replace('<h1>Watch policies learn</h1>','<h1>LunarLander · revised setup</h1>')
     for token,name in (('__LEARNING_IMAGE__','learning.png'),('__SEED_IMAGE__','seeds.png'),('__OUTCOME_IMAGE__','outcomes.png')):
         html=html.replace(token,'data:image/png;base64,'+base64.b64encode((Path(figure_dir)/name).read_bytes()).decode())
     path=output/'lunarlander-explorer.html';path.write_text(html)
@@ -95,6 +107,9 @@ def main():
     parser.add_argument('--device',choices=('cpu','cuda'),default='cuda');parser.add_argument('--replay',action='store_true')
     args=parser.parse_args()
     data=json.loads(args.root.read_text()) if args.replay else collect(args.root,args.device)
+    if not args.replay:
+        protocol=json.loads((args.root/'protocol.json').read_text())
+        if protocol.get('schema_version')==2:data['setup_configs']=protocol['configs']
     data['chart_bounds']=json.loads((args.figure_dir/'summary.json').read_text())['chart_bounds']
     print('Saved:',write_page(data,args.output_dir,args.figure_dir))
 
