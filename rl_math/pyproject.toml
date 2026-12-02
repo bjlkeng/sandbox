@@ -10,6 +10,11 @@ dependencies = [
     "torch>=2.6,<3",
 ]
 
+[project.optional-dependencies]
+lander = [
+    "gymnasium[box2d]>=1.0,<2",
+]
+
 [dependency-groups]
 dev = [
     "ipykernel>=6,<8",
