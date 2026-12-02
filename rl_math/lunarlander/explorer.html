@@ -85,6 +85,7 @@ const cards=Object.entries(data.methods).map(([mode,method])=>{
 });
 for(const stage of data.stages){const option=document.createElement('option');option.value=stage;option.textContent=Number(stage).toLocaleString()+' interactions';$('stage').append(option);}
 for(const seed of data.seeds){const option=document.createElement('option');option.value=seed;option.textContent='Seed '+seed;$('seed').append(option);}
+$('stage').value=String(data.stages.at(-1));
 function theme(){const css=getComputedStyle(root);return {ink:css.color,line:css.getPropertyValue('--cp-line').trim(),muted:css.getPropertyValue('--cp-muted').trim()};}
 // Canvas APIs cannot resolve var()/light-dark() strings. Resolve via a real element.
 function color(value){const probe=document.createElement('span');probe.style.color=value;root.append(probe);const resolved=getComputedStyle(probe).color;probe.remove();return resolved;}
@@ -105,7 +106,7 @@ function draw(card,trace,step){
  const ended=step>=trace.length,action=trace.actions[Math.min(index,trace.length-1)];
  if(!ended&&action===2){const p=transform(pose[0],pose[1],pose[2],[0,-.3]),q=transform(pose[0],pose[1],pose[2],[-.14,-1.05]),r=transform(pose[0],pose[1],pose[2],[.14,-.65]);ctx.fillStyle='#ffb54d';ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);ctx.lineTo(...r);ctx.closePath();ctx.fill();}
  for(let body=0;body<3;body++){const offset=body*3;ctx.beginPath();trace.vertices[body].forEach((v,j)=>{const p=transform(pose[offset],pose[offset+1],pose[offset+2],v);j?ctx.lineTo(...p):ctx.moveTo(...p);});ctx.closePath();ctx.fillStyle=body===0?'#d6deea':'#9babbc';ctx.fill();ctx.strokeStyle=card.method.color;ctx.lineWidth=body===0?2:1;ctx.stroke();}
- if(pose[1]>13.33){ctx.fillStyle='#e5eaf2';ctx.font='16px system-ui';ctx.textAlign='center';ctx.fillText('↑ Above viewport · height '+pose[1].toFixed(1),300,25);ctx.textAlign='left';}
+ if(pose[1]>13.33){ctx.fillStyle='#e5eaf2';ctx.font='16px system-ui';ctx.textAlign='center';ctx.fillText('↑ Above viewport',300,25);ctx.textAlign='left';}
  card.article.classList.toggle('done',ended);
  card.status.textContent=ended?outcomeNames[trace.outcome]:(pose[1]>13.33?'Above viewport · step ':'Step ')+index+' / '+trace.length;
  card.action.textContent=ended?'Episode ended':['Engines off','Left orientation engine','Main engine','Right orientation engine'][action];
