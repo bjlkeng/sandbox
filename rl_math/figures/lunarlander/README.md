@@ -5,6 +5,24 @@ the [frozen protocol](protocol.json) committed before the final jobs. All five
 seeds and unsuccessful behavior are retained. The selected `comparison/` files
 are rebuilt from raw JSON; the notebook does not retrain the study.
 
+The collection suffered an external exit143 after ten jobs completed. Preserve
+the three interrupted attempts (baseline seeds3/4, PPO seed3), reuse the ten
+complete jobs, and restart only unfinished jobs at identical settings. The
+first fully completed attempt per seed supplies its equal-budget curve. Raw
+checkpoint counters bound additional interrupted training work at
+1,228,800–1,536,000 transitions. Per-run time panels cover completed attempts;
+the manifest/notebook disclose retry costs and end-to-end time separately.
+The canonical retained run root is the comparison worktree's
+`runs/comparison-recovery`; original partial files remain in `runs/comparison`.
+
+The completed setting produced final return means±sample seed SD of −22.5±19.7
+(baseline), −66.3±22.0 (GAE), and69.0±141.9 (PPO). PPO had14/25 settled final
+evaluation landings; the other methods had0/25. PPO's poor seeds remain visible.
+GAE had24/25 final timeouts, while baseline had23/25 body collisions: return,
+episode length and physical success tell different parts of the story. PPO took
+75,332 actor steps, GAE2,500 and MC576, so this does not isolate clipping from
+optimization work or establish a universal ranking. No settings were retuned.
+
 ## Read the figures
 
 * `learning.png`: mean of five training-seed evaluation means ± one sample seed
@@ -16,10 +34,11 @@ are rebuilt from raw JSON; the notebook does not retrain the study.
 * `outcomes.png`: settled non-crashing landings, body collisions, out-of-bounds,
   external timeouts, episode lengths and observed elapsed time. Landings include
   off-pad rest. Return includes shaping and engine costs and may disagree with
-  physical success. Time includes evaluation and contention between concurrent
-  runs; it is not an isolated speed benchmark.
+  physical success. Time includes initialization, evaluation, checkpoint/output I/O and contention
+  between concurrent runs; it is not an isolated speed benchmark.
 * `work.png`: actual actor/critic optimizer counts and unfitted packet transitions
-  at the budget. Complete-episode MC can wait indefinitely on one survivor while
+  at the budget. Optimizer-count panels use log axes so all methods remain visible.
+  Complete-episode MC can wait indefinitely on one survivor while
   companion streams are idle. The pending packet is saved instead of assigned a
   fake terminal return. GAE/PPO can update within continuing physical episodes.
 * `ppo_diagnostics.png`: all seeds' approximate KL, outside-band ratio fraction,
@@ -76,6 +95,18 @@ Use the locally printed token at
 `http://127.0.0.1:8891/lab/tree/notebooks/03_lunarlander.ipynb`.
 Replace the hostname if using a Tailscale proxy. The user starts the review
 server; the agent does not modify existing notebook/proxy services.
+
+For a separate tailnet review endpoint, in another terminal:
+
+```bash
+tailscale serve --bg --https=8445 http://127.0.0.1:8891
+```
+
+Open `https://your-machine.your-tailnet.ts.net:8445/lab/tree/notebooks/03_lunarlander.ipynb`
+with the printed token. Use the same hostname in Jupyter's allowed local names.
+To stop only that review mapping, use `tailscale serve --https=8445 off`.
+These manual server/proxy commands were not run for this review; existing
+services are preserved.
 
 The final animation layer supplies `lunarlander-explorer.html`: all three methods,
 five seeds, eleven genuine checkpoints and the first two evaluation episodes,
