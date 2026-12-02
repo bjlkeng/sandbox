@@ -1,0 +1,1250 @@
+[
+  {
+    "name": "baseline-cpu-lr001",
+    "status": "complete",
+    "seconds": 8.055348583962768,
+    "train_interactions": 65536,
+    "evaluation_interactions": 1388,
+    "evaluations": [
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -442.8627022534198,
+          -106.66690557084216,
+          -100.22134526308697,
+          -293.6440235177413,
+          -114.25462695952902
+        ],
+        "lengths": [
+          99,
+          108,
+          70,
+          116,
+          71
+        ],
+        "outcomes": [
+          "out_of_bounds",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 464,
+        "mean_return": -211.52992071292383,
+        "rates": {
+          "landed": 0.0,
+          "crash": 0.8,
+          "out_of_bounds": 0.2,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 0,
+        "actor_updates": 0,
+        "critic_updates": 0,
+        "cycles": 0,
+        "elapsed_seconds": 1.0610677970107645
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -191.61324872007225,
+          -89.30375741206268,
+          -116.63661756189397,
+          -211.84653870845116,
+          -53.927329581572735
+        ],
+        "lengths": [
+          100,
+          108,
+          62,
+          110,
+          63
+        ],
+        "outcomes": [
+          "crash",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 443,
+        "mean_return": -132.66549839681056,
+        "rates": {
+          "landed": 0.0,
+          "crash": 1.0,
+          "out_of_bounds": 0.0,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 32768,
+        "actor_updates": 23,
+        "critic_updates": 92,
+        "cycles": 23,
+        "elapsed_seconds": 4.178085804916918
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -143.97308561852984,
+          -123.93674466848086,
+          -98.91797322193818,
+          -128.24282555551463,
+          -56.2676063790493
+        ],
+        "lengths": [
+          111,
+          111,
+          70,
+          119,
+          70
+        ],
+        "outcomes": [
+          "crash",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 481,
+        "mean_return": -110.26764708870255,
+        "rates": {
+          "landed": 0.0,
+          "crash": 1.0,
+          "out_of_bounds": 0.0,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 65536,
+        "actor_updates": 41,
+        "critic_updates": 164,
+        "cycles": 41,
+        "elapsed_seconds": 8.026497275801376
+      }
+    ],
+    "actor_updates": 41,
+    "critic_updates": 164,
+    "runtime_seconds": {
+      "total": 8.050920916954055,
+      "evaluation": 0.1397456198465079
+    }
+  },
+  {
+    "name": "baseline-cuda-lr001",
+    "status": "complete",
+    "seconds": 36.33167107612826,
+    "train_interactions": 65536,
+    "evaluation_interactions": 1351,
+    "evaluations": [
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -124.24875354763537,
+          -207.28040706690234,
+          -88.31509158824531,
+          -258.911720093745,
+          -54.32797010375223
+        ],
+        "lengths": [
+          117,
+          104,
+          76,
+          111,
+          63
+        ],
+        "outcomes": [
+          "crash",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 471,
+        "mean_return": -146.61678848005604,
+        "rates": {
+          "landed": 0.0,
+          "crash": 1.0,
+          "out_of_bounds": 0.0,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 0,
+        "actor_updates": 0,
+        "critic_updates": 0,
+        "cycles": 0,
+        "elapsed_seconds": 0.20803934312425554
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -124.77089749387912,
+          -202.88190990346897,
+          -69.6553462246963,
+          -224.81444985137364,
+          -63.04130396937428
+        ],
+        "lengths": [
+          100,
+          96,
+          65,
+          113,
+          66
+        ],
+        "outcomes": [
+          "crash",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 440,
+        "mean_return": -137.03278148855844,
+        "rates": {
+          "landed": 0.0,
+          "crash": 1.0,
+          "out_of_bounds": 0.0,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 32768,
+        "actor_updates": 8,
+        "critic_updates": 32,
+        "cycles": 8,
+        "elapsed_seconds": 13.89131245110184
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -124.77089749387912,
+          -202.88190990346897,
+          -69.6553462246963,
+          -224.81444985137364,
+          -63.04130396937428
+        ],
+        "lengths": [
+          100,
+          96,
+          65,
+          113,
+          66
+        ],
+        "outcomes": [
+          "crash",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 440,
+        "mean_return": -137.03278148855844,
+        "rates": {
+          "landed": 0.0,
+          "crash": 1.0,
+          "out_of_bounds": 0.0,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 65536,
+        "actor_updates": 8,
+        "critic_updates": 32,
+        "cycles": 8,
+        "elapsed_seconds": 33.79990227101371
+      }
+    ],
+    "actor_updates": 8,
+    "critic_updates": 32,
+    "runtime_seconds": {
+      "total": 36.307193333050236,
+      "evaluation": 0.37846143799833953
+    }
+  },
+  {
+    "name": "gae-cpu-lr001",
+    "status": "complete",
+    "seconds": 6.69629126903601,
+    "train_interactions": 65536,
+    "evaluation_interactions": 1630,
+    "evaluations": [
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -442.8627022534198,
+          -106.66690557084216,
+          -100.22134526308697,
+          -293.6440235177413,
+          -114.25462695952902
+        ],
+        "lengths": [
+          99,
+          108,
+          70,
+          116,
+          71
+        ],
+        "outcomes": [
+          "out_of_bounds",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 464,
+        "mean_return": -211.52992071292383,
+        "rates": {
+          "landed": 0.0,
+          "crash": 0.8,
+          "out_of_bounds": 0.2,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 0,
+        "actor_updates": 0,
+        "critic_updates": 0,
+        "cycles": 0,
+        "elapsed_seconds": 0.04610289493575692
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -262.53988772902744,
+          -138.49275948368268,
+          -36.90655141856358,
+          -211.30780693176038,
+          -57.42362244254582
+        ],
+        "lengths": [
+          112,
+          122,
+          85,
+          122,
+          72
+        ],
+        "outcomes": [
+          "out_of_bounds",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 513,
+        "mean_return": -141.334125601116,
+        "rates": {
+          "landed": 0.0,
+          "crash": 0.8,
+          "out_of_bounds": 0.2,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 32768,
+        "actor_updates": 16,
+        "critic_updates": 64,
+        "cycles": 16,
+        "elapsed_seconds": 3.271597065962851
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -165.46992732417073,
+          -97.15452036886704,
+          -30.15041498876694,
+          -68.129643013113,
+          -19.94278770522466
+        ],
+        "lengths": [
+          127,
+          155,
+          102,
+          180,
+          89
+        ],
+        "outcomes": [
+          "out_of_bounds",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 653,
+        "mean_return": -76.16945868002847,
+        "rates": {
+          "landed": 0.0,
+          "crash": 0.8,
+          "out_of_bounds": 0.2,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 65536,
+        "actor_updates": 32,
+        "critic_updates": 128,
+        "cycles": 32,
+        "elapsed_seconds": 6.6876460700295866
+      }
+    ],
+    "actor_updates": 32,
+    "critic_updates": 128,
+    "runtime_seconds": {
+      "total": 6.68947493401356,
+      "evaluation": 0.1699356189928949
+    }
+  },
+  {
+    "name": "gae-cuda-lr001",
+    "status": "complete",
+    "seconds": 10.592472190968692,
+    "train_interactions": 65536,
+    "evaluation_interactions": 1721,
+    "evaluations": [
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -124.24875354763537,
+          -207.28040706690234,
+          -88.31509158824531,
+          -258.911720093745,
+          -54.32797010375223
+        ],
+        "lengths": [
+          117,
+          104,
+          76,
+          111,
+          63
+        ],
+        "outcomes": [
+          "crash",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 471,
+        "mean_return": -146.61678848005604,
+        "rates": {
+          "landed": 0.0,
+          "crash": 1.0,
+          "out_of_bounds": 0.0,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 0,
+        "actor_updates": 0,
+        "critic_updates": 0,
+        "cycles": 0,
+        "elapsed_seconds": 0.0837685710284859
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -256.10624079468516,
+          -99.69356386171667,
+          -33.28846449836092,
+          -208.6047353797863,
+          -59.76254660499144
+        ],
+        "lengths": [
+          109,
+          120,
+          83,
+          133,
+          74
+        ],
+        "outcomes": [
+          "out_of_bounds",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 519,
+        "mean_return": -131.4911102279081,
+        "rates": {
+          "landed": 0.0,
+          "crash": 0.8,
+          "out_of_bounds": 0.2,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 32768,
+        "actor_updates": 16,
+        "critic_updates": 64,
+        "cycles": 16,
+        "elapsed_seconds": 5.370497191091999
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -189.45382966925672,
+          -12.678211046725067,
+          -45.59384621293938,
+          -45.01847464641567,
+          3.039310180520971
+        ],
+        "lengths": [
+          119,
+          196,
+          109,
+          207,
+          100
+        ],
+        "outcomes": [
+          "out_of_bounds",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 731,
+        "mean_return": -57.94101027896318,
+        "rates": {
+          "landed": 0.0,
+          "crash": 0.8,
+          "out_of_bounds": 0.2,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 65536,
+        "actor_updates": 32,
+        "critic_updates": 128,
+        "cycles": 32,
+        "elapsed_seconds": 10.583966634003446
+      }
+    ],
+    "actor_updates": 32,
+    "critic_updates": 128,
+    "runtime_seconds": {
+      "total": 10.5861474100966,
+      "evaluation": 0.2877688950393349
+    }
+  },
+  {
+    "name": "ppo-cpu-lr001",
+    "status": "complete",
+    "seconds": 10.888407957972959,
+    "train_interactions": 65536,
+    "evaluation_interactions": 4214,
+    "evaluations": [
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -442.8627022534198,
+          -106.66690557084216,
+          -100.22134526308697,
+          -293.6440235177413,
+          -114.25462695952902
+        ],
+        "lengths": [
+          99,
+          108,
+          70,
+          116,
+          71
+        ],
+        "outcomes": [
+          "out_of_bounds",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 464,
+        "mean_return": -211.52992071292383,
+        "rates": {
+          "landed": 0.0,
+          "crash": 0.8,
+          "out_of_bounds": 0.2,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 0,
+        "actor_updates": 0,
+        "critic_updates": 0,
+        "cycles": 0,
+        "elapsed_seconds": 0.06134686013683677
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -317.0588650685728,
+          -113.12617466548642,
+          -208.71057728251856,
+          -156.31093346481416,
+          -149.3279108697635
+        ],
+        "lengths": [
+          212,
+          187,
+          204,
+          235,
+          234
+        ],
+        "outcomes": [
+          "crash",
+          "crash",
+          "out_of_bounds",
+          "crash",
+          "crash"
+        ],
+        "interactions": 1072,
+        "mean_return": -188.90689227023108,
+        "rates": {
+          "landed": 0.0,
+          "crash": 0.8,
+          "out_of_bounds": 0.2,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 32768,
+        "actor_updates": 512,
+        "critic_updates": 512,
+        "cycles": 16,
+        "elapsed_seconds": 5.304493249161169
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -77.58130723886009,
+          31.40010360548949,
+          -168.28143333590054,
+          -23.89563367896352,
+          -8.297083965689595
+        ],
+        "lengths": [
+          402,
+          1000,
+          457,
+          478,
+          341
+        ],
+        "outcomes": [
+          "crash",
+          "timeout",
+          "out_of_bounds",
+          "crash",
+          "crash"
+        ],
+        "interactions": 2678,
+        "mean_return": -49.33107092278485,
+        "rates": {
+          "landed": 0.0,
+          "crash": 0.6,
+          "out_of_bounds": 0.2,
+          "timeout": 0.2,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 65536,
+        "actor_updates": 1024,
+        "critic_updates": 1024,
+        "cycles": 32,
+        "elapsed_seconds": 10.881303850095719
+      }
+    ],
+    "actor_updates": 1024,
+    "critic_updates": 1024,
+    "runtime_seconds": {
+      "total": 10.884216094156727,
+      "evaluation": 0.5057597530540079
+    }
+  },
+  {
+    "name": "ppo-cuda-lr001",
+    "status": "complete",
+    "seconds": 17.16645753919147,
+    "train_interactions": 65536,
+    "evaluation_interactions": 5335,
+    "evaluations": [
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -124.24875354763537,
+          -207.28040706690234,
+          -88.31509158824531,
+          -258.911720093745,
+          -54.32797010375223
+        ],
+        "lengths": [
+          117,
+          104,
+          76,
+          111,
+          63
+        ],
+        "outcomes": [
+          "crash",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 471,
+        "mean_return": -146.61678848005604,
+        "rates": {
+          "landed": 0.0,
+          "crash": 1.0,
+          "out_of_bounds": 0.0,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 0,
+        "actor_updates": 0,
+        "critic_updates": 0,
+        "cycles": 0,
+        "elapsed_seconds": 0.07838306995108724
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -267.5360072227035,
+          -193.93430728217504,
+          -217.7916370768241,
+          -272.90873928035114,
+          -73.8364228595061
+        ],
+        "lengths": [
+          199,
+          204,
+          174,
+          239,
+          174
+        ],
+        "outcomes": [
+          "crash",
+          "out_of_bounds",
+          "out_of_bounds",
+          "out_of_bounds",
+          "out_of_bounds"
+        ],
+        "interactions": 990,
+        "mean_return": -205.20142274431197,
+        "rates": {
+          "landed": 0.0,
+          "crash": 0.2,
+          "out_of_bounds": 0.8,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 32768,
+        "actor_updates": 512,
+        "critic_updates": 512,
+        "cycles": 16,
+        "elapsed_seconds": 8.336352246813476
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -142.81073460265014,
+          -122.22055502816846,
+          -174.15738056203588,
+          -155.6069040349372,
+          -165.63408717621326
+        ],
+        "lengths": [
+          1000,
+          560,
+          672,
+          833,
+          809
+        ],
+        "outcomes": [
+          "timeout",
+          "crash",
+          "crash",
+          "crash",
+          "out_of_bounds"
+        ],
+        "interactions": 3874,
+        "mean_return": -152.085932280801,
+        "rates": {
+          "landed": 0.0,
+          "crash": 0.6,
+          "out_of_bounds": 0.2,
+          "timeout": 0.2,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 65536,
+        "actor_updates": 1024,
+        "critic_updates": 1024,
+        "cycles": 32,
+        "elapsed_seconds": 17.15962240891531
+      }
+    ],
+    "actor_updates": 1024,
+    "critic_updates": 1024,
+    "runtime_seconds": {
+      "total": 17.161920074839145,
+      "evaluation": 0.8421279119793326
+    }
+  },
+  {
+    "name": "gae-cuda-lr0003",
+    "status": "complete",
+    "seconds": 10.548429732909426,
+    "train_interactions": 65536,
+    "evaluation_interactions": 1427,
+    "evaluations": [
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -124.24875354763537,
+          -207.28040706690234,
+          -88.31509158824531,
+          -258.911720093745,
+          -54.32797010375223
+        ],
+        "lengths": [
+          117,
+          104,
+          76,
+          111,
+          63
+        ],
+        "outcomes": [
+          "crash",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 471,
+        "mean_return": -146.61678848005604,
+        "rates": {
+          "landed": 0.0,
+          "crash": 1.0,
+          "out_of_bounds": 0.0,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 0,
+        "actor_updates": 0,
+        "critic_updates": 0,
+        "cycles": 0,
+        "elapsed_seconds": 0.07141600013710558
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -314.2676602512555,
+          -125.22286126976556,
+          -94.88581242152306,
+          -311.38639444103455,
+          -65.59374363833545
+        ],
+        "lengths": [
+          108,
+          109,
+          73,
+          110,
+          68
+        ],
+        "outcomes": [
+          "out_of_bounds",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 468,
+        "mean_return": -182.27129440438281,
+        "rates": {
+          "landed": 0.0,
+          "crash": 0.8,
+          "out_of_bounds": 0.2,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 32768,
+        "actor_updates": 16,
+        "critic_updates": 64,
+        "cycles": 16,
+        "elapsed_seconds": 5.193951700115576
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -268.6946155765072,
+          -128.7665420260771,
+          -87.07656735150775,
+          -226.84558805403842,
+          -53.482668665239814
+        ],
+        "lengths": [
+          115,
+          112,
+          74,
+          116,
+          71
+        ],
+        "outcomes": [
+          "out_of_bounds",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 488,
+        "mean_return": -152.97319633467404,
+        "rates": {
+          "landed": 0.0,
+          "crash": 0.8,
+          "out_of_bounds": 0.2,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 65536,
+        "actor_updates": 32,
+        "critic_updates": 128,
+        "cycles": 32,
+        "elapsed_seconds": 10.540006823139265
+      }
+    ],
+    "actor_updates": 32,
+    "critic_updates": 128,
+    "runtime_seconds": {
+      "total": 10.542340367101133,
+      "evaluation": 0.23274714313447475
+    }
+  },
+  {
+    "name": "ppo-cuda-lr0003",
+    "status": "complete",
+    "seconds": 16.877367064123973,
+    "train_interactions": 65536,
+    "evaluation_interactions": 4133,
+    "evaluations": [
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -124.24875354763537,
+          -207.28040706690234,
+          -88.31509158824531,
+          -258.911720093745,
+          -54.32797010375223
+        ],
+        "lengths": [
+          117,
+          104,
+          76,
+          111,
+          63
+        ],
+        "outcomes": [
+          "crash",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 471,
+        "mean_return": -146.61678848005604,
+        "rates": {
+          "landed": 0.0,
+          "crash": 1.0,
+          "out_of_bounds": 0.0,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 0,
+        "actor_updates": 0,
+        "critic_updates": 0,
+        "cycles": 0,
+        "elapsed_seconds": 0.07805395894683897
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -47.546907136252976,
+          -134.42521368199198,
+          -30.681501221011473,
+          -244.9406938805836,
+          -28.666033863881196
+        ],
+        "lengths": [
+          178,
+          935,
+          144,
+          237,
+          158
+        ],
+        "outcomes": [
+          "crash",
+          "crash",
+          "crash",
+          "crash",
+          "crash"
+        ],
+        "interactions": 1652,
+        "mean_return": -97.25206995674424,
+        "rates": {
+          "landed": 0.0,
+          "crash": 1.0,
+          "out_of_bounds": 0.0,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 32768,
+        "actor_updates": 512,
+        "critic_updates": 512,
+        "cycles": 16,
+        "elapsed_seconds": 8.387521920027211
+      },
+      {
+        "seeds": [
+          2000910000,
+          2000910001,
+          2000910002,
+          2000910003,
+          2000910004
+        ],
+        "returns": [
+          -174.98371580018565,
+          -126.01266545667923,
+          -142.76828031617143,
+          -255.67647746847473,
+          -45.18203618965038
+        ],
+        "lengths": [
+          290,
+          446,
+          713,
+          298,
+          263
+        ],
+        "outcomes": [
+          "out_of_bounds",
+          "crash",
+          "crash",
+          "out_of_bounds",
+          "crash"
+        ],
+        "interactions": 2010,
+        "mean_return": -148.92463504623225,
+        "rates": {
+          "landed": 0.0,
+          "crash": 0.6,
+          "out_of_bounds": 0.4,
+          "timeout": 0.0,
+          "other_termination": 0.0
+        },
+        "mode": "stochastic",
+        "action_seed": 900000091,
+        "cap": 1000,
+        "train_interactions": 65536,
+        "actor_updates": 1024,
+        "critic_updates": 1024,
+        "cycles": 32,
+        "elapsed_seconds": 16.86948386998847
+      }
+    ],
+    "actor_updates": 1024,
+    "critic_updates": 1024,
+    "runtime_seconds": {
+      "total": 16.872669979929924,
+      "evaluation": 0.9359209830872715
+    }
+  }
+]
