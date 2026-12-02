@@ -39,9 +39,12 @@ def audit_run(root, config, stages):
 def run(protocol_path, output_dir, *, resume=False):
     protocol=json.loads(Path(protocol_path).read_text())
     root=Path(output_dir)
+    previous_wall=0.
     if resume:
         if json.loads((root/'protocol.json').read_text())!=protocol:
             raise ValueError('resume requires the identical frozen protocol')
+        if (root/'index.json').exists():
+            previous_wall=json.loads((root/'index.json').read_text())['wall_seconds']
     else:
         root.mkdir(parents=True,exist_ok=False)
         write_json(root/'protocol.json',protocol)
@@ -85,7 +88,9 @@ def run(protocol_path, output_dir, *, resume=False):
         for future in as_completed([pool.submit(job,item) for item in jobs]):
             completed.append(future.result())
             write_json(root/'index.json',dict(runs=sorted(completed,key=lambda x:(x['seed'],x['mode'])),
-                                            wall_seconds=perf_counter()-before,workers=protocol['workers']))
+                wall_seconds=previous_wall+perf_counter()-before,previous_wall_seconds=previous_wall,
+                wall_convention='Recorded active invocation time, including resumed audits; excludes idle gaps',
+                workers=protocol['workers']))
     if any(r['status']!='complete' for r in completed):
         raise RuntimeError('failed runs retained; inspect index and logs without overwriting')
     return completed
