@@ -22,6 +22,9 @@ policy-gradient math:
 player. Additional learning algorithms and game packages follow the
 layout in [PLAN.md](PLAN.md) as their experiments are implemented.
 
+The [LunarLander experiment](lunarlander/README.md) uses the optional `lander`
+extra for Box2D and measures physical landing/crash events separately from return.
+
 From this directory, create the locked environment and open the worked notebook:
 
 ```bash
