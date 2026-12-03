@@ -1,0 +1,4577 @@
+{
+  "protocol": {
+    "schema_version": 1,
+    "environment": "LunarLander-v3",
+    "methods": [
+      "baseline",
+      "gae",
+      "ppo"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "configs": {
+      "baseline": {
+        "mode": "baseline",
+        "seed": 0,
+        "budget": 1024000,
+        "device": "cuda",
+        "num_envs": 16,
+        "rollout_length": 128,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "critic_epochs": 4,
+        "epochs": 4,
+        "minibatch_size": 256,
+        "clip_range": 0.2,
+        "target_kl": 0.03,
+        "max_grad_norm": 0.5,
+        "advantage_normalization": true,
+        "entropy_coefficient": 0.0,
+        "eval_interval": 102400,
+        "eval_episodes": 5,
+        "evaluation_greedy": false,
+        "eval_cap": 1000,
+        "threads": 1
+      },
+      "gae": {
+        "mode": "gae",
+        "seed": 0,
+        "budget": 1024000,
+        "device": "cuda",
+        "num_envs": 16,
+        "rollout_length": 128,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "critic_epochs": 4,
+        "epochs": 4,
+        "minibatch_size": 256,
+        "clip_range": 0.2,
+        "target_kl": 0.03,
+        "max_grad_norm": 0.5,
+        "advantage_normalization": true,
+        "entropy_coefficient": 0.0,
+        "eval_interval": 102400,
+        "eval_episodes": 5,
+        "evaluation_greedy": false,
+        "eval_cap": 1000,
+        "threads": 1
+      },
+      "ppo": {
+        "mode": "ppo",
+        "seed": 0,
+        "budget": 1024000,
+        "device": "cuda",
+        "num_envs": 16,
+        "rollout_length": 128,
+        "gamma": 0.99,
+        "gae_lambda": 0.95,
+        "actor_lr": 0.001,
+        "critic_lr": 0.001,
+        "critic_epochs": 4,
+        "epochs": 4,
+        "minibatch_size": 256,
+        "clip_range": 0.2,
+        "target_kl": 0.03,
+        "max_grad_norm": 0.5,
+        "advantage_normalization": true,
+        "entropy_coefficient": 0.0,
+        "eval_interval": 102400,
+        "eval_episodes": 5,
+        "evaluation_greedy": false,
+        "eval_cap": 1000,
+        "threads": 1
+      }
+    },
+    "stages": [
+      0,
+      102400,
+      204800,
+      307200,
+      409600,
+      512000,
+      614400,
+      716800,
+      819200,
+      921600,
+      1024000
+    ],
+    "workers": 3,
+    "pilot_plan": {
+      "purpose": "bounded single-seed pilots and sequential CPU/CUDA timing, not final data",
+      "jobs": [
+        {
+          "name": "baseline-cpu-lr001",
+          "config": {
+            "mode": "baseline",
+            "seed": 91,
+            "budget": 65536,
+            "device": "cpu",
+            "num_envs": 16,
+            "rollout_length": 128,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "actor_lr": 0.001,
+            "critic_lr": 0.001,
+            "critic_epochs": 4,
+            "epochs": 4,
+            "minibatch_size": 256,
+            "clip_range": 0.2,
+            "target_kl": 0.03,
+            "max_grad_norm": 0.5,
+            "advantage_normalization": true,
+            "entropy_coefficient": 0.0,
+            "eval_interval": 32768,
+            "eval_episodes": 5,
+            "evaluation_greedy": false,
+            "eval_cap": 1000,
+            "threads": 1
+          }
+        },
+        {
+          "name": "baseline-cuda-lr001",
+          "config": {
+            "mode": "baseline",
+            "seed": 91,
+            "budget": 65536,
+            "device": "cuda",
+            "num_envs": 16,
+            "rollout_length": 128,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "actor_lr": 0.001,
+            "critic_lr": 0.001,
+            "critic_epochs": 4,
+            "epochs": 4,
+            "minibatch_size": 256,
+            "clip_range": 0.2,
+            "target_kl": 0.03,
+            "max_grad_norm": 0.5,
+            "advantage_normalization": true,
+            "entropy_coefficient": 0.0,
+            "eval_interval": 32768,
+            "eval_episodes": 5,
+            "evaluation_greedy": false,
+            "eval_cap": 1000,
+            "threads": 1
+          }
+        },
+        {
+          "name": "gae-cpu-lr001",
+          "config": {
+            "mode": "gae",
+            "seed": 91,
+            "budget": 65536,
+            "device": "cpu",
+            "num_envs": 16,
+            "rollout_length": 128,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "actor_lr": 0.001,
+            "critic_lr": 0.001,
+            "critic_epochs": 4,
+            "epochs": 4,
+            "minibatch_size": 256,
+            "clip_range": 0.2,
+            "target_kl": 0.03,
+            "max_grad_norm": 0.5,
+            "advantage_normalization": true,
+            "entropy_coefficient": 0.0,
+            "eval_interval": 32768,
+            "eval_episodes": 5,
+            "evaluation_greedy": false,
+            "eval_cap": 1000,
+            "threads": 1
+          }
+        },
+        {
+          "name": "gae-cuda-lr001",
+          "config": {
+            "mode": "gae",
+            "seed": 91,
+            "budget": 65536,
+            "device": "cuda",
+            "num_envs": 16,
+            "rollout_length": 128,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "actor_lr": 0.001,
+            "critic_lr": 0.001,
+            "critic_epochs": 4,
+            "epochs": 4,
+            "minibatch_size": 256,
+            "clip_range": 0.2,
+            "target_kl": 0.03,
+            "max_grad_norm": 0.5,
+            "advantage_normalization": true,
+            "entropy_coefficient": 0.0,
+            "eval_interval": 32768,
+            "eval_episodes": 5,
+            "evaluation_greedy": false,
+            "eval_cap": 1000,
+            "threads": 1
+          }
+        },
+        {
+          "name": "ppo-cpu-lr001",
+          "config": {
+            "mode": "ppo",
+            "seed": 91,
+            "budget": 65536,
+            "device": "cpu",
+            "num_envs": 16,
+            "rollout_length": 128,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "actor_lr": 0.001,
+            "critic_lr": 0.001,
+            "critic_epochs": 4,
+            "epochs": 4,
+            "minibatch_size": 256,
+            "clip_range": 0.2,
+            "target_kl": 0.03,
+            "max_grad_norm": 0.5,
+            "advantage_normalization": true,
+            "entropy_coefficient": 0.0,
+            "eval_interval": 32768,
+            "eval_episodes": 5,
+            "evaluation_greedy": false,
+            "eval_cap": 1000,
+            "threads": 1
+          }
+        },
+        {
+          "name": "ppo-cuda-lr001",
+          "config": {
+            "mode": "ppo",
+            "seed": 91,
+            "budget": 65536,
+            "device": "cuda",
+            "num_envs": 16,
+            "rollout_length": 128,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "actor_lr": 0.001,
+            "critic_lr": 0.001,
+            "critic_epochs": 4,
+            "epochs": 4,
+            "minibatch_size": 256,
+            "clip_range": 0.2,
+            "target_kl": 0.03,
+            "max_grad_norm": 0.5,
+            "advantage_normalization": true,
+            "entropy_coefficient": 0.0,
+            "eval_interval": 32768,
+            "eval_episodes": 5,
+            "evaluation_greedy": false,
+            "eval_cap": 1000,
+            "threads": 1
+          }
+        },
+        {
+          "name": "gae-cuda-lr0003",
+          "config": {
+            "mode": "gae",
+            "seed": 91,
+            "budget": 65536,
+            "device": "cuda",
+            "num_envs": 16,
+            "rollout_length": 128,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "actor_lr": 0.0003,
+            "critic_lr": 0.001,
+            "critic_epochs": 4,
+            "epochs": 4,
+            "minibatch_size": 256,
+            "clip_range": 0.2,
+            "target_kl": 0.03,
+            "max_grad_norm": 0.5,
+            "advantage_normalization": true,
+            "entropy_coefficient": 0.0,
+            "eval_interval": 32768,
+            "eval_episodes": 5,
+            "evaluation_greedy": false,
+            "eval_cap": 1000,
+            "threads": 1
+          }
+        },
+        {
+          "name": "ppo-cuda-lr0003",
+          "config": {
+            "mode": "ppo",
+            "seed": 91,
+            "budget": 65536,
+            "device": "cuda",
+            "num_envs": 16,
+            "rollout_length": 128,
+            "gamma": 0.99,
+            "gae_lambda": 0.95,
+            "actor_lr": 0.0003,
+            "critic_lr": 0.001,
+            "critic_epochs": 4,
+            "epochs": 4,
+            "minibatch_size": 256,
+            "clip_range": 0.2,
+            "target_kl": 0.03,
+            "max_grad_norm": 0.5,
+            "advantage_normalization": true,
+            "entropy_coefficient": 0.0,
+            "eval_interval": 32768,
+            "eval_episodes": 5,
+            "evaluation_greedy": false,
+            "eval_cap": 1000,
+            "threads": 1
+          }
+        }
+      ],
+      "selection": "Keep baseline actor.001. Select one shared GAE/PPO actor rate from .001/.0003 by average last-two-evaluation mean returns across both algorithms on CUDA; ties select lower. No tuning after final runs.",
+      "final_intent": {
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "budget": 1024000,
+        "eval_interval": 102400,
+        "eval_episodes": 5
+      },
+      "concurrency": 1
+    },
+    "pilot_results": [
+      {
+        "name": "baseline-cpu-lr001",
+        "status": "complete",
+        "seconds": 8.055348583962768,
+        "train_interactions": 65536,
+        "evaluation_interactions": 1388,
+        "evaluations": [
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -442.8627022534198,
+              -106.66690557084216,
+              -100.22134526308697,
+              -293.6440235177413,
+              -114.25462695952902
+            ],
+            "lengths": [
+              99,
+              108,
+              70,
+              116,
+              71
+            ],
+            "outcomes": [
+              "out_of_bounds",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 464,
+            "mean_return": -211.52992071292383,
+            "rates": {
+              "landed": 0.0,
+              "crash": 0.8,
+              "out_of_bounds": 0.2,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 0,
+            "actor_updates": 0,
+            "critic_updates": 0,
+            "cycles": 0,
+            "elapsed_seconds": 1.0610677970107645
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -191.61324872007225,
+              -89.30375741206268,
+              -116.63661756189397,
+              -211.84653870845116,
+              -53.927329581572735
+            ],
+            "lengths": [
+              100,
+              108,
+              62,
+              110,
+              63
+            ],
+            "outcomes": [
+              "crash",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 443,
+            "mean_return": -132.66549839681056,
+            "rates": {
+              "landed": 0.0,
+              "crash": 1.0,
+              "out_of_bounds": 0.0,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 32768,
+            "actor_updates": 23,
+            "critic_updates": 92,
+            "cycles": 23,
+            "elapsed_seconds": 4.178085804916918
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -143.97308561852984,
+              -123.93674466848086,
+              -98.91797322193818,
+              -128.24282555551463,
+              -56.2676063790493
+            ],
+            "lengths": [
+              111,
+              111,
+              70,
+              119,
+              70
+            ],
+            "outcomes": [
+              "crash",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 481,
+            "mean_return": -110.26764708870255,
+            "rates": {
+              "landed": 0.0,
+              "crash": 1.0,
+              "out_of_bounds": 0.0,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 65536,
+            "actor_updates": 41,
+            "critic_updates": 164,
+            "cycles": 41,
+            "elapsed_seconds": 8.026497275801376
+          }
+        ],
+        "actor_updates": 41,
+        "critic_updates": 164,
+        "runtime_seconds": {
+          "total": 8.050920916954055,
+          "evaluation": 0.1397456198465079
+        }
+      },
+      {
+        "name": "baseline-cuda-lr001",
+        "status": "complete",
+        "seconds": 36.33167107612826,
+        "train_interactions": 65536,
+        "evaluation_interactions": 1351,
+        "evaluations": [
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -124.24875354763537,
+              -207.28040706690234,
+              -88.31509158824531,
+              -258.911720093745,
+              -54.32797010375223
+            ],
+            "lengths": [
+              117,
+              104,
+              76,
+              111,
+              63
+            ],
+            "outcomes": [
+              "crash",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 471,
+            "mean_return": -146.61678848005604,
+            "rates": {
+              "landed": 0.0,
+              "crash": 1.0,
+              "out_of_bounds": 0.0,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 0,
+            "actor_updates": 0,
+            "critic_updates": 0,
+            "cycles": 0,
+            "elapsed_seconds": 0.20803934312425554
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -124.77089749387912,
+              -202.88190990346897,
+              -69.6553462246963,
+              -224.81444985137364,
+              -63.04130396937428
+            ],
+            "lengths": [
+              100,
+              96,
+              65,
+              113,
+              66
+            ],
+            "outcomes": [
+              "crash",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 440,
+            "mean_return": -137.03278148855844,
+            "rates": {
+              "landed": 0.0,
+              "crash": 1.0,
+              "out_of_bounds": 0.0,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 32768,
+            "actor_updates": 8,
+            "critic_updates": 32,
+            "cycles": 8,
+            "elapsed_seconds": 13.89131245110184
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -124.77089749387912,
+              -202.88190990346897,
+              -69.6553462246963,
+              -224.81444985137364,
+              -63.04130396937428
+            ],
+            "lengths": [
+              100,
+              96,
+              65,
+              113,
+              66
+            ],
+            "outcomes": [
+              "crash",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 440,
+            "mean_return": -137.03278148855844,
+            "rates": {
+              "landed": 0.0,
+              "crash": 1.0,
+              "out_of_bounds": 0.0,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 65536,
+            "actor_updates": 8,
+            "critic_updates": 32,
+            "cycles": 8,
+            "elapsed_seconds": 33.79990227101371
+          }
+        ],
+        "actor_updates": 8,
+        "critic_updates": 32,
+        "runtime_seconds": {
+          "total": 36.307193333050236,
+          "evaluation": 0.37846143799833953
+        }
+      },
+      {
+        "name": "gae-cpu-lr001",
+        "status": "complete",
+        "seconds": 6.69629126903601,
+        "train_interactions": 65536,
+        "evaluation_interactions": 1630,
+        "evaluations": [
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -442.8627022534198,
+              -106.66690557084216,
+              -100.22134526308697,
+              -293.6440235177413,
+              -114.25462695952902
+            ],
+            "lengths": [
+              99,
+              108,
+              70,
+              116,
+              71
+            ],
+            "outcomes": [
+              "out_of_bounds",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 464,
+            "mean_return": -211.52992071292383,
+            "rates": {
+              "landed": 0.0,
+              "crash": 0.8,
+              "out_of_bounds": 0.2,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 0,
+            "actor_updates": 0,
+            "critic_updates": 0,
+            "cycles": 0,
+            "elapsed_seconds": 0.04610289493575692
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -262.53988772902744,
+              -138.49275948368268,
+              -36.90655141856358,
+              -211.30780693176038,
+              -57.42362244254582
+            ],
+            "lengths": [
+              112,
+              122,
+              85,
+              122,
+              72
+            ],
+            "outcomes": [
+              "out_of_bounds",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 513,
+            "mean_return": -141.334125601116,
+            "rates": {
+              "landed": 0.0,
+              "crash": 0.8,
+              "out_of_bounds": 0.2,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 32768,
+            "actor_updates": 16,
+            "critic_updates": 64,
+            "cycles": 16,
+            "elapsed_seconds": 3.271597065962851
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -165.46992732417073,
+              -97.15452036886704,
+              -30.15041498876694,
+              -68.129643013113,
+              -19.94278770522466
+            ],
+            "lengths": [
+              127,
+              155,
+              102,
+              180,
+              89
+            ],
+            "outcomes": [
+              "out_of_bounds",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 653,
+            "mean_return": -76.16945868002847,
+            "rates": {
+              "landed": 0.0,
+              "crash": 0.8,
+              "out_of_bounds": 0.2,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 65536,
+            "actor_updates": 32,
+            "critic_updates": 128,
+            "cycles": 32,
+            "elapsed_seconds": 6.6876460700295866
+          }
+        ],
+        "actor_updates": 32,
+        "critic_updates": 128,
+        "runtime_seconds": {
+          "total": 6.68947493401356,
+          "evaluation": 0.1699356189928949
+        }
+      },
+      {
+        "name": "gae-cuda-lr001",
+        "status": "complete",
+        "seconds": 10.592472190968692,
+        "train_interactions": 65536,
+        "evaluation_interactions": 1721,
+        "evaluations": [
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -124.24875354763537,
+              -207.28040706690234,
+              -88.31509158824531,
+              -258.911720093745,
+              -54.32797010375223
+            ],
+            "lengths": [
+              117,
+              104,
+              76,
+              111,
+              63
+            ],
+            "outcomes": [
+              "crash",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 471,
+            "mean_return": -146.61678848005604,
+            "rates": {
+              "landed": 0.0,
+              "crash": 1.0,
+              "out_of_bounds": 0.0,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 0,
+            "actor_updates": 0,
+            "critic_updates": 0,
+            "cycles": 0,
+            "elapsed_seconds": 0.0837685710284859
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -256.10624079468516,
+              -99.69356386171667,
+              -33.28846449836092,
+              -208.6047353797863,
+              -59.76254660499144
+            ],
+            "lengths": [
+              109,
+              120,
+              83,
+              133,
+              74
+            ],
+            "outcomes": [
+              "out_of_bounds",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 519,
+            "mean_return": -131.4911102279081,
+            "rates": {
+              "landed": 0.0,
+              "crash": 0.8,
+              "out_of_bounds": 0.2,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 32768,
+            "actor_updates": 16,
+            "critic_updates": 64,
+            "cycles": 16,
+            "elapsed_seconds": 5.370497191091999
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -189.45382966925672,
+              -12.678211046725067,
+              -45.59384621293938,
+              -45.01847464641567,
+              3.039310180520971
+            ],
+            "lengths": [
+              119,
+              196,
+              109,
+              207,
+              100
+            ],
+            "outcomes": [
+              "out_of_bounds",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 731,
+            "mean_return": -57.94101027896318,
+            "rates": {
+              "landed": 0.0,
+              "crash": 0.8,
+              "out_of_bounds": 0.2,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 65536,
+            "actor_updates": 32,
+            "critic_updates": 128,
+            "cycles": 32,
+            "elapsed_seconds": 10.583966634003446
+          }
+        ],
+        "actor_updates": 32,
+        "critic_updates": 128,
+        "runtime_seconds": {
+          "total": 10.5861474100966,
+          "evaluation": 0.2877688950393349
+        }
+      },
+      {
+        "name": "ppo-cpu-lr001",
+        "status": "complete",
+        "seconds": 10.888407957972959,
+        "train_interactions": 65536,
+        "evaluation_interactions": 4214,
+        "evaluations": [
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -442.8627022534198,
+              -106.66690557084216,
+              -100.22134526308697,
+              -293.6440235177413,
+              -114.25462695952902
+            ],
+            "lengths": [
+              99,
+              108,
+              70,
+              116,
+              71
+            ],
+            "outcomes": [
+              "out_of_bounds",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 464,
+            "mean_return": -211.52992071292383,
+            "rates": {
+              "landed": 0.0,
+              "crash": 0.8,
+              "out_of_bounds": 0.2,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 0,
+            "actor_updates": 0,
+            "critic_updates": 0,
+            "cycles": 0,
+            "elapsed_seconds": 0.06134686013683677
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -317.0588650685728,
+              -113.12617466548642,
+              -208.71057728251856,
+              -156.31093346481416,
+              -149.3279108697635
+            ],
+            "lengths": [
+              212,
+              187,
+              204,
+              235,
+              234
+            ],
+            "outcomes": [
+              "crash",
+              "crash",
+              "out_of_bounds",
+              "crash",
+              "crash"
+            ],
+            "interactions": 1072,
+            "mean_return": -188.90689227023108,
+            "rates": {
+              "landed": 0.0,
+              "crash": 0.8,
+              "out_of_bounds": 0.2,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 32768,
+            "actor_updates": 512,
+            "critic_updates": 512,
+            "cycles": 16,
+            "elapsed_seconds": 5.304493249161169
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -77.58130723886009,
+              31.40010360548949,
+              -168.28143333590054,
+              -23.89563367896352,
+              -8.297083965689595
+            ],
+            "lengths": [
+              402,
+              1000,
+              457,
+              478,
+              341
+            ],
+            "outcomes": [
+              "crash",
+              "timeout",
+              "out_of_bounds",
+              "crash",
+              "crash"
+            ],
+            "interactions": 2678,
+            "mean_return": -49.33107092278485,
+            "rates": {
+              "landed": 0.0,
+              "crash": 0.6,
+              "out_of_bounds": 0.2,
+              "timeout": 0.2,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 65536,
+            "actor_updates": 1024,
+            "critic_updates": 1024,
+            "cycles": 32,
+            "elapsed_seconds": 10.881303850095719
+          }
+        ],
+        "actor_updates": 1024,
+        "critic_updates": 1024,
+        "runtime_seconds": {
+          "total": 10.884216094156727,
+          "evaluation": 0.5057597530540079
+        }
+      },
+      {
+        "name": "ppo-cuda-lr001",
+        "status": "complete",
+        "seconds": 17.16645753919147,
+        "train_interactions": 65536,
+        "evaluation_interactions": 5335,
+        "evaluations": [
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -124.24875354763537,
+              -207.28040706690234,
+              -88.31509158824531,
+              -258.911720093745,
+              -54.32797010375223
+            ],
+            "lengths": [
+              117,
+              104,
+              76,
+              111,
+              63
+            ],
+            "outcomes": [
+              "crash",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 471,
+            "mean_return": -146.61678848005604,
+            "rates": {
+              "landed": 0.0,
+              "crash": 1.0,
+              "out_of_bounds": 0.0,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 0,
+            "actor_updates": 0,
+            "critic_updates": 0,
+            "cycles": 0,
+            "elapsed_seconds": 0.07838306995108724
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -267.5360072227035,
+              -193.93430728217504,
+              -217.7916370768241,
+              -272.90873928035114,
+              -73.8364228595061
+            ],
+            "lengths": [
+              199,
+              204,
+              174,
+              239,
+              174
+            ],
+            "outcomes": [
+              "crash",
+              "out_of_bounds",
+              "out_of_bounds",
+              "out_of_bounds",
+              "out_of_bounds"
+            ],
+            "interactions": 990,
+            "mean_return": -205.20142274431197,
+            "rates": {
+              "landed": 0.0,
+              "crash": 0.2,
+              "out_of_bounds": 0.8,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 32768,
+            "actor_updates": 512,
+            "critic_updates": 512,
+            "cycles": 16,
+            "elapsed_seconds": 8.336352246813476
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -142.81073460265014,
+              -122.22055502816846,
+              -174.15738056203588,
+              -155.6069040349372,
+              -165.63408717621326
+            ],
+            "lengths": [
+              1000,
+              560,
+              672,
+              833,
+              809
+            ],
+            "outcomes": [
+              "timeout",
+              "crash",
+              "crash",
+              "crash",
+              "out_of_bounds"
+            ],
+            "interactions": 3874,
+            "mean_return": -152.085932280801,
+            "rates": {
+              "landed": 0.0,
+              "crash": 0.6,
+              "out_of_bounds": 0.2,
+              "timeout": 0.2,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 65536,
+            "actor_updates": 1024,
+            "critic_updates": 1024,
+            "cycles": 32,
+            "elapsed_seconds": 17.15962240891531
+          }
+        ],
+        "actor_updates": 1024,
+        "critic_updates": 1024,
+        "runtime_seconds": {
+          "total": 17.161920074839145,
+          "evaluation": 0.8421279119793326
+        }
+      },
+      {
+        "name": "gae-cuda-lr0003",
+        "status": "complete",
+        "seconds": 10.548429732909426,
+        "train_interactions": 65536,
+        "evaluation_interactions": 1427,
+        "evaluations": [
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -124.24875354763537,
+              -207.28040706690234,
+              -88.31509158824531,
+              -258.911720093745,
+              -54.32797010375223
+            ],
+            "lengths": [
+              117,
+              104,
+              76,
+              111,
+              63
+            ],
+            "outcomes": [
+              "crash",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 471,
+            "mean_return": -146.61678848005604,
+            "rates": {
+              "landed": 0.0,
+              "crash": 1.0,
+              "out_of_bounds": 0.0,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 0,
+            "actor_updates": 0,
+            "critic_updates": 0,
+            "cycles": 0,
+            "elapsed_seconds": 0.07141600013710558
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -314.2676602512555,
+              -125.22286126976556,
+              -94.88581242152306,
+              -311.38639444103455,
+              -65.59374363833545
+            ],
+            "lengths": [
+              108,
+              109,
+              73,
+              110,
+              68
+            ],
+            "outcomes": [
+              "out_of_bounds",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 468,
+            "mean_return": -182.27129440438281,
+            "rates": {
+              "landed": 0.0,
+              "crash": 0.8,
+              "out_of_bounds": 0.2,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 32768,
+            "actor_updates": 16,
+            "critic_updates": 64,
+            "cycles": 16,
+            "elapsed_seconds": 5.193951700115576
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -268.6946155765072,
+              -128.7665420260771,
+              -87.07656735150775,
+              -226.84558805403842,
+              -53.482668665239814
+            ],
+            "lengths": [
+              115,
+              112,
+              74,
+              116,
+              71
+            ],
+            "outcomes": [
+              "out_of_bounds",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 488,
+            "mean_return": -152.97319633467404,
+            "rates": {
+              "landed": 0.0,
+              "crash": 0.8,
+              "out_of_bounds": 0.2,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 65536,
+            "actor_updates": 32,
+            "critic_updates": 128,
+            "cycles": 32,
+            "elapsed_seconds": 10.540006823139265
+          }
+        ],
+        "actor_updates": 32,
+        "critic_updates": 128,
+        "runtime_seconds": {
+          "total": 10.542340367101133,
+          "evaluation": 0.23274714313447475
+        }
+      },
+      {
+        "name": "ppo-cuda-lr0003",
+        "status": "complete",
+        "seconds": 16.877367064123973,
+        "train_interactions": 65536,
+        "evaluation_interactions": 4133,
+        "evaluations": [
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -124.24875354763537,
+              -207.28040706690234,
+              -88.31509158824531,
+              -258.911720093745,
+              -54.32797010375223
+            ],
+            "lengths": [
+              117,
+              104,
+              76,
+              111,
+              63
+            ],
+            "outcomes": [
+              "crash",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 471,
+            "mean_return": -146.61678848005604,
+            "rates": {
+              "landed": 0.0,
+              "crash": 1.0,
+              "out_of_bounds": 0.0,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 0,
+            "actor_updates": 0,
+            "critic_updates": 0,
+            "cycles": 0,
+            "elapsed_seconds": 0.07805395894683897
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -47.546907136252976,
+              -134.42521368199198,
+              -30.681501221011473,
+              -244.9406938805836,
+              -28.666033863881196
+            ],
+            "lengths": [
+              178,
+              935,
+              144,
+              237,
+              158
+            ],
+            "outcomes": [
+              "crash",
+              "crash",
+              "crash",
+              "crash",
+              "crash"
+            ],
+            "interactions": 1652,
+            "mean_return": -97.25206995674424,
+            "rates": {
+              "landed": 0.0,
+              "crash": 1.0,
+              "out_of_bounds": 0.0,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 32768,
+            "actor_updates": 512,
+            "critic_updates": 512,
+            "cycles": 16,
+            "elapsed_seconds": 8.387521920027211
+          },
+          {
+            "seeds": [
+              2000910000,
+              2000910001,
+              2000910002,
+              2000910003,
+              2000910004
+            ],
+            "returns": [
+              -174.98371580018565,
+              -126.01266545667923,
+              -142.76828031617143,
+              -255.67647746847473,
+              -45.18203618965038
+            ],
+            "lengths": [
+              290,
+              446,
+              713,
+              298,
+              263
+            ],
+            "outcomes": [
+              "out_of_bounds",
+              "crash",
+              "crash",
+              "out_of_bounds",
+              "crash"
+            ],
+            "interactions": 2010,
+            "mean_return": -148.92463504623225,
+            "rates": {
+              "landed": 0.0,
+              "crash": 0.6,
+              "out_of_bounds": 0.4,
+              "timeout": 0.0,
+              "other_termination": 0.0
+            },
+            "mode": "stochastic",
+            "action_seed": 900000091,
+            "cap": 1000,
+            "train_interactions": 65536,
+            "actor_updates": 1024,
+            "critic_updates": 1024,
+            "cycles": 32,
+            "elapsed_seconds": 16.86948386998847
+          }
+        ],
+        "actor_updates": 1024,
+        "critic_updates": 1024,
+        "runtime_seconds": {
+          "total": 16.872669979929924,
+          "evaluation": 0.9359209830872715
+        }
+      }
+    ],
+    "shared_rate_scores": {
+      "0.001": -136.67986888299606,
+      "0.0003": -145.35529893550836
+    },
+    "selected_shared_actor_lr": 0.001,
+    "objective": "Uniform transition actor means for all methods; discounted MC/GAE targets gamma.99. Approximate neural benchmark, not the exact discounted-start-state gradient.",
+    "evaluation": "Five separate fixed stochastic episodes per checkpoint, cap1000, private per-episode NumPy action RNG. All outcomes retained.",
+    "selection": "First two evaluation episodes of every method, seed and stage for animations; no best-run selection.",
+    "limits": "Five training seeds, five evaluation episodes per stage; mean\u00b1seed SD is not a confidence interval. Equal training interactions do not equal optimizer counts, training distributions, evaluation costs or wall time. CPU/CUDA pilot traces differ due to initialization/sampling devices; timings are observed workloads, not isolated hardware speedups.",
+    "restart": "Completed jobs may be skipped after exact config/checkpoint validation. Failed jobs remain visible; weights alone cannot resume Box2D/optimizer/RNG state. Retry from seed into a new directory, never overwrite."
+  },
+  "execution": {
+    "runs": [
+      {
+        "mode": "baseline",
+        "seed": 0,
+        "status": "complete",
+        "skipped_completed": true,
+        "final_mean_return": -27.265738807369075,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 12834
+      },
+      {
+        "mode": "gae",
+        "seed": 0,
+        "status": "complete",
+        "skipped_completed": true,
+        "final_mean_return": -79.53174374494756,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 37508
+      },
+      {
+        "mode": "ppo",
+        "seed": 0,
+        "status": "complete",
+        "skipped_completed": true,
+        "final_mean_return": 166.72649546735087,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 46862
+      },
+      {
+        "mode": "baseline",
+        "seed": 1,
+        "status": "complete",
+        "skipped_completed": true,
+        "final_mean_return": 10.910655215645749,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 11333
+      },
+      {
+        "mode": "gae",
+        "seed": 1,
+        "status": "complete",
+        "skipped_completed": true,
+        "final_mean_return": -49.37621663151816,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 36210
+      },
+      {
+        "mode": "ppo",
+        "seed": 1,
+        "status": "complete",
+        "skipped_completed": true,
+        "final_mean_return": 219.89560454371386,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 33861
+      },
+      {
+        "mode": "baseline",
+        "seed": 2,
+        "status": "complete",
+        "skipped_completed": true,
+        "final_mean_return": -33.10248550032867,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 11640
+      },
+      {
+        "mode": "gae",
+        "seed": 2,
+        "status": "complete",
+        "skipped_completed": true,
+        "final_mean_return": -57.19918154953383,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 34749
+      },
+      {
+        "mode": "ppo",
+        "seed": 2,
+        "status": "complete",
+        "skipped_completed": true,
+        "final_mean_return": 107.86048011838122,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 33558
+      },
+      {
+        "mode": "baseline",
+        "seed": 3,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": -39.86604772529596,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 6696
+      },
+      {
+        "mode": "gae",
+        "seed": 3,
+        "status": "complete",
+        "skipped_completed": true,
+        "final_mean_return": -47.02638341050215,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 37278
+      },
+      {
+        "mode": "ppo",
+        "seed": 3,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": -126.3051837321618,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 47105
+      },
+      {
+        "mode": "baseline",
+        "seed": 4,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": -23.23106189363832,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 10747
+      },
+      {
+        "mode": "gae",
+        "seed": 4,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": -98.3592465845826,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 35705
+      },
+      {
+        "mode": "ppo",
+        "seed": 4,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": -23.334340269326436,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 28174
+      }
+    ],
+    "wall_seconds": 2948.299464508891,
+    "previous_wall_seconds": 1885.39095467492,
+    "wall_convention": "Recorded active invocation time, including resumed audits; excludes idle gaps",
+    "workers": 3
+  },
+  "methods": {
+    "baseline": {
+      "stages": [
+        0,
+        102400,
+        204800,
+        307200,
+        409600,
+        512000,
+        614400,
+        716800,
+        819200,
+        921600,
+        1024000
+      ],
+      "seed_returns": [
+        [
+          -167.82558116080327,
+          -175.53956871704338,
+          -175.53956871704338,
+          -171.78772933376086,
+          -34.03134326946086,
+          -9.129448877115513,
+          -9.429142059924775,
+          -9.429142059924775,
+          -12.268168385126973,
+          -10.006185935848155,
+          -27.265738807369075
+        ],
+        [
+          -169.92800587603924,
+          -126.55757482685358,
+          -83.90518173559819,
+          -27.71093039118015,
+          -7.78316947214311,
+          -8.845820884919567,
+          -16.6589846283518,
+          6.588874645467922,
+          7.408900042306509,
+          7.408900042306509,
+          10.910655215645749
+        ],
+        [
+          -274.2083736018991,
+          -168.38939747617414,
+          -28.66740351476928,
+          -51.797244356718274,
+          -28.27466413759879,
+          -35.842277951292395,
+          -27.133652553197955,
+          -33.10248550032867,
+          -33.10248550032867,
+          -33.10248550032867,
+          -33.10248550032867
+        ],
+        [
+          -192.20052144222944,
+          -127.86555861184088,
+          -127.86555861184088,
+          -117.21435572240512,
+          -96.4309026197675,
+          -98.20298564625364,
+          -83.78388569992576,
+          -71.93480001500382,
+          -71.93480001500382,
+          -67.94564080414223,
+          -39.86604772529596
+        ],
+        [
+          -181.2534753139334,
+          -221.42241557518588,
+          -107.6855364625961,
+          -85.14384750589299,
+          -84.55649015450476,
+          -50.29814697647854,
+          -41.31585951797977,
+          -34.323846583237966,
+          -26.6146118537365,
+          -23.23106189363832,
+          -23.23106189363832
+        ]
+      ],
+      "mean": [
+        -197.08319147898092,
+        -163.95490304141958,
+        -104.73264980836957,
+        -90.73082146199148,
+        -50.215313930695004,
+        -40.46373606721193,
+        -35.66430489187601,
+        -28.44027990260546,
+        -27.30223314237789,
+        -25.375294818330172,
+        -22.510935742197255
+      ],
+      "seed_standard_deviation": [
+        44.20442841138092,
+        39.23450380555095,
+        54.2613488006664,
+        56.546760020867495,
+        38.27204242449924,
+        36.85588341495304,
+        29.45204629264229,
+        29.734621353545652,
+        29.398416820392065,
+        28.22921584336353,
+        19.707297596580812
+      ],
+      "curves": {
+        "landed": {
+          "seed_values": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seed_standard_deviation": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "crash": {
+          "seed_values": [
+            [
+              0.8,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.8,
+              0.6,
+              0.6,
+              1.0,
+              1.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.6,
+              0.8,
+              0.8,
+              0.8,
+              0.8
+            ],
+            [
+              0.6,
+              1.0,
+              1.0,
+              0.8,
+              0.8,
+              0.8,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            [
+              0.8,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            [
+              0.8,
+              0.8,
+              1.0,
+              1.0,
+              0.8,
+              1.0,
+              1.0,
+              1.0,
+              0.8,
+              0.8,
+              0.8
+            ]
+          ],
+          "mean": [
+            0.8,
+            0.96,
+            1.0,
+            0.96,
+            0.9199999999999999,
+            0.9199999999999999,
+            0.8400000000000001,
+            0.8800000000000001,
+            0.9199999999999999,
+            0.9199999999999999,
+            0.9199999999999999
+          ],
+          "seed_standard_deviation": [
+            0.14142135623730953,
+            0.08944271909999157,
+            0.0,
+            0.08944271909999157,
+            0.1095445115010332,
+            0.1095445115010332,
+            0.21908902300206645,
+            0.17888543819998318,
+            0.1095445115010332,
+            0.1095445115010332,
+            0.1095445115010332
+          ]
+        },
+        "out_of_bounds": {
+          "seed_values": [
+            [
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.4,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.2,
+              0.2,
+              0.0,
+              0.0,
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "mean": [
+            0.2,
+            0.04,
+            0.0,
+            0.0,
+            0.04,
+            0.0,
+            0.04,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seed_standard_deviation": [
+            0.14142135623730953,
+            0.08944271909999159,
+            0.0,
+            0.0,
+            0.08944271909999159,
+            0.0,
+            0.08944271909999159,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "timeout": {
+          "seed_values": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              0.4,
+              0.4,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              0.2,
+              0.2,
+              0.2,
+              0.2
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              0.2,
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              0.2,
+              0.2
+            ]
+          ],
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.04,
+            0.04,
+            0.08,
+            0.12000000000000002,
+            0.12000000000000002,
+            0.08,
+            0.08,
+            0.08
+          ],
+          "seed_standard_deviation": [
+            0.0,
+            0.0,
+            0.0,
+            0.08944271909999159,
+            0.08944271909999159,
+            0.10954451150103324,
+            0.1788854381999832,
+            0.1788854381999832,
+            0.10954451150103323,
+            0.10954451150103323,
+            0.10954451150103323
+          ]
+        },
+        "other_termination": {
+          "seed_values": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seed_standard_deviation": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "length": {
+          "seed_values": [
+            [
+              96.0,
+              107.8,
+              107.8,
+              121.6,
+              162.6,
+              355.2,
+              501.8,
+              501.8,
+              204.6,
+              203.2,
+              204.4
+            ],
+            [
+              84.8,
+              83.2,
+              100.6,
+              122.8,
+              153.0,
+              153.0,
+              321.2,
+              311.8,
+              312.0,
+              312.0,
+              312.2
+            ],
+            [
+              102.2,
+              140.0,
+              272.0,
+              336.2,
+              336.6,
+              331.8,
+              163.6,
+              161.4,
+              161.4,
+              161.4,
+              161.4
+            ],
+            [
+              103.4,
+              100.4,
+              100.4,
+              116.6,
+              120.8,
+              125.2,
+              132.2,
+              136.2,
+              136.2,
+              136.4,
+              131.4
+            ],
+            [
+              95.8,
+              114.0,
+              148.2,
+              172.2,
+              162.8,
+              162.8,
+              154.0,
+              150.2,
+              323.4,
+              333.0,
+              333.0
+            ]
+          ],
+          "mean": [
+            96.44,
+            109.08,
+            145.8,
+            173.87999999999997,
+            187.16,
+            225.6,
+            254.56,
+            252.28000000000003,
+            227.51999999999998,
+            229.2,
+            228.48000000000002
+          ],
+          "seed_standard_deviation": [
+            7.377533463156914,
+            20.77864288157434,
+            73.28096615083619,
+            93.50664147535188,
+            85.29283674494594,
+            108.82251605251552,
+            157.26292633675618,
+            156.49035753042423,
+            85.97436827334063,
+            88.76226675789663,
+            90.0521626614264
+          ]
+        },
+        "elapsed_seconds": {
+          "seed_values": [
+            [
+              6.07016071700491,
+              53.7461063452065,
+              164.4079184771981,
+              253.23229649919085,
+              326.2662504881155,
+              424.22239120909944,
+              526.7718282341957,
+              641.7005837222096,
+              707.2306032360066,
+              784.3508475630078,
+              871.5671858130954
+            ],
+            [
+              1.8038065319415182,
+              99.35044659301639,
+              160.87852676189505,
+              213.78310550400056,
+              270.8633332538884,
+              335.60619050101377,
+              414.91108344704844,
+              504.86411024304107,
+              606.5496878649574,
+              723.1475135588553,
+              822.2259996698704
+            ],
+            [
+              1.549783481983468,
+              21.121014737989753,
+              71.29498445708305,
+              132.23441406106576,
+              229.65886036516167,
+              278.2392478771508,
+              358.00545616610907,
+              465.7410895600915,
+              579.9400788610801,
+              697.4595210391562,
+              810.0213287761435
+            ],
+            [
+              1.8407613190356642,
+              59.37900976999663,
+              174.97462264401838,
+              246.85239860485308,
+              349.69591871486045,
+              446.80763117596507,
+              557.5263530018274,
+              661.631781881908,
+              723.9519305229187,
+              796.3452645640355,
+              885.5480422638357
+            ],
+            [
+              1.6947627631016076,
+              48.67721390305087,
+              97.1509689190425,
+              168.45479307416826,
+              250.03393634804524,
+              342.00884260213934,
+              446.9925728710368,
+              551.4702677042224,
+              633.3095010011457,
+              720.601144655142,
+              838.5994288960937
+            ]
+          ],
+          "mean": [
+            2.5918549626134335,
+            56.45475826985203,
+            133.74140425184743,
+            202.9114015486557,
+            285.30365983401424,
+            365.3768606730737,
+            460.8414587440435,
+            565.0815666222945,
+            650.1963602972216,
+            744.3808582760394,
+            845.5923970838078
+          ],
+          "seed_standard_deviation": [
+            1.9477204815313947,
+            28.128685301467712,
+            46.409729892727114,
+            51.874107379532965,
+            50.92425004680873,
+            69.13589422939104,
+            81.50370672521917,
+            84.95933989563075,
+            62.88666814088508,
+            43.34697555866003,
+            32.13772807780745
+          ]
+        }
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "train_interactions": 1024000,
+          "evaluation_interactions": 12834,
+          "actor_updates": 111,
+          "critic_updates": 444,
+          "cycles": 111,
+          "unupdated_transitions": 44301,
+          "runtime_seconds": {
+            "total": 874.091709534172,
+            "evaluation": 5.973270677961409
+          },
+          "final_returns": [
+            -248.52666046305038,
+            52.76090688387666,
+            7.3131066739310455,
+            24.25743352665964,
+            27.86651934173763
+          ],
+          "final_outcomes": [
+            "crash",
+            "crash",
+            "crash",
+            "crash",
+            "crash"
+          ]
+        },
+        {
+          "seed": 1,
+          "train_interactions": 1024000,
+          "evaluation_interactions": 11333,
+          "actor_updates": 116,
+          "critic_updates": 464,
+          "cycles": 116,
+          "unupdated_transitions": 24801,
+          "runtime_seconds": {
+            "total": 823.7365079340525,
+            "evaluation": 6.928015636047348
+          },
+          "final_returns": [
+            6.162653102839073,
+            17.27355299443319,
+            -24.205025192281752,
+            -6.626154994075392,
+            61.948250167313624
+          ],
+          "final_outcomes": [
+            "crash",
+            "crash",
+            "crash",
+            "crash",
+            "timeout"
+          ]
+        },
+        {
+          "seed": 2,
+          "train_interactions": 1024000,
+          "evaluation_interactions": 11640,
+          "actor_updates": 110,
+          "critic_updates": 440,
+          "cycles": 110,
+          "unupdated_transitions": 311947,
+          "runtime_seconds": {
+            "total": 827.8127120630816,
+            "evaluation": 5.639614279847592
+          },
+          "final_returns": [
+            -54.80368628822666,
+            15.888797238367374,
+            -40.08391362516111,
+            -39.057425458225495,
+            -47.45619936839745
+          ],
+          "final_outcomes": [
+            "crash",
+            "crash",
+            "crash",
+            "crash",
+            "crash"
+          ]
+        },
+        {
+          "seed": 3,
+          "train_interactions": 1024000,
+          "evaluation_interactions": 6696,
+          "actor_updates": 97,
+          "critic_updates": 388,
+          "cycles": 97,
+          "unupdated_transitions": 18394,
+          "runtime_seconds": {
+            "total": 886.5976401828229,
+            "evaluation": 2.2618375334423035
+          },
+          "final_returns": [
+            -68.09353095374604,
+            -2.3449803046861177,
+            -23.310590576707227,
+            -64.36752193771427,
+            -41.213614853626154
+          ],
+          "final_outcomes": [
+            "crash",
+            "crash",
+            "crash",
+            "crash",
+            "crash"
+          ]
+        },
+        {
+          "seed": 4,
+          "train_interactions": 1024000,
+          "evaluation_interactions": 10747,
+          "actor_updates": 142,
+          "critic_updates": 568,
+          "cycles": 142,
+          "unupdated_transitions": 157360,
+          "runtime_seconds": {
+            "total": 847.7392641850747,
+            "evaluation": 5.3608724172227085
+          },
+          "final_returns": [
+            -3.1239407230390555,
+            -56.03841851238427,
+            15.994491367437263,
+            -24.6499790756354,
+            -48.33746252457014
+          ],
+          "final_outcomes": [
+            "crash",
+            "crash",
+            "crash",
+            "crash",
+            "timeout"
+          ]
+        }
+      ]
+    },
+    "gae": {
+      "stages": [
+        0,
+        102400,
+        204800,
+        307200,
+        409600,
+        512000,
+        614400,
+        716800,
+        819200,
+        921600,
+        1024000
+      ],
+      "seed_returns": [
+        [
+          -167.82558116080327,
+          -158.08754978037456,
+          -127.26922276426066,
+          22.699471708777466,
+          80.46452604520474,
+          -20.406298243354946,
+          20.275310709952997,
+          -54.35498118171635,
+          -76.30328264441474,
+          -58.6186461513138,
+          -79.53174374494756
+        ],
+        [
+          -169.92800587603924,
+          -63.405063849432985,
+          -52.24216770806661,
+          44.633213924786745,
+          103.01015239251224,
+          35.20944625277108,
+          21.333577680056674,
+          -64.73574942501493,
+          -104.05114856980663,
+          -34.764262360767745,
+          -49.37621663151816
+        ],
+        [
+          -274.2083736018991,
+          -186.70203490403145,
+          -94.88627815886029,
+          -145.97646085978775,
+          -83.3482648821719,
+          -37.735278512591684,
+          -46.625531618669854,
+          -79.30887683220547,
+          -27.322498478001798,
+          -40.11114839177332,
+          -57.19918154953383
+        ],
+        [
+          -192.20052144222944,
+          -171.76566346543123,
+          -139.80316138086542,
+          -4.744598014361773,
+          127.92812100036963,
+          18.134470462287666,
+          -53.39296551100256,
+          -97.86458889189994,
+          -109.07827790578156,
+          -102.10547348842582,
+          -47.02638341050215
+        ],
+        [
+          -181.2534753139334,
+          -285.0585381923387,
+          -72.14100168359042,
+          -117.8090177766197,
+          57.444647450240424,
+          -47.79912576895669,
+          -44.26601913630552,
+          -6.115610671345448,
+          -63.57663468504704,
+          -49.39239971645842,
+          -98.3592465845826
+        ]
+      ],
+      "mean": [
+        -197.08319147898092,
+        -173.00377003832176,
+        -97.26836633912868,
+        -40.239478203441,
+        57.09983640123103,
+        -10.519357161968916,
+        -20.535125575193653,
+        -60.475961400436425,
+        -76.06636845661036,
+        -56.99838602174782,
+        -66.29855438421686
+      ],
+      "seed_standard_deviation": [
+        44.20442841138092,
+        79.02502208055594,
+        36.652685908671,
+        86.05509104005161,
+        82.75883606088175,
+        35.84830688318899,
+        37.88793430641786,
+        34.508144305358094,
+        33.18489310655013,
+        26.807931009466355,
+        22.043059905924018
+      ],
+      "curves": {
+        "landed": {
+          "seed_values": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.4,
+              0.4,
+              0.2,
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              0.4,
+              0.4,
+              0.4,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.8,
+              0.4,
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.4,
+              0.0,
+              0.2,
+              0.2,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.12000000000000002,
+            0.4,
+            0.2,
+            0.2,
+            0.04,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seed_standard_deviation": [
+            0.0,
+            0.0,
+            0.0,
+            0.1788854381999832,
+            0.28284271247461906,
+            0.2,
+            0.14142135623730953,
+            0.08944271909999159,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "crash": {
+          "seed_values": [
+            [
+              0.8,
+              1.0,
+              1.0,
+              0.4,
+              0.6,
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.8,
+              1.0,
+              0.8,
+              0.0,
+              0.4,
+              0.0,
+              0.2,
+              0.2,
+              0.2,
+              0.2
+            ],
+            [
+              0.6,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.4,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.8,
+              1.0,
+              1.0,
+              0.8,
+              0.2,
+              0.0,
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              0.6,
+              0.2,
+              0.0,
+              0.0,
+              0.2,
+              0.0,
+              0.0
+            ]
+          ],
+          "mean": [
+            0.8,
+            0.9199999999999999,
+            0.96,
+            0.76,
+            0.48,
+            0.24,
+            0.04,
+            0.04,
+            0.08,
+            0.04,
+            0.04
+          ],
+          "seed_standard_deviation": [
+            0.14142135623730953,
+            0.1095445115010332,
+            0.08944271909999157,
+            0.21908902300206642,
+            0.38987177379235854,
+            0.16733200530681513,
+            0.08944271909999159,
+            0.08944271909999159,
+            0.10954451150103323,
+            0.08944271909999159,
+            0.08944271909999159
+          ]
+        },
+        "out_of_bounds": {
+          "seed_values": [
+            [
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.4,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.2,
+              0.2,
+              0.0,
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "mean": [
+            0.2,
+            0.08,
+            0.0,
+            0.04,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seed_standard_deviation": [
+            0.14142135623730953,
+            0.10954451150103323,
+            0.0,
+            0.08944271909999159,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "timeout": {
+          "seed_values": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              0.0,
+              0.6,
+              0.8,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.6,
+              0.2,
+              0.6,
+              0.8,
+              0.8,
+              0.8,
+              0.8
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.6,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              0.0,
+              0.6,
+              0.6,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.2,
+              0.0,
+              0.0,
+              0.8,
+              0.8,
+              0.8,
+              0.8,
+              1.0,
+              1.0
+            ]
+          ],
+          "mean": [
+            0.0,
+            0.0,
+            0.04,
+            0.08,
+            0.12,
+            0.5599999999999999,
+            0.76,
+            0.9199999999999999,
+            0.9199999999999999,
+            0.96,
+            0.96
+          ],
+          "seed_standard_deviation": [
+            0.0,
+            0.0,
+            0.08944271909999159,
+            0.10954451150103323,
+            0.2683281572999748,
+            0.21908902300206642,
+            0.16733200530681513,
+            0.1095445115010332,
+            0.1095445115010332,
+            0.08944271909999157,
+            0.08944271909999157
+          ]
+        },
+        "other_termination": {
+          "seed_values": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seed_standard_deviation": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "length": {
+          "seed_values": [
+            [
+              96.0,
+              139.6,
+              223.4,
+              717.6,
+              437.6,
+              957.2,
+              930.2,
+              1000.0,
+              1000.0,
+              1000.0,
+              1000.0
+            ],
+            [
+              84.8,
+              147.8,
+              200.2,
+              356.6,
+              838.0,
+              848.2,
+              943.6,
+              944.6,
+              987.4,
+              946.8,
+              944.0
+            ],
+            [
+              102.2,
+              167.4,
+              225.6,
+              258.8,
+              375.6,
+              820.2,
+              1000.0,
+              1000.0,
+              1000.0,
+              1000.0,
+              1000.0
+            ],
+            [
+              103.4,
+              158.2,
+              201.4,
+              429.4,
+              641.2,
+              979.2,
+              942.8,
+              1000.0,
+              1000.0,
+              1000.0,
+              1000.0
+            ],
+            [
+              95.8,
+              146.6,
+              325.0,
+              305.4,
+              446.0,
+              899.2,
+              966.8,
+              993.0,
+              963.2,
+              1000.0,
+              1000.0
+            ]
+          ],
+          "mean": [
+            96.44,
+            151.92000000000002,
+            235.11999999999998,
+            413.56000000000006,
+            547.68,
+            900.8,
+            956.6800000000001,
+            987.5200000000001,
+            990.1200000000001,
+            989.36,
+            988.8
+          ],
+          "seed_standard_deviation": [
+            7.377533463156914,
+            10.910178733641352,
+            51.6305336017361,
+            181.37317331954029,
+            190.45973852759536,
+            68.17844234066953,
+            27.586083447999634,
+            24.183713527909635,
+            16.00724835816573,
+            23.791763280597785,
+            25.043961347997644
+          ]
+        },
+        "elapsed_seconds": {
+          "seed_values": [
+            [
+              5.992397035937756,
+              31.112165319966152,
+              57.57981888204813,
+              86.38884904189035,
+              114.99008520995267,
+              141.40875047794543,
+              167.03462673001923,
+              193.0960093399044,
+              218.6339866060298,
+              245.24802975310013,
+              271.8238791190088
+            ],
+            [
+              1.7376842850353569,
+              28.767431444022804,
+              54.783234224887565,
+              81.86046442389488,
+              108.54276830889285,
+              137.95895386091433,
+              167.25836430792697,
+              195.3932923588436,
+              223.618773765862,
+              250.27694524498656,
+              277.6173430578783
+            ],
+            [
+              1.5554779940284789,
+              26.878762832842767,
+              53.0126060040202,
+              80.3770022939425,
+              107.56896829791367,
+              134.79490091488697,
+              163.09875595290214,
+              190.4599007118959,
+              217.53348863497376,
+              244.69837948004715,
+              271.53258259384893
+            ],
+            [
+              1.4610983850434422,
+              27.600233581848443,
+              55.831444876035675,
+              84.37248826702125,
+              111.23135232599452,
+              139.18105517397635,
+              166.9924176458735,
+              194.1756716798991,
+              221.01297918893397,
+              248.6296424488537,
+              275.35574668692425
+            ],
+            [
+              1.491795867215842,
+              28.452772514196113,
+              55.6439869531896,
+              84.34124707221054,
+              114.1469535981305,
+              142.16654047602788,
+              170.68100811215118,
+              196.6370303351432,
+              222.53911747504026,
+              250.07210307917558,
+              277.45220557111315
+            ]
+          ],
+          "mean": [
+            2.4476907134521753,
+            28.562273138575257,
+            55.37021818803623,
+            83.4680102197919,
+            111.29602554817684,
+            139.10204018075018,
+            167.0130345497746,
+            193.95238088513725,
+            220.66766913416797,
+            247.78502000123262,
+            274.7563514057547
+          ],
+          "seed_standard_deviation": [
+            1.9844517477945915,
+            1.6059076492724118,
+            1.6637983655395987,
+            2.3585194533111933,
+            3.288214991786893,
+            2.9400855775910157,
+            2.684989988688814,
+            2.3592486784710576,
+            2.5636657592432828,
+            2.6512966983647868,
+            2.9497566290559916
+          ]
+        }
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "train_interactions": 1024000,
+          "evaluation_interactions": 37508,
+          "actor_updates": 500,
+          "critic_updates": 2000,
+          "cycles": 500,
+          "unupdated_transitions": 0,
+          "runtime_seconds": {
+            "total": 271.83406939706765,
+            "evaluation": 11.420096564106643
+          },
+          "final_returns": [
+            -151.16721427025536,
+            -43.26559173725354,
+            -132.0535187538934,
+            -47.77943621212634,
+            -23.392957751209092
+          ],
+          "final_outcomes": [
+            "timeout",
+            "timeout",
+            "timeout",
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "seed": 1,
+          "train_interactions": 1024000,
+          "evaluation_interactions": 36210,
+          "actor_updates": 500,
+          "critic_updates": 2000,
+          "cycles": 500,
+          "unupdated_transitions": 0,
+          "runtime_seconds": {
+            "total": 277.6321357109118,
+            "evaluation": 12.054777798941359
+          },
+          "final_returns": [
+            -32.900979629920144,
+            -46.1396535895386,
+            -79.33538886015089,
+            -42.819928760126956,
+            -45.68513231785418
+          ],
+          "final_outcomes": [
+            "timeout",
+            "timeout",
+            "crash",
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "seed": 2,
+          "train_interactions": 1024000,
+          "evaluation_interactions": 34749,
+          "actor_updates": 500,
+          "critic_updates": 2000,
+          "cycles": 500,
+          "unupdated_transitions": 0,
+          "runtime_seconds": {
+            "total": 271.5425638149027,
+            "evaluation": 10.45797524228692
+          },
+          "final_returns": [
+            -36.238544231082464,
+            -65.56452453882457,
+            -40.36872272453407,
+            -74.6768507574392,
+            -69.14726549578886
+          ],
+          "final_outcomes": [
+            "timeout",
+            "timeout",
+            "timeout",
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "seed": 3,
+          "train_interactions": 1024000,
+          "evaluation_interactions": 37278,
+          "actor_updates": 500,
+          "critic_updates": 2000,
+          "cycles": 500,
+          "unupdated_transitions": 0,
+          "runtime_seconds": {
+            "total": 275.36502007604577,
+            "evaluation": 11.610111700138077
+          },
+          "final_returns": [
+            -22.960228043299836,
+            -36.38846653077819,
+            -69.45831280070303,
+            -68.27578675894465,
+            -38.049122918785024
+          ],
+          "final_outcomes": [
+            "timeout",
+            "timeout",
+            "timeout",
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "seed": 4,
+          "train_interactions": 1024000,
+          "evaluation_interactions": 35705,
+          "actor_updates": 500,
+          "critic_updates": 2000,
+          "cycles": 500,
+          "unupdated_transitions": 0,
+          "runtime_seconds": {
+            "total": 277.46803318406455,
+            "evaluation": 11.991220013704151
+          },
+          "final_returns": [
+            -41.691181693340454,
+            -102.41291094362737,
+            -76.1438726374609,
+            -96.88552827287894,
+            -174.66273937560533
+          ],
+          "final_outcomes": [
+            "timeout",
+            "timeout",
+            "timeout",
+            "timeout",
+            "timeout"
+          ]
+        }
+      ]
+    },
+    "ppo": {
+      "stages": [
+        0,
+        102400,
+        204800,
+        307200,
+        409600,
+        512000,
+        614400,
+        716800,
+        819200,
+        921600,
+        1024000
+      ],
+      "seed_returns": [
+        [
+          -167.82558116080327,
+          -50.08700231037831,
+          -88.75880396089843,
+          -62.855098473170564,
+          -76.94948383350753,
+          -35.49877004583125,
+          -22.303338683359833,
+          -7.499380163004306,
+          70.87439367723115,
+          81.8878714424093,
+          166.72649546735087
+        ],
+        [
+          -169.92800587603924,
+          -68.06511649660374,
+          -76.55752481226376,
+          -42.611298377846865,
+          122.6543952221504,
+          177.52127690173842,
+          168.32794919375948,
+          173.76700128064624,
+          220.39715488942474,
+          204.04843465333,
+          219.89560454371386
+        ],
+        [
+          -274.2083736018991,
+          -7.25463070058255,
+          111.1566329060551,
+          140.2490772524818,
+          58.33047025060714,
+          13.147943799399417,
+          -15.886529646877188,
+          91.17886244974284,
+          -29.968790471139595,
+          -20.66271894623464,
+          107.86048011838122
+        ],
+        [
+          -192.20052144222944,
+          85.00176612929332,
+          -101.27820192326337,
+          -91.84074972718278,
+          -97.0780687899201,
+          -95.13112538028288,
+          -106.6950472941071,
+          -118.05389455147883,
+          -125.5410413712168,
+          -109.06158124351646,
+          -126.3051837321618
+        ],
+        [
+          -181.2534753139334,
+          7.35869963376247,
+          157.81306906087866,
+          -17.704817690012796,
+          -9.178559332319685,
+          16.519007348808593,
+          76.25350148304345,
+          -1.539855004201462,
+          85.56923874152379,
+          53.72870919556813,
+          -23.334340269326436
+        ]
+      ],
+      "mean": [
+        -197.08319147898092,
+        -6.609256748901762,
+        0.475034254101638,
+        -14.95257740314624,
+        -0.44424929659795503,
+        15.311666524766462,
+        19.93930701049176,
+        27.570546802340903,
+        44.266191093164664,
+        41.988143020311256,
+        68.96861122559154
+      ],
+      "seed_standard_deviation": [
+        44.20442841138092,
+        59.6976483671518,
+        123.74983594784196,
+        90.92108645494825,
+        92.0260535030996,
+        101.36247803652923,
+        105.2314936291005,
+        110.34402375279755,
+        130.17429016770353,
+        116.97704588057161,
+        141.86245853054604
+      ],
+      "curves": {
+        "landed": {
+          "seed_values": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              0.2,
+              0.6,
+              0.4,
+              1.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.8,
+              0.8,
+              0.6,
+              0.8,
+              1.0,
+              1.0,
+              1.0
+            ],
+            [
+              0.0,
+              0.4,
+              0.6,
+              0.8,
+              0.6,
+              0.4,
+              0.2,
+              0.6,
+              0.0,
+              0.0,
+              0.6
+            ],
+            [
+              0.0,
+              0.6,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.2,
+              1.0,
+              0.4,
+              0.2,
+              0.4,
+              0.6,
+              0.4,
+              0.6,
+              0.6,
+              0.2
+            ]
+          ],
+          "mean": [
+            0.0,
+            0.24,
+            0.32,
+            0.24000000000000005,
+            0.31999999999999995,
+            0.32,
+            0.32,
+            0.4,
+            0.44000000000000006,
+            0.4,
+            0.56
+          ],
+          "seed_standard_deviation": [
+            0.0,
+            0.2607680962081059,
+            0.4604345773288535,
+            0.3577708763999664,
+            0.363318042491699,
+            0.33466401061363027,
+            0.2683281572999748,
+            0.31622776601683794,
+            0.43358966777357594,
+            0.4242640687119285,
+            0.45607017003965516
+          ]
+        },
+        "crash": {
+          "seed_values": [
+            [
+              0.8,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.2,
+              0.2,
+              0.2,
+              0.2,
+              0.0,
+              0.0,
+              0.2,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.6,
+              0.2,
+              0.4,
+              0.2,
+              0.2,
+              0.4,
+              0.2,
+              0.0,
+              0.2,
+              0.2,
+              0.0
+            ],
+            [
+              0.8,
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.8,
+              0.6,
+              0.0,
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              0.0,
+              0.0,
+              0.4
+            ]
+          ],
+          "mean": [
+            0.8,
+            0.24000000000000005,
+            0.12000000000000002,
+            0.12000000000000002,
+            0.08,
+            0.08,
+            0.04,
+            0.08,
+            0.08,
+            0.04,
+            0.08
+          ],
+          "seed_standard_deviation": [
+            0.14142135623730953,
+            0.21908902300206642,
+            0.1788854381999832,
+            0.10954451150103323,
+            0.10954451150103324,
+            0.17888543819998318,
+            0.08944271909999159,
+            0.10954451150103323,
+            0.10954451150103324,
+            0.08944271909999159,
+            0.17888543819998318
+          ]
+        },
+        "out_of_bounds": {
+          "seed_values": [
+            [
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.4,
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              0.4,
+              0.0,
+              0.4,
+              0.4,
+              0.2
+            ],
+            [
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.2,
+              0.0,
+              0.2,
+              0.2,
+              0.0,
+              0.0,
+              0.2
+            ],
+            [
+              0.2,
+              0.0,
+              0.0,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4,
+              0.4
+            ]
+          ],
+          "mean": [
+            0.2,
+            0.04,
+            0.0,
+            0.08,
+            0.12000000000000002,
+            0.12000000000000002,
+            0.2,
+            0.12000000000000002,
+            0.16,
+            0.16,
+            0.16
+          ],
+          "seed_standard_deviation": [
+            0.14142135623730953,
+            0.08944271909999159,
+            0.0,
+            0.17888543819998318,
+            0.1788854381999832,
+            0.1788854381999832,
+            0.2,
+            0.1788854381999832,
+            0.21908902300206645,
+            0.21908902300206645,
+            0.16733200530681513
+          ]
+        },
+        "timeout": {
+          "seed_values": [
+            [
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.8,
+              0.8,
+              0.2,
+              0.6,
+              0.0
+            ],
+            [
+              0.0,
+              0.8,
+              0.8,
+              0.8,
+              0.0,
+              0.2,
+              0.4,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.2,
+              0.0,
+              0.0,
+              0.2,
+              0.0,
+              0.2,
+              0.4,
+              0.4,
+              0.4,
+              0.2
+            ],
+            [
+              0.0,
+              0.2,
+              1.0,
+              1.0,
+              0.8,
+              1.0,
+              0.8,
+              0.8,
+              1.0,
+              1.0,
+              0.8
+            ],
+            [
+              0.0,
+              0.2,
+              0.0,
+              0.0,
+              0.4,
+              0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "mean": [
+            0.0,
+            0.4800000000000001,
+            0.5599999999999999,
+            0.5599999999999999,
+            0.48,
+            0.4800000000000001,
+            0.44000000000000006,
+            0.4,
+            0.32,
+            0.4,
+            0.2
+          ],
+          "seed_standard_deviation": [
+            0.0,
+            0.38987177379235854,
+            0.5176871642217914,
+            0.5176871642217914,
+            0.41472882706655445,
+            0.4816637831516918,
+            0.35777087639996635,
+            0.4,
+            0.4147288270665544,
+            0.42426406871192857,
+            0.3464101615137755
+          ]
+        },
+        "other_termination": {
+          "seed_values": [
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "mean": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "seed_standard_deviation": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "length": {
+          "seed_values": [
+            [
+              96.0,
+              1000.0,
+              1000.0,
+              1000.0,
+              1000.0,
+              1000.0,
+              994.8,
+              969.8,
+              734.0,
+              867.2,
+              710.6
+            ],
+            [
+              84.8,
+              943.6,
+              959.4,
+              928.0,
+              649.8,
+              683.4,
+              683.8,
+              430.0,
+              445.4,
+              504.0,
+              460.0
+            ],
+            [
+              102.2,
+              792.4,
+              526.2,
+              518.2,
+              857.0,
+              656.2,
+              552.4,
+              848.4,
+              643.4,
+              571.6,
+              643.6
+            ],
+            [
+              103.4,
+              661.8,
+              1000.0,
+              1000.0,
+              947.8,
+              1000.0,
+              922.6,
+              862.4,
+              1000.0,
+              1000.0,
+              923.0
+            ],
+            [
+              95.8,
+              690.2,
+              739.2,
+              551.8,
+              675.6,
+              566.8,
+              492.4,
+              493.4,
+              447.2,
+              464.2,
+              418.2
+            ]
+          ],
+          "mean": [
+            96.44,
+            817.6,
+            844.96,
+            799.6,
+            826.0400000000002,
+            781.2800000000001,
+            729.2,
+            720.8,
+            654.0,
+            681.4,
+            631.0799999999999
+          ],
+          "seed_standard_deviation": [
+            7.377533463156914,
+            150.23747867958915,
+            208.5452181182776,
+            243.6173639131661,
+            157.90727658977593,
+            204.26945929335594,
+            222.11515031622673,
+            242.1821215531815,
+            230.49325369736962,
+            238.08099462157833,
+            203.8895092936368
+          ]
+        },
+        "elapsed_seconds": {
+          "seed_values": [
+            [
+              6.061276467051357,
+              48.58187092188746,
+              90.87415394489653,
+              135.80753520387225,
+              177.95948665798642,
+              218.1852630339563,
+              258.3265882669948,
+              302.2267092659604,
+              345.3604120449163,
+              388.1896954518743,
+              431.20212875888683
+            ],
+            [
+              1.5243373210541904,
+              48.934422221034765,
+              94.99291540286504,
+              140.18442153697833,
+              180.1518679719884,
+              223.83035395108163,
+              269.08058519498445,
+              313.93411463405937,
+              357.58310800697654,
+              399.1675688470714,
+              440.36688129696995
+            ],
+            [
+              1.6951231530401856,
+              46.723919017007574,
+              90.72293059993535,
+              136.3232384431176,
+              181.0588689490687,
+              223.9772764609661,
+              268.97724990011193,
+              315.01728317001835,
+              360.4585631650407,
+              403.7536449399777,
+              448.4168656540569
+            ],
+            [
+              1.782149569131434,
+              45.44764296710491,
+              89.25788866914809,
+              133.68254508799873,
+              177.1066327500157,
+              220.63548754295334,
+              266.18668307410553,
+              311.49390977504663,
+              355.33394056302495,
+              400.53937869216315,
+              443.237705757143
+            ],
+            [
+              1.5415936480276287,
+              48.33569059311412,
+              93.94244798109867,
+              135.80477767810225,
+              170.1811677061487,
+              196.4449770890642,
+              224.8204809781164,
+              251.80910414317623,
+              278.5093791501131,
+              306.70627731410787,
+              334.92893507005647
+            ]
+          ],
+          "mean": [
+            2.520896031660959,
+            47.60470914402977,
+            91.95806731958874,
+            136.36050359001382,
+            177.29160480704158,
+            216.61467161560432,
+            257.4783174828626,
+            298.8962241976522,
+            339.4490805860143,
+            379.6713130490389,
+            419.6305033074226
+          ],
+          "seed_standard_deviation": [
+            1.9820509095717482,
+            1.4736045624303817,
+            2.405174898147153,
+            2.3669497364776966,
+            4.284039597243787,
+            11.5295741150143,
+            18.774500942534416,
+            26.80026762408186,
+            34.536796087454476,
+            41.20678991893837,
+            47.760365927820736
+          ]
+        }
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "train_interactions": 1024000,
+          "evaluation_interactions": 46862,
+          "actor_updates": 14418,
+          "critic_updates": 14418,
+          "cycles": 500,
+          "unupdated_transitions": 0,
+          "runtime_seconds": {
+            "total": 431.21697177994065,
+            "evaluation": 14.020975790917873
+          },
+          "final_returns": [
+            123.52425564886728,
+            272.26526726546365,
+            129.62214139528552,
+            147.3221614364275,
+            160.89865159071036
+          ],
+          "final_outcomes": [
+            "landed",
+            "landed",
+            "landed",
+            "landed",
+            "landed"
+          ]
+        },
+        {
+          "seed": 1,
+          "train_interactions": 1024000,
+          "evaluation_interactions": 33861,
+          "actor_updates": 14893,
+          "critic_updates": 14893,
+          "cycles": 500,
+          "unupdated_transitions": 0,
+          "runtime_seconds": {
+            "total": 440.37634608498774,
+            "evaluation": 11.084303526673466
+          },
+          "final_returns": [
+            216.79727758183208,
+            221.41467612476058,
+            234.58100329816008,
+            219.6726757936819,
+            207.01238992013475
+          ],
+          "final_outcomes": [
+            "landed",
+            "landed",
+            "landed",
+            "landed",
+            "landed"
+          ]
+        },
+        {
+          "seed": 2,
+          "train_interactions": 1024000,
+          "evaluation_interactions": 33558,
+          "actor_updates": 15220,
+          "critic_updates": 15220,
+          "cycles": 500,
+          "unupdated_transitions": 0,
+          "runtime_seconds": {
+            "total": 448.431637363974,
+            "evaluation": 12.274633307941258
+          },
+          "final_returns": [
+            46.65729159594621,
+            154.31898962360185,
+            -61.61798380718395,
+            177.91090664410177,
+            222.03319653544017
+          ],
+          "final_outcomes": [
+            "timeout",
+            "landed",
+            "out_of_bounds",
+            "landed",
+            "landed"
+          ]
+        },
+        {
+          "seed": 3,
+          "train_interactions": 1024000,
+          "evaluation_interactions": 47105,
+          "actor_updates": 15518,
+          "critic_updates": 15518,
+          "cycles": 500,
+          "unupdated_transitions": 0,
+          "runtime_seconds": {
+            "total": 443.24805544596165,
+            "evaluation": 14.607260877965018
+          },
+          "final_returns": [
+            -199.56924456737866,
+            -82.33833573555737,
+            -152.56602629871972,
+            -108.2478716859731,
+            -88.80444037318009
+          ],
+          "final_outcomes": [
+            "out_of_bounds",
+            "timeout",
+            "timeout",
+            "timeout",
+            "timeout"
+          ]
+        },
+        {
+          "seed": 4,
+          "train_interactions": 1024000,
+          "evaluation_interactions": 28174,
+          "actor_updates": 15283,
+          "critic_updates": 15283,
+          "cycles": 500,
+          "unupdated_transitions": 0,
+          "runtime_seconds": {
+            "total": 334.9389784540981,
+            "evaluation": 7.353569895960391
+          },
+          "final_returns": [
+            -97.68266552990794,
+            -9.095257795164713,
+            -86.74174235965438,
+            206.80039946850425,
+            -129.95243513040938
+          ],
+          "final_outcomes": [
+            "out_of_bounds",
+            "crash",
+            "out_of_bounds",
+            "landed",
+            "crash"
+          ]
+        }
+      ]
+    }
+  },
+  "totals": {
+    "train_interactions": 15360000,
+    "evaluation_interactions": 424260,
+    "actor_updates": 78408,
+    "critic_updates": 87636,
+    "unupdated_transitions": 556803
+  },
+  "versions": {
+    "python": "3.11.15",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.4.6",
+    "gymnasium": "1.4.0",
+    "cuda": "13.2"
+  },
+  "recovery": {
+    "reason": "Long-running tool command terminated externally with exit143; cause not confirmed. No surviving training/driver processes observed.",
+    "exit_code": 143,
+    "completed_runs_preserved": 10,
+    "interrupted_attempts": [
+      {
+        "mode": "baseline",
+        "seed": 3,
+        "status": "interrupted",
+        "exit_code": 143,
+        "original_directory": "comparison/baseline/seed3",
+        "last_saved_train_interactions": 614400,
+        "train_interactions_lower_bound": 614400,
+        "train_interactions_upper_bound": 716800,
+        "saved_evaluation_interactions_lower_bound": 3995,
+        "note": "Exact in-flight counters unavailable after external termination; last saved evaluation is a lower bound. Raw files retained unchanged.",
+        "last_evaluation_elapsed_seconds_lower_bound": 545.8829790519085,
+        "evaluation_prefix_reproduced_exactly": true,
+        "models_at_last_saved_stage_bitwise_equal": true
+      },
+      {
+        "mode": "baseline",
+        "seed": 4,
+        "status": "interrupted",
+        "exit_code": 143,
+        "original_directory": "comparison/baseline/seed4",
+        "last_saved_train_interactions": 102400,
+        "train_interactions_lower_bound": 102400,
+        "train_interactions_upper_bound": 204800,
+        "saved_evaluation_interactions_lower_bound": 1049,
+        "note": "Exact in-flight counters unavailable after external termination; last saved evaluation is a lower bound. Raw files retained unchanged.",
+        "last_evaluation_elapsed_seconds_lower_bound": 50.65672900900245,
+        "evaluation_prefix_reproduced_exactly": true,
+        "models_at_last_saved_stage_bitwise_equal": true
+      },
+      {
+        "mode": "ppo",
+        "seed": 3,
+        "status": "interrupted",
+        "exit_code": 143,
+        "original_directory": "comparison/ppo/seed3",
+        "last_saved_train_interactions": 512000,
+        "train_interactions_lower_bound": 512000,
+        "train_interactions_upper_bound": 614400,
+        "saved_evaluation_interactions_lower_bound": 23565,
+        "note": "Exact in-flight counters unavailable after external termination; last saved evaluation is a lower bound. Raw files retained unchanged.",
+        "last_evaluation_elapsed_seconds_lower_bound": 218.7468026310671,
+        "evaluation_prefix_reproduced_exactly": true,
+        "models_at_last_saved_stage_bitwise_equal": true
+      }
+    ],
+    "additional_train_interactions_lower_bound": 1228800,
+    "additional_train_interactions_upper_bound": 1536000,
+    "first_attempt_active_wall_seconds_lower_bound": 1885.39095467492,
+    "initial_protocol_copy_mtime_epoch": 1796173213.8037703,
+    "recovery_started_epoch": 1796175310.4604566,
+    "selection": "Reuse all ten completed runs; retry exactly the three interrupted and two unstarted jobs at identical frozen settings. Select the first fully completed attempt per seed, never best score.",
+    "raw_preservation": "Original comparison directory, configs, raw metrics, logs and checkpoint files remain unchanged. Recovery combines symlinks to completed jobs with fresh output directories for unfinished jobs.",
+    "final_index_saved_epoch": 1796176374.8040001,
+    "end_to_end_wall_seconds_including_recovery": 3161.0002298355103,
+    "recorded_active_driver_wall_seconds_lower_bound": 2948.299464508891,
+    "all_attempt_train_interactions_lower_bound": 16588800,
+    "all_attempt_train_interactions_upper_bound": 16896000
+  },
+  "chart_bounds": {
+    "x0": 0.07090636631944446,
+    "x1": 0.995833,
+    "y0": 0.08758380594135803,
+    "y1": 0.9115571807484568
+  }
+}
