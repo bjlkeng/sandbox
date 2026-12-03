@@ -24,6 +24,13 @@ layout in [PLAN.md](PLAN.md) as their experiments are implemented.
 
 The [LunarLander experiment](lunarlander/README.md) uses the optional `lander`
 extra for Box2D and measures physical landing/crash events separately from return.
+The [LunarLander notebook](notebooks/03_lunarlander.ipynb) reads the completed
+three-method, five-seed study and works through its losses on CUDA. The
+[report guide](figures/lunarlander/README.md) documents results, interrupted-run
+recovery, exact reproduction/review commands and the selectable animation page.
+The [revised setup report](figures/lunarlander/REVISED.md) compares longer
+planning horizons, PPO rate decay and smaller MC packets with the preserved
+original study; every revised figure states its settings.
 
 From this directory, create the locked environment and open the worked notebook:
 

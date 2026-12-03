@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LunarLander · watch policies learn</title>
+<style>
+:root { color-scheme:light dark; font-family:var(--font-sans,system-ui,sans-serif); color:var(--foreground,light-dark(#18212d,#e5e9f0)); --cp-muted:var(--muted-foreground,light-dark(#596473,#aab5c3)); --cp-line:var(--border,light-dark(#d9dfe6,#3a4553)); --cp-card:var(--card,light-dark(#f5f7f9,#202934)); --cp-ink:var(--foreground,light-dark(#18212d,#e5e9f0)); --cp-accent:var(--primary,light-dark(#243c56,#d5e5f5)); --cp-on-accent:var(--primary-foreground,light-dark(#fff,#17212d)); }
+* { box-sizing:border-box; } body { margin:0; } #lunarlander-explorer { max-width:1100px; margin:0 auto; }
+h1,h2,h3,p { margin:0; } h1 { font-size:1.5rem; font-weight:500; } h2 { font-size:1.15rem; font-weight:500; } h3 { font-size:1rem; font-weight:500; }
+header { margin:0 0 18px; } p { line-height:1.5; } .muted { color:var(--cp-muted); font-size:.9rem; } header p { margin-top:6px; }
+.controls { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:12px; } label { display:grid; gap:5px; font-size:.9rem; }
+select,button { font:inherit; color:var(--cp-ink); background:var(--cp-card); border:1px solid var(--cp-line); border-radius:var(--radius,7px); padding:9px 12px; min-height:42px; }
+button { cursor:pointer; } button.primary { background:var(--cp-accent); color:var(--cp-on-accent); }
+.playback { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:12px 0; } #scrub { flex:1; min-width:140px; accent-color:var(--cp-accent); } #clock { font-variant-numeric:tabular-nums; min-width:100px; font-size:.9rem; }
+#selection { margin-bottom:14px; } .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.grid.focused { grid-template-columns:minmax(0,1fr); max-width:680px; margin:0 auto; }
+.algorithm { padding:16px; background:var(--cp-card); border-radius:var(--radius,9px); min-width:0; }
+.card-head { display:grid; gap:6px; align-items:baseline; }
+.score { font-variant-numeric:tabular-nums; font-size:.9rem; } canvas { display:block; width:100%; aspect-ratio:3/2; margin-top:8px; }
+.card-foot { display:flex; gap:5px; justify-content:space-between; flex-wrap:wrap; font-size:.8rem; min-height:22px; color:var(--cp-muted); }
+.status { color:var(--cp-ink); } .done .status { font-weight:500; } .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; background:var(--series); }
+section { margin-top:22px; } .chart-wrap { position:relative; } #stage-marker { position:absolute; border-left:2px dashed #243c56; pointer-events:none; }
+.chart { display:block; width:100%; height:auto; margin-top:10px; border-radius:var(--radius,8px); } details { margin-top:14px; } summary { cursor:pointer; font-size:1rem; padding:8px 0; }
+.note { margin-top:12px; } .legend { margin-top:10px; } .sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); }
+@media(max-width:760px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:420px) { .grid { grid-template-columns:minmax(0,1fr); } .controls { gap:8px; } .controls label { flex:1 1 140px; } .grid.focused { grid-template-columns:minmax(0,1fr); max-width:680px; margin:0 auto; }
+.algorithm { padding:16px; } .card-head { gap:2px; } .score { width:100%; } .card-foot { font-size:.75rem; } }
+@media(prefers-reduced-motion:reduce) { * { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<main id="lunarlander-explorer">
+<header>
+<h1>Watch policies learn</h1>
+<p class="muted">Three algorithms · five seeds · 1,024,000 training interactions per seed. Choose a saved training stage, then press Play.</p>
+</header>
+<div class="controls">
+<label>Algorithm<select id="algorithm"><option value="all">Compare all three</option></select></label>
+<label>Training seed<select id="seed" aria-label="Training seed"></select></label>
+<label>Evaluation example<select id="example"><option value="0">Example 1</option><option value="1">Example 2</option></select></label>
+<label>Training stage<select id="stage" aria-label="Training stage"></select></label>
+<label>Speed<select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1× real time</option><option value="2">2×</option></select></label>
+</div>
+<p id="selection" class="muted" aria-live="polite"></p>
+<div class="playback">
+<button id="play" class="primary" type="button">Play</button><button id="restart" type="button">Restart</button>
+<label for="scrub" class="sr-only">Playback step</label><input id="scrub" type="range" min="0" max="1000" step="1" value="0">
+<span id="clock">0.00 / 20.00 s</span>
+</div>
+<div id="algorithms" class="grid"></div>
+<p class="muted legend">Each card shows an actual recorded Box2D trajectory. Return includes shaping, engine costs and terminal rewards. Flags mark the landing pad; settled off-pad landings still count as landed. Ended episodes hold their final frame.</p>
+<section aria-labelledby="curves-title">
+<h2 id="curves-title">The learning curves behind the motion</h2>
+<p id="checkpoint-note" class="muted note">Choose a saved training stage to connect motion to these curves.</p>
+<div class="chart-wrap" id="learning-chart"><img class="chart" src="__LEARNING_IMAGE__" alt="LunarLander evaluation-return learning curves, mean and one training-seed standard deviation across five seeds."><div id="stage-marker" aria-hidden="true"></div></div>
+<details open><summary>Individual training seeds</summary>
+<img class="chart" src="__SEED_IMAGE__" alt="All five training-seed return curves for REINFORCE with baseline, GAE actor-critic and PPO; black is the mean.">
+</details>
+</section>
+<details><summary>Landing, crashing and timeouts</summary><img class="chart" src="__OUTCOME_IMAGE__" alt="Landing, crash, out-of-bounds and timeout rates, evaluation length and observed wall time across all five seeds."></details>
+<details><summary>How these examples relate to the charts</summary>
+<p class="muted">Every training seed and all 11 genuine saved stages are available. Examples 1 and 2 are the first two of each run’s five fixed stochastic evaluation episodes. No example is chosen for its score. Replaying all five evaluation streams preserves the original GPU inference batch shapes; returns, lengths and outcomes match the saved evaluations exactly. Card scores describe individual episodes; curves average five episodes within each training seed, then five training seeds. Shaded bands are one sample seed standard deviation, not confidence intervals.</p>
+<p class="muted note">Body and leg positions and the moon’s terrain are recorded from Box2D and replayed at 50 transitions/second, with interpolation between poses. This page does not run a controller or simulate new physics. The chosen engine is indicated during playback. Evaluation stops at 1,000 transitions. A physical landing means non-crashing rest, including outside the pad; a timeout is not a landing. Training has no external TimeLimit. Uniform transition actor means and advantage standardization are a declared approximate neural benchmark convention, distinct from the earlier discounted-start-state CartPole study.</p>
+<p class="muted note">Equal training interactions do not mean equal optimizer work. REINFORCE waits for one complete physical episode in each stream; a long episode can block a packet, leaving even completed companion data unfitted at the budget. Adjacent stages can therefore show identical policies. GAE actor-critic takes one actor update per packet, while PPO can reuse each fixed packet for several minibatches/epochs until its epoch or approximate-KL limit. Check the update counts under each card. Failed behavior and every training seed are retained.</p></details>
+</main>
+<script id="trajectory-data" type="application/octet-stream">__TRAJECTORIES__</script>
+<script>
+(async()=>{
+'use strict';
+const root=document.getElementById('lunarlander-explorer');
+const $=id=>root.querySelector('#'+id);
+const packed=Uint8Array.from(atob(document.getElementById('trajectory-data').textContent),c=>c.charCodeAt(0));
+const stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
+const data=JSON.parse(await new Response(stream).text());
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let position=0,maxStep=1000,playing=false,lastTime=null,current=[],drawn=[];
+const cards=Object.entries(data.methods).map(([mode,method])=>{
+ const option=document.createElement('option');option.value=mode;option.textContent=method.label;$('algorithm').append(option);
+ const article=document.createElement('article');article.className='algorithm';article.dataset.mode=mode;
+ article.style.setProperty('--series',method.color);
+ article.innerHTML='<div class="card-head"><h3><span class="dot" aria-hidden="true"></span>'+method.label+'</h3><span class="score"></span></div><canvas width="600" height="400" role="img"></canvas><div class="card-foot"><span class="status"></span><span class="action"></span></div><div class="muted work"></div>';
+ $('algorithms').append(article);
+ return {mode,method,article,canvas:article.querySelector('canvas'),score:article.querySelector('.score'),status:article.querySelector('.status'),action:article.querySelector('.action'),work:article.querySelector('.work')};
+});
+for(const stage of data.stages){const option=document.createElement('option');option.value=stage;option.textContent=Number(stage).toLocaleString()+' interactions';$('stage').append(option);}
+for(const seed of data.seeds){const option=document.createElement('option');option.value=seed;option.textContent='Seed '+seed;$('seed').append(option);}
+$('stage').value=String(data.stages.at(-1));
+function theme(){const css=getComputedStyle(root);return {ink:css.color,line:css.getPropertyValue('--cp-line').trim(),muted:css.getPropertyValue('--cp-muted').trim()};}
+// Canvas APIs cannot resolve var()/light-dark() strings. Resolve via a real element.
+function color(value){const probe=document.createElement('span');probe.style.color=value;root.append(probe);const resolved=getComputedStyle(probe).color;probe.remove();return resolved;}
+let palette,themeSignature;
+function refreshPalette(){const t=theme(),signature=JSON.stringify(t);if(signature===themeSignature)return;themeSignature=signature;palette={ink:t.ink,line:color(t.line),muted:color(t.muted)};drawn=[];render();}
+const outcomeNames={landed:'Settled landing',crash:'Body collision',out_of_bounds:'Out of bounds',timeout:'1,000-step timeout',other_termination:'Other termination'};
+function draw(card,trace,step){
+ const canvas=card.canvas,ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+ const index=Math.min(Math.floor(step),trace.length),next=Math.min(index+1,trace.length),fraction=index===trace.length?0:step-Math.floor(step);
+ const a=trace.poses[index],b=trace.poses[next],pose=a.map((v,i)=>v+fraction*(b[i]-v));
+ const px=x=>x*30,py=y=>h-y*30;
+ ctx.fillStyle='#101b2c';ctx.fillRect(0,0,w,h);ctx.fillStyle='#6b819b';
+ for(let i=0;i<30;i++){const x=(i*137+31)%600,y=(i*71+23)%230;ctx.fillRect(x,y,i%3===0?2:1,1);}
+ ctx.beginPath();ctx.moveTo(0,h);for(const [x,y] of trace.terrain)ctx.lineTo(px(x),py(y));ctx.lineTo(w,h);ctx.closePath();ctx.fillStyle='#526073';ctx.fill();
+ const [left,right,ground]=trace.pad;ctx.strokeStyle='#b9d7c5';ctx.lineWidth=2;
+ for(const [x,direction] of [[left,1],[right,-1]]){const xx=px(x),yy=py(ground);ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx,yy-24);ctx.stroke();ctx.fillStyle='#b9d7c5';ctx.beginPath();ctx.moveTo(xx,yy-24);ctx.lineTo(xx+direction*12,yy-19);ctx.lineTo(xx,yy-14);ctx.fill();}
+ const transform=(x,y,angle,v)=>[px(x+Math.cos(angle)*v[0]-Math.sin(angle)*v[1]),py(y+Math.sin(angle)*v[0]+Math.cos(angle)*v[1])];
+ const ended=step>=trace.length,action=trace.actions[Math.min(index,trace.length-1)];
+ if(!ended&&action===2){const p=transform(pose[0],pose[1],pose[2],[0,-.3]),q=transform(pose[0],pose[1],pose[2],[-.14,-1.05]),r=transform(pose[0],pose[1],pose[2],[.14,-.65]);ctx.fillStyle='#ffb54d';ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(...q);ctx.lineTo(...r);ctx.closePath();ctx.fill();}
+ for(let body=0;body<3;body++){const offset=body*3;ctx.beginPath();trace.vertices[body].forEach((v,j)=>{const p=transform(pose[offset],pose[offset+1],pose[offset+2],v);j?ctx.lineTo(...p):ctx.moveTo(...p);});ctx.closePath();ctx.fillStyle=body===0?'#d6deea':'#9babbc';ctx.fill();ctx.strokeStyle=card.method.color;ctx.lineWidth=body===0?2:1;ctx.stroke();}
+ if(pose[1]>13.33){ctx.fillStyle='#e5eaf2';ctx.font='16px system-ui';ctx.textAlign='center';ctx.fillText('↑ Above viewport',300,25);ctx.textAlign='left';}
+ card.article.classList.toggle('done',ended);
+ card.status.textContent=ended?outcomeNames[trace.outcome]:(pose[1]>13.33?'Above viewport · step ':'Step ')+index+' / '+trace.length;
+ card.action.textContent=ended?'Episode ended':['Engines off','Left orientation engine','Main engine','Right orientation engine'][action];
+ const total=trace.cumulative_rewards[index];card.score.textContent=total.toFixed(1)+' now · '+trace.return_.toFixed(1)+' total';
+}
+function render(){
+ for(let i=0;i<cards.length;i++){
+  // Ended trajectories need no further redraw until a seek or selection change.
+  const frame=Math.min(position,current[i]?.length??0);
+  if(current[i]&&drawn[i]!==frame){draw(cards[i],current[i],frame);drawn[i]=frame;}
+ }
+ $('scrub').value=Math.floor(position);$('clock').textContent=(position*.02).toFixed(2)+' / '+(maxStep*.02).toFixed(2)+' s';
+ $('play').textContent=playing?'Pause':position>=maxStep?'Replay':'Play';
+ $('play').setAttribute('aria-label',playing?'Pause animations':position>=maxStep?'Replay animations':'Play animations');
+}
+function select(event){
+ const seed=$('seed').value,stage=$('stage').value,example=Number($('example').value);
+ current=cards.map(card=>data.traces[card.mode][seed][stage][example]);maxStep=Math.max(...current.filter((_,i)=>$('algorithm').value==='all'||cards[i].mode===$('algorithm').value).map(t=>t.length));position=0;lastTime=null;playing=Boolean(event)&&!reduced.matches;drawn=[];
+ $('scrub').max=maxStep;
+ cards.forEach((card,i)=>{card.score.textContent=current[i].return_.toFixed(1)+' return';card.work.textContent=current[i].actor_updates+' actor / '+current[i].critic_updates+' critic updates · '+current[i].cycles+' batches';card.canvas.setAttribute('aria-label',card.method.label+', training seed '+seed+', example '+(example+1)+', '+stage+' checkpoint. Episode return '+current[i].return_+'.');});
+ $('selection').textContent='Training seed '+seed+' · evaluation seed '+current[0].environment_seed+' · '+(stage==='0'?'before training':'after '+Number(stage).toLocaleString()+' interactions')+' · stochastic actions';
+ if(data.chart_bounds){const b=data.chart_bounds,m=$('stage-marker');m.style.left=((b.x0+(b.x1-b.x0)*Number(stage)/data.stages.at(-1))*100)+'%';m.style.top=((1-b.y1)*100)+'%';m.style.height=((b.y1-b.y0)*100)+'%';}
+ $('checkpoint-note').textContent='Selected checkpoint: '+Number(stage).toLocaleString()+' interactions. Click the chart to select a saved stage. Card scores are single episodes; curves average five evaluations per seed and five training seeds.';
+ render();
+}
+$('algorithm').addEventListener('change',()=>{const selected=$('algorithm').value;cards.forEach(card=>{card.article.hidden=selected!=='all'&&card.mode!==selected;});$('algorithms').classList.toggle('focused',selected!=='all');maxStep=Math.max(...current.filter((_,i)=>selected==='all'||cards[i].mode===selected).map(t=>t.length));$('scrub').max=maxStep;position=Math.min(position,maxStep);drawn=[];render();});
+$('learning-chart').addEventListener('click',event=>{if(!data.chart_bounds)return;const box=$('learning-chart').getBoundingClientRect(),b=data.chart_bounds;const fraction=Math.max(0,Math.min(1,((event.clientX-box.left)/box.width-b.x0)/(b.x1-b.x0)));$('stage').selectedIndex=Math.round(fraction*(data.stages.length-1));select(event);});
+for(const id of ['seed','example','stage'])$(id).addEventListener('change',select);
+$('play').addEventListener('click',()=>{if(position>=maxStep)position=0;playing=!playing;lastTime=null;render();});
+$('restart').addEventListener('click',()=>{position=0;playing=true;lastTime=null;drawn=[];render();});
+$('scrub').addEventListener('input',()=>{position=Number($('scrub').value);playing=false;lastTime=null;drawn=[];render();});
+function tick(now){if(lastTime!==null&&playing){position=Math.min(maxStep,position+(now-lastTime)/1000/data.timestep_seconds*Number($('speed').value));if(position>=maxStep)playing=false;render();}lastTime=now;requestAnimationFrame(tick);}
+refreshPalette();select();requestAnimationFrame(tick);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',refreshPalette);
+new MutationObserver(refreshPalette).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
+reduced.addEventListener('change',()=>{if(reduced.matches){playing=false;render();}});
+})().catch(error=>{const node=document.getElementById('selection');node.textContent='Unable to load replay data. Open in a current browser with gzip decompression support.';node.setAttribute('role','alert');console.error(error);});
+</script>
+</body>
+</html>

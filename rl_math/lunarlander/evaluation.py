@@ -6,12 +6,14 @@ from lunarlander.environment import make_env, OUTCOMES
 
 
 @torch.no_grad()
-def evaluate(policy, seeds, *, action_seed=900000000, greedy=False, cap=1000):
+def evaluate(policy, seeds, *, action_seed=900000000, greedy=False, cap=1000, observer=None):
     """Return every result, not just its average. Never consume training RNG.
 
     Each episode owns a NumPy action RNG derived from (action_seed, reset seed).
     Changing evaluation batch size or replaying one episode preserves its draws.
     Box2D is stepped on CPU; policy inference stays on the policy's device.
+    An optional read-only observer records (index, env, action, reward, info)
+    at reset (action=None) and after each transition; it must not mutate state.
     """
     seeds = [int(s) for s in seeds]
     if not seeds or len(set(seeds)) != len(seeds) or min(seeds) < 0:
@@ -22,6 +24,8 @@ def evaluate(policy, seeds, *, action_seed=900000000, greedy=False, cap=1000):
     with ExitStack() as stack:
         envs = [stack.enter_context(make_env(cap=cap)) for _ in seeds]
         observations = [env.reset(seed=seed)[0] for env, seed in zip(envs, seeds)]
+        if observer is not None:
+            for i,env in enumerate(envs): observer(i,env,None,0.,{})
         active = list(range(len(seeds)))
         while active:
             probabilities = policy.probabilities(np.asarray([observations[i] for i in active])).cpu().numpy()
@@ -30,6 +34,7 @@ def evaluate(policy, seeds, *, action_seed=900000000, greedy=False, cap=1000):
                 action = int(p.argmax() if greedy else generators[i].choice(4, p=p))
                 observations[i], reward, terminated, truncated, info = envs[i].step(action)
                 returns[i] += reward; lengths[i] += 1
+                if observer is not None: observer(i,envs[i],action,float(reward),info)
                 if terminated or truncated:
                     outcomes[i] = info['outcome']
             active = [i for i in active if outcomes[i] is None]

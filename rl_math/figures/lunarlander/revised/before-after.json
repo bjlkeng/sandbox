@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "original_final_mean": -22.510935742197255,
+    "revised_final_mean": -60.30695164276212,
+    "original_final_seed_sd": 19.707297596580812,
+    "revised_final_seed_sd": 88.9583526430962,
+    "paired_seed_final_differences": [
+      43.98990952476566,
+      -42.99103652793525,
+      -54.96689143122654,
+      43.64703609628307,
+      -178.65909716471123
+    ],
+    "original_landing_rate": 0.0,
+    "revised_landing_rate": 0.0
+  },
+  "gae": {
+    "original_final_mean": -66.29855438421686,
+    "revised_final_mean": 161.7617536085807,
+    "original_final_seed_sd": 22.043059905924018,
+    "revised_final_seed_sd": 62.97134238805697,
+    "paired_seed_final_differences": [
+      159.29253673183499,
+      276.06435269638536,
+      168.28591096274465,
+      248.09454844193715,
+      288.5641911310857
+    ],
+    "original_landing_rate": 0.0,
+    "revised_landing_rate": 0.8
+  },
+  "ppo": {
+    "original_final_mean": 68.96861122559154,
+    "revised_final_mean": 234.89395902126762,
+    "original_final_seed_sd": 141.86245853054604,
+    "revised_final_seed_sd": 43.76847752885984,
+    "paired_seed_final_differences": [
+      109.65289974787689,
+      50.193553918660854,
+      58.75231649672307,
+      355.3589327200518,
+      255.66903609506775
+    ],
+    "original_landing_rate": 0.56,
+    "revised_landing_rate": 0.8400000000000001
+  }
+}
