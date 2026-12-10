@@ -1,0 +1,1070 @@
+{
+  "schema_version": 2,
+  "protocol_commit": "e745a48",
+  "protocol_commit_epoch": 1796220600,
+  "final_driver_started_epoch": 1796220635.4425087,
+  "protocol_frozen_before_final_jobs": true,
+  "protocol_sha256": "2c725322a8043e8e89f4826469e4307d0b9071c7cbb64adf14173ae9b592ec42",
+  "core_source_unchanged_from_protocol_commit": true,
+  "source_sha256": {
+    "lunarlander/train.py": "e446d9faf1eca8e9bd4bf8400c988bec81d0ac8490ddfdfb2fa36f704127b3b8",
+    "lunarlander/collection.py": "005f54ac8d881d8f1e0af62b6db966b58dbf15b042c7686d617194a66f747eec",
+    "lunarlander/environment.py": "7035ae4d76d3209441b5bd9c2e096c74c09acad8e539909b6be442ccd89d43c3",
+    "lunarlander/evaluation.py": "b8d3e547169ebeb79f8491ab2423c44ea410420fc591693bdd820923b752b859",
+    "lunarlander/revised.py": "66c0111aab76eb596b14f43c2aa1872c5d404afecb4591d362aae9bf72a3cdaa"
+  },
+  "completed_runs": 15,
+  "failed_completed_runs": 0,
+  "interrupted_attempt_count": 0,
+  "retries": 0,
+  "stages": [
+    0,
+    102400,
+    204800,
+    307200,
+    409600,
+    512000,
+    614400,
+    716800,
+    819200,
+    921600,
+    1024000
+  ],
+  "runs": [
+    {
+      "mode": "baseline",
+      "seed": 0,
+      "status": "complete",
+      "train_interactions": 1024000,
+      "evaluation_interactions": 13524,
+      "actor_updates": 286,
+      "critic_updates": 1144,
+      "cycles": 286,
+      "unupdated_transitions": 72294,
+      "final_mean_return": 16.724170717396582,
+      "final_returns": [
+        -1.8811963809696834,
+        67.885184015547,
+        -6.424669683690794,
+        12.494507081330909,
+        11.547028554765475
+      ],
+      "final_outcomes": [
+        "crash",
+        "crash",
+        "crash",
+        "crash",
+        "crash"
+      ],
+      "final_rates": {
+        "landed": 0.0,
+        "crash": 1.0,
+        "out_of_bounds": 0.0,
+        "timeout": 0.0,
+        "other_termination": 0.0
+      },
+      "runtime_seconds": {
+        "total": 920.9390975080896,
+        "evaluation": 5.789691702695563
+      }
+    },
+    {
+      "mode": "baseline",
+      "seed": 1,
+      "status": "complete",
+      "train_interactions": 1024000,
+      "evaluation_interactions": 22664,
+      "actor_updates": 327,
+      "critic_updates": 1308,
+      "cycles": 327,
+      "unupdated_transitions": 5941,
+      "final_mean_return": -32.080381312289504,
+      "final_returns": [
+        -14.944706612063243,
+        27.988456075466985,
+        -134.39859712382636,
+        -22.766951564160443,
+        -16.280107336864425
+      ],
+      "final_outcomes": [
+        "crash",
+        "timeout",
+        "out_of_bounds",
+        "timeout",
+        "timeout"
+      ],
+      "final_rates": {
+        "landed": 0.0,
+        "crash": 0.2,
+        "out_of_bounds": 0.2,
+        "timeout": 0.6,
+        "other_termination": 0.0
+      },
+      "runtime_seconds": {
+        "total": 905.1591074068565,
+        "evaluation": 9.94590513035655
+      }
+    },
+    {
+      "mode": "baseline",
+      "seed": 2,
+      "status": "complete",
+      "train_interactions": 1024000,
+      "evaluation_interactions": 6441,
+      "actor_updates": 132,
+      "critic_updates": 528,
+      "cycles": 132,
+      "unupdated_transitions": 114530,
+      "final_mean_return": -88.06937693155521,
+      "final_returns": [
+        -123.4794881494239,
+        -80.2451239224753,
+        -111.95602905003773,
+        -65.81046636111236,
+        -58.85577717472678
+      ],
+      "final_outcomes": [
+        "crash",
+        "crash",
+        "crash",
+        "crash",
+        "crash"
+      ],
+      "final_rates": {
+        "landed": 0.0,
+        "crash": 1.0,
+        "out_of_bounds": 0.0,
+        "timeout": 0.0,
+        "other_termination": 0.0
+      },
+      "runtime_seconds": {
+        "total": 1087.2322236848995,
+        "evaluation": 1.9287899429909885
+      }
+    },
+    {
+      "mode": "baseline",
+      "seed": 3,
+      "status": "complete",
+      "train_interactions": 1024000,
+      "evaluation_interactions": 9418,
+      "actor_updates": 285,
+      "critic_updates": 1140,
+      "cycles": 285,
+      "unupdated_transitions": 24442,
+      "final_mean_return": 3.780988370987109,
+      "final_returns": [
+        -28.467327781335953,
+        27.48559777776252,
+        -8.367905330708666,
+        16.507265367382388,
+        11.747311821835254
+      ],
+      "final_outcomes": [
+        "crash",
+        "crash",
+        "crash",
+        "crash",
+        "crash"
+      ],
+      "final_rates": {
+        "landed": 0.0,
+        "crash": 1.0,
+        "out_of_bounds": 0.0,
+        "timeout": 0.0,
+        "other_termination": 0.0
+      },
+      "runtime_seconds": {
+        "total": 991.4872805781197,
+        "evaluation": 3.601856552064419
+      }
+    },
+    {
+      "mode": "baseline",
+      "seed": 4,
+      "status": "complete",
+      "train_interactions": 1024000,
+      "evaluation_interactions": 5519,
+      "actor_updates": 100,
+      "critic_updates": 400,
+      "cycles": 100,
+      "unupdated_transitions": 95674,
+      "final_mean_return": -201.89015905834955,
+      "final_returns": [
+        -259.6064675304251,
+        -117.53477386686706,
+        -174.90371111984905,
+        -107.4925137863471,
+        -349.91332898825954
+      ],
+      "final_outcomes": [
+        "out_of_bounds",
+        "crash",
+        "crash",
+        "crash",
+        "crash"
+      ],
+      "final_rates": {
+        "landed": 0.0,
+        "crash": 0.8,
+        "out_of_bounds": 0.2,
+        "timeout": 0.0,
+        "other_termination": 0.0
+      },
+      "runtime_seconds": {
+        "total": 940.9186945070978,
+        "evaluation": 1.3454122613184154
+      }
+    },
+    {
+      "mode": "gae",
+      "seed": 0,
+      "status": "complete",
+      "train_interactions": 1024000,
+      "evaluation_interactions": 30204,
+      "actor_updates": 500,
+      "critic_updates": 2000,
+      "cycles": 500,
+      "unupdated_transitions": 0,
+      "final_mean_return": 79.76079298688742,
+      "final_returns": [
+        139.4145522486666,
+        160.79685307411387,
+        171.48032435828082,
+        -55.16621187262719,
+        -17.721552873997027
+      ],
+      "final_outcomes": [
+        "landed",
+        "landed",
+        "landed",
+        "crash",
+        "crash"
+      ],
+      "final_rates": {
+        "landed": 0.6,
+        "crash": 0.4,
+        "out_of_bounds": 0.0,
+        "timeout": 0.0,
+        "other_termination": 0.0
+      },
+      "runtime_seconds": {
+        "total": 209.50511738308705,
+        "evaluation": 9.947628631955013
+      }
+    },
+    {
+      "mode": "gae",
+      "seed": 1,
+      "status": "complete",
+      "train_interactions": 1024000,
+      "evaluation_interactions": 27344,
+      "actor_updates": 500,
+      "critic_updates": 2000,
+      "cycles": 500,
+      "unupdated_transitions": 0,
+      "final_mean_return": 226.6881360648672,
+      "final_returns": [
+        212.53528407724477,
+        227.45401683224105,
+        269.4445648537428,
+        222.05209992147815,
+        201.95471463962912
+      ],
+      "final_outcomes": [
+        "landed",
+        "landed",
+        "landed",
+        "landed",
+        "landed"
+      ],
+      "final_rates": {
+        "landed": 1.0,
+        "crash": 0.0,
+        "out_of_bounds": 0.0,
+        "timeout": 0.0,
+        "other_termination": 0.0
+      },
+      "runtime_seconds": {
+        "total": 207.30622502905317,
+        "evaluation": 8.13305211882107
+      }
+    },
+    {
+      "mode": "gae",
+      "seed": 2,
+      "status": "complete",
+      "train_interactions": 1024000,
+      "evaluation_interactions": 24130,
+      "actor_updates": 500,
+      "critic_updates": 2000,
+      "cycles": 500,
+      "unupdated_transitions": 0,
+      "final_mean_return": 111.08672941321083,
+      "final_returns": [
+        -8.320789580919183,
+        -89.79532058420546,
+        215.51726261351467,
+        209.82693622484172,
+        228.2055583928224
+      ],
+      "final_outcomes": [
+        "crash",
+        "crash",
+        "landed",
+        "landed",
+        "landed"
+      ],
+      "final_rates": {
+        "landed": 0.6,
+        "crash": 0.4,
+        "out_of_bounds": 0.0,
+        "timeout": 0.0,
+        "other_termination": 0.0
+      },
+      "runtime_seconds": {
+        "total": 206.75630690902472,
+        "evaluation": 7.907239914406091
+      }
+    },
+    {
+      "mode": "gae",
+      "seed": 3,
+      "status": "complete",
+      "train_interactions": 1024000,
+      "evaluation_interactions": 24176,
+      "actor_updates": 500,
+      "critic_updates": 2000,
+      "cycles": 500,
+      "unupdated_transitions": 0,
+      "final_mean_return": 201.068165031435,
+      "final_returns": [
+        244.6260288426265,
+        181.30852498877107,
+        178.07727771333947,
+        176.38824047488978,
+        224.94075313754814
+      ],
+      "final_outcomes": [
+        "landed",
+        "landed",
+        "landed",
+        "landed",
+        "landed"
+      ],
+      "final_rates": {
+        "landed": 1.0,
+        "crash": 0.0,
+        "out_of_bounds": 0.0,
+        "timeout": 0.0,
+        "other_termination": 0.0
+      },
+      "runtime_seconds": {
+        "total": 207.54440603894182,
+        "evaluation": 8.320903701009229
+      }
+    },
+    {
+      "mode": "gae",
+      "seed": 4,
+      "status": "complete",
+      "train_interactions": 1024000,
+      "evaluation_interactions": 23725,
+      "actor_updates": 500,
+      "critic_updates": 2000,
+      "cycles": 500,
+      "unupdated_transitions": 0,
+      "final_mean_return": 190.20494454650307,
+      "final_returns": [
+        -4.965380521224915,
+        254.5963614022079,
+        247.1993251559192,
+        263.76208519426143,
+        190.43233150135165
+      ],
+      "final_outcomes": [
+        "crash",
+        "landed",
+        "landed",
+        "landed",
+        "landed"
+      ],
+      "final_rates": {
+        "landed": 0.8,
+        "crash": 0.2,
+        "out_of_bounds": 0.0,
+        "timeout": 0.0,
+        "other_termination": 0.0
+      },
+      "runtime_seconds": {
+        "total": 207.17033833800815,
+        "evaluation": 7.761730760568753
+      }
+    },
+    {
+      "mode": "ppo",
+      "seed": 0,
+      "status": "complete",
+      "train_interactions": 1024000,
+      "evaluation_interactions": 12486,
+      "actor_updates": 62592,
+      "critic_updates": 62592,
+      "cycles": 63,
+      "unupdated_transitions": 0,
+      "final_mean_return": 276.37939521522776,
+      "final_returns": [
+        249.6655639938757,
+        301.8660607911586,
+        250.50165396765635,
+        284.22967994550936,
+        295.63401737793885
+      ],
+      "final_outcomes": [
+        "landed",
+        "landed",
+        "landed",
+        "landed",
+        "landed"
+      ],
+      "final_rates": {
+        "landed": 1.0,
+        "crash": 0.0,
+        "out_of_bounds": 0.0,
+        "timeout": 0.0,
+        "other_termination": 0.0
+      },
+      "runtime_seconds": {
+        "total": 730.974968555849,
+        "evaluation": 4.225668377242982
+      }
+    },
+    {
+      "mode": "ppo",
+      "seed": 1,
+      "status": "complete",
+      "train_interactions": 1024000,
+      "evaluation_interactions": 15450,
+      "actor_updates": 63227,
+      "critic_updates": 63227,
+      "cycles": 63,
+      "unupdated_transitions": 0,
+      "final_mean_return": 270.0891584623747,
+      "final_returns": [
+        258.95976752226386,
+        269.90185471932193,
+        309.55519898548056,
+        262.73464089875984,
+        249.29433018604726
+      ],
+      "final_outcomes": [
+        "landed",
+        "landed",
+        "landed",
+        "landed",
+        "landed"
+      ],
+      "final_rates": {
+        "landed": 1.0,
+        "crash": 0.0,
+        "out_of_bounds": 0.0,
+        "timeout": 0.0,
+        "other_termination": 0.0
+      },
+      "runtime_seconds": {
+        "total": 738.9243524579797,
+        "evaluation": 5.108330312883481
+      }
+    },
+    {
+      "mode": "ppo",
+      "seed": 2,
+      "status": "complete",
+      "train_interactions": 1024000,
+      "evaluation_interactions": 12486,
+      "actor_updates": 64000,
+      "critic_updates": 64000,
+      "cycles": 63,
+      "unupdated_transitions": 0,
+      "final_mean_return": 166.6127966151043,
+      "final_returns": [
+        -4.655727948116919,
+        266.0582826061479,
+        69.82867047674137,
+        252.14249812832634,
+        249.69025981242288
+      ],
+      "final_outcomes": [
+        "crash",
+        "landed",
+        "crash",
+        "landed",
+        "landed"
+      ],
+      "final_rates": {
+        "landed": 0.6,
+        "crash": 0.4,
+        "out_of_bounds": 0.0,
+        "timeout": 0.0,
+        "other_termination": 0.0
+      },
+      "runtime_seconds": {
+        "total": 751.8848454079125,
+        "evaluation": 5.599651515251026
+      }
+    },
+    {
+      "mode": "ppo",
+      "seed": 3,
+      "status": "complete",
+      "train_interactions": 1024000,
+      "evaluation_interactions": 12773,
+      "actor_updates": 63845,
+      "critic_updates": 63845,
+      "cycles": 63,
+      "unupdated_transitions": 0,
+      "final_mean_return": 229.05374898789,
+      "final_returns": [
+        277.9921713278774,
+        124.7666676783098,
+        231.78168608235015,
+        243.3260853919106,
+        267.4021344590022
+      ],
+      "final_outcomes": [
+        "landed",
+        "timeout",
+        "landed",
+        "landed",
+        "landed"
+      ],
+      "final_rates": {
+        "landed": 0.8,
+        "crash": 0.0,
+        "out_of_bounds": 0.0,
+        "timeout": 0.2,
+        "other_termination": 0.0
+      },
+      "runtime_seconds": {
+        "total": 737.9251194710378,
+        "evaluation": 4.415533337043598
+      }
+    },
+    {
+      "mode": "ppo",
+      "seed": 4,
+      "status": "complete",
+      "train_interactions": 1024000,
+      "evaluation_interactions": 15352,
+      "actor_updates": 64000,
+      "critic_updates": 64000,
+      "cycles": 63,
+      "unupdated_transitions": 0,
+      "final_mean_return": 232.3346958257413,
+      "final_returns": [
+        310.27863559216354,
+        277.58590972620146,
+        304.1453870363197,
+        39.516937864481065,
+        230.14660890954073
+      ],
+      "final_outcomes": [
+        "landed",
+        "landed",
+        "landed",
+        "crash",
+        "landed"
+      ],
+      "final_rates": {
+        "landed": 0.8,
+        "crash": 0.2,
+        "out_of_bounds": 0.0,
+        "timeout": 0.0,
+        "other_termination": 0.0
+      },
+      "runtime_seconds": {
+        "total": 524.0030337299686,
+        "evaluation": 3.915050864685327
+      }
+    }
+  ],
+  "totals": {
+    "train_interactions": 15360000,
+    "evaluation_interactions": 255692,
+    "actor_updates": 321294,
+    "critic_updates": 332184,
+    "unupdated_transitions": 312881
+  },
+  "execution": {
+    "runs": [
+      {
+        "mode": "baseline",
+        "seed": 0,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": 16.724170717396582,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 13524
+      },
+      {
+        "mode": "gae",
+        "seed": 0,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": 79.76079298688742,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 30204
+      },
+      {
+        "mode": "ppo",
+        "seed": 0,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": 276.37939521522776,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 12486
+      },
+      {
+        "mode": "baseline",
+        "seed": 1,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": -32.080381312289504,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 22664
+      },
+      {
+        "mode": "gae",
+        "seed": 1,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": 226.6881360648672,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 27344
+      },
+      {
+        "mode": "ppo",
+        "seed": 1,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": 270.0891584623747,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 15450
+      },
+      {
+        "mode": "baseline",
+        "seed": 2,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": -88.06937693155521,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 6441
+      },
+      {
+        "mode": "gae",
+        "seed": 2,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": 111.08672941321083,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 24130
+      },
+      {
+        "mode": "ppo",
+        "seed": 2,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": 166.6127966151043,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 12486
+      },
+      {
+        "mode": "baseline",
+        "seed": 3,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": 3.780988370987109,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 9418
+      },
+      {
+        "mode": "gae",
+        "seed": 3,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": 201.068165031435,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 24176
+      },
+      {
+        "mode": "ppo",
+        "seed": 3,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": 229.05374898789,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 12773
+      },
+      {
+        "mode": "baseline",
+        "seed": 4,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": -201.89015905834955,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 5519
+      },
+      {
+        "mode": "gae",
+        "seed": 4,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": 190.20494454650307,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 23725
+      },
+      {
+        "mode": "ppo",
+        "seed": 4,
+        "status": "complete",
+        "skipped_completed": false,
+        "final_mean_return": 232.3346958257413,
+        "train_interactions": 1024000,
+        "evaluation_interactions": 15352
+      }
+    ],
+    "wall_seconds": 3344.6067261279095,
+    "previous_wall_seconds": 0.0,
+    "wall_convention": "Recorded active invocation time, including resumed audits; excludes idle gaps",
+    "workers": 3
+  },
+  "all_methods_share_identical_initial_actor_and_critic_per_seed": true,
+  "initial_models_bitwise_equal_to_original_per_method_and_seed": true,
+  "evaluation_seeds_action_seeds_mode_cap_equal_to_original": true,
+  "actual_optimizer_rates_follow_declared_packet_start_schedule": true,
+  "checkpoints_configs_and_stages_verified": 165,
+  "pending_and_optimized_transition_counts_verified": true,
+  "unchanged_policy_adjacent_stages": [
+    {
+      "mode": "baseline",
+      "seed": 2,
+      "from_stage": 102400,
+      "to_stage": 204800
+    },
+    {
+      "mode": "baseline",
+      "seed": 2,
+      "from_stage": 204800,
+      "to_stage": 307200
+    },
+    {
+      "mode": "baseline",
+      "seed": 2,
+      "from_stage": 307200,
+      "to_stage": 409600
+    },
+    {
+      "mode": "baseline",
+      "seed": 2,
+      "from_stage": 409600,
+      "to_stage": 512000
+    },
+    {
+      "mode": "baseline",
+      "seed": 2,
+      "from_stage": 512000,
+      "to_stage": 614400
+    },
+    {
+      "mode": "baseline",
+      "seed": 2,
+      "from_stage": 614400,
+      "to_stage": 716800
+    },
+    {
+      "mode": "baseline",
+      "seed": 2,
+      "from_stage": 716800,
+      "to_stage": 819200
+    },
+    {
+      "mode": "baseline",
+      "seed": 2,
+      "from_stage": 921600,
+      "to_stage": 1024000
+    },
+    {
+      "mode": "baseline",
+      "seed": 3,
+      "from_stage": 614400,
+      "to_stage": 716800
+    },
+    {
+      "mode": "baseline",
+      "seed": 3,
+      "from_stage": 819200,
+      "to_stage": 921600
+    },
+    {
+      "mode": "baseline",
+      "seed": 4,
+      "from_stage": 102400,
+      "to_stage": 204800
+    },
+    {
+      "mode": "baseline",
+      "seed": 4,
+      "from_stage": 204800,
+      "to_stage": 307200
+    },
+    {
+      "mode": "baseline",
+      "seed": 4,
+      "from_stage": 307200,
+      "to_stage": 409600
+    },
+    {
+      "mode": "baseline",
+      "seed": 4,
+      "from_stage": 409600,
+      "to_stage": 512000
+    },
+    {
+      "mode": "baseline",
+      "seed": 4,
+      "from_stage": 512000,
+      "to_stage": 614400
+    },
+    {
+      "mode": "baseline",
+      "seed": 4,
+      "from_stage": 716800,
+      "to_stage": 819200
+    }
+  ],
+  "versions": {
+    "python": "3.11.15",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.4.6",
+    "gymnasium": "1.4.0",
+    "cuda": "13.2",
+    "box2d": "2.3.10"
+  },
+  "hardware": {
+    "device": "cuda:0",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  },
+  "sha256": {
+    "baseline/seed0/metrics.json": "cefacc5d56af8e0b98c6657d443fd164b76d7bebb60e426ab46cfd42ac3dbcdf",
+    "baseline/seed0/config.json": "53738206b3907df5d85bcacec6c07f98ae99a4894e198291acc9504a40deca5d",
+    "baseline/seed0/pending.json": "235eabddd7154c7f55a5986242de92d36d3acf81d063bb2b8f5a263ccb6c9e28",
+    "baseline/seed0/checkpoints/step00000000.pt": "c88389dbb15cb19502acf73a1d870aff3f288a71ca03b5eb5bafe4eb75eedaec",
+    "baseline/seed0/checkpoints/step00102400.pt": "00015342f00089318160f22bf3f9ac2587bb9daf0146a49b5777cf5288528822",
+    "baseline/seed0/checkpoints/step00204800.pt": "8b51ab72da3090fc0ae465ef5fa7502c4fe885bb3e38d704534c37772aadcb37",
+    "baseline/seed0/checkpoints/step00307200.pt": "e1216816eebc6e974b4e12ec2e0fec0ac4ef8e4c2c80fb7042b133362c63e9cf",
+    "baseline/seed0/checkpoints/step00409600.pt": "3afa3d87d261ad99529e75fbbb5d4e6b20ad54b4b6f2e9888585ce9e5300373d",
+    "baseline/seed0/checkpoints/step00512000.pt": "65709c864d4e3a887d303eaaccb0464c76531603305c5152a5b5718e899e1aa7",
+    "baseline/seed0/checkpoints/step00614400.pt": "f88e0b7c3ef5176bc2f5c0c3313ee480f74764c06423cb8de687859ee861d6cb",
+    "baseline/seed0/checkpoints/step00716800.pt": "219f564fd4b3252f67a310aa23f6c5db422cc785fa04853a25627a48aceb365c",
+    "baseline/seed0/checkpoints/step00819200.pt": "0c4b07b90d29650c5381f3115c63e508b64bb715f3d1605a527e9eed0e4d3e54",
+    "baseline/seed0/checkpoints/step00921600.pt": "fcda0c660ac274bd1a9cc218f8c84d2182cbcea3b53be76c89bb76366e0e3f0c",
+    "baseline/seed0/checkpoints/step01024000.pt": "94857ac83244ed535d393896590e39c3aef290da39e4c0b2d6b4abd4ee17e80f",
+    "baseline/seed1/metrics.json": "17203f05bfad1cf98f24b1cab6bd7b57109cafc57cace91c8fec1466dd520dc2",
+    "baseline/seed1/config.json": "bd1313c36cab8320b3b75e95e29befcdbcc89a978ccc3cb048eb00549f489b85",
+    "baseline/seed1/pending.json": "104a7227d3096868066f3a134be2d391daaa7e26856aee3d6f8be631aabb17d8",
+    "baseline/seed1/checkpoints/step00000000.pt": "df8129215c3536c3b8819a649d2d3e8937bdb30ad812c1e386af0952237bd416",
+    "baseline/seed1/checkpoints/step00102400.pt": "aebe5637eb3bb54432200efcf8aa90984c18fd92a5d41c5ea65c66e88410bc4e",
+    "baseline/seed1/checkpoints/step00204800.pt": "5a6a611b8bfb31b27d00d66705ef3c8615677212b91f7767371cda3f0f890e7e",
+    "baseline/seed1/checkpoints/step00307200.pt": "bf776571215c36871898ce63ee8f6af15ba047a81420123ec4d903061d084d0b",
+    "baseline/seed1/checkpoints/step00409600.pt": "5df8ee624f7ffabbd700f1c0ba47176d3dac27e374e755d8da9389704cf675ac",
+    "baseline/seed1/checkpoints/step00512000.pt": "5c6eb83c330d31258c6db06e3c754b7e25f7d7fba46f54ef8cf0a9bbcd17f1b5",
+    "baseline/seed1/checkpoints/step00614400.pt": "f4d2b4bc276fc056dc56b702cf2320ba268435506fb2ab27ce3bd40fc95b0423",
+    "baseline/seed1/checkpoints/step00716800.pt": "56dd7385efb2830f25a6463dcfd4bc4543bb48eb6faf7588ce4bcc04bb506c2c",
+    "baseline/seed1/checkpoints/step00819200.pt": "fa675007920ed1b869f2a648e2921048b576551e0cee73901d071204b9fc2003",
+    "baseline/seed1/checkpoints/step00921600.pt": "d74a5e775695d7332ac08b6139ec242d647aff1745f41af7d0709c18c83e0403",
+    "baseline/seed1/checkpoints/step01024000.pt": "21c37dad01f2fc121c7786a3a14c124b727157f1f43dd147a19ca6cadac84fd3",
+    "baseline/seed2/metrics.json": "d019209d00269082d3cb74c0c16d7a7b2f80299983ae1757f20884df7e3b91e3",
+    "baseline/seed2/config.json": "93df14f44d3916d494e8fcadbd55caaab5052c394395baccf8c8726ca94d2020",
+    "baseline/seed2/pending.json": "b1f9624b1b3a690d50bffd8641c91e1d5a63a0f679830807aa59d32298a1229f",
+    "baseline/seed2/checkpoints/step00000000.pt": "d1ad85453f2312168f7c8637e7b5d359810d619c7ce3994fe6a2989bb67ade26",
+    "baseline/seed2/checkpoints/step00102400.pt": "fd2205e02841ce927617ec496733128bda159c5d8969ebf9e9e25853b89273fe",
+    "baseline/seed2/checkpoints/step00204800.pt": "19f64ee6f8b60c3e90b7385326792769c8953b6cd0c241f55b7c2a1f049bcc24",
+    "baseline/seed2/checkpoints/step00307200.pt": "15f16fa9b3b5683e6e88770de38e8b25ab251e7d6eb18d25f55aeeb5b073bf46",
+    "baseline/seed2/checkpoints/step00409600.pt": "d5b777b3e72f429f35000b57bf625fe4bfdd4dffef500be8db2faece5fa2e479",
+    "baseline/seed2/checkpoints/step00512000.pt": "bafec6b9f6784329d4ec01573c3dcb7eb68cd6be3fca73b77cb8422f38d4e55c",
+    "baseline/seed2/checkpoints/step00614400.pt": "5f62db784d031fd32bfeaaaae53aedc50d6cfed87a8d5ba05371df705076d037",
+    "baseline/seed2/checkpoints/step00716800.pt": "feb88c5a6cf6925558e32dedfcb5aa8d1ba0050667bda3f7b1007bb4fcd6d42e",
+    "baseline/seed2/checkpoints/step00819200.pt": "4daeb19b1f3c5a599e93a713b53b0581ab24e17fdadbd38ee15bcc43588d4135",
+    "baseline/seed2/checkpoints/step00921600.pt": "346c65969116e7af00fdfc941a3b3985a4fa5e44213e2012bac18cd684fbf73f",
+    "baseline/seed2/checkpoints/step01024000.pt": "c88c8bfd595eafcab12146718b838d5ab1ff40131811b1a1df2c050ee8649de0",
+    "baseline/seed3/metrics.json": "192acf20158e81f773314156fb6beababe0414fa78d4698e096307915788bb66",
+    "baseline/seed3/config.json": "09e337eda03d83c6c33eb68608a5a8a9560fc5c505ef85e47a88943193f1fd94",
+    "baseline/seed3/pending.json": "fb2102f6789f6f59e0e554a1cf7515105f3ee03dce534b0ca390f40cbc602567",
+    "baseline/seed3/checkpoints/step00000000.pt": "13ab4b26205c6fa6cd056be1654f1bf3396a19c1830e6cb262ab4e9033f0d7c3",
+    "baseline/seed3/checkpoints/step00102400.pt": "6438a13f6d4617c88eab22df1c169ba3685da4e72e447510bfdbce3dfef94cc7",
+    "baseline/seed3/checkpoints/step00204800.pt": "119e08a49b1f3fefa583f4a9cb3f71260a5483775a0782b441d923620bb761d0",
+    "baseline/seed3/checkpoints/step00307200.pt": "b4710fd87d1718c7a7c01a8cea040da0b273915ea064a5f05bdfd57d037e403d",
+    "baseline/seed3/checkpoints/step00409600.pt": "489c31b093551372fcf2ebad25563d90d0db5b45613c3b5d92df595b4836fa30",
+    "baseline/seed3/checkpoints/step00512000.pt": "9cf91715c9c273561ab89d1eb366fba17861147369aecce121da05b38372cbeb",
+    "baseline/seed3/checkpoints/step00614400.pt": "b95e7e5ea59478401cec4c27b7247498bdf5ad7e6ab8ccfcf42f13e5236ec7ca",
+    "baseline/seed3/checkpoints/step00716800.pt": "71298a00fcb11aa430fe9aa5217b819a73af53ecb4503076430fff99124b744f",
+    "baseline/seed3/checkpoints/step00819200.pt": "eb873bef6f65c23133c029fabff032d69855fc95dd7b40ab4608a840e9ebca65",
+    "baseline/seed3/checkpoints/step00921600.pt": "ba34f99f7e064076c0bbbfc541af1bae92b603c106e4a6c67a76452ae8a0794c",
+    "baseline/seed3/checkpoints/step01024000.pt": "e3973ed8fa51ffe47caa719c6e816e6af2ca31246359124376bfb88d4a29c4db",
+    "baseline/seed4/metrics.json": "ee93e63a422f1a9b410236e1777111779ffe9df695191282ae863b18a1156ac4",
+    "baseline/seed4/config.json": "7886a5b3ecd36758a65ed252f91084ed1e5b5cc46800293f02ee04181ae92f22",
+    "baseline/seed4/pending.json": "f8d14466e3baf7c8f40db0f4a2753425c10c606922e99a32cd91b13febea73f1",
+    "baseline/seed4/checkpoints/step00000000.pt": "cec5bc646bf608aeca75e329f427d64260611832273cb3be02d0c380bf9b3dfb",
+    "baseline/seed4/checkpoints/step00102400.pt": "a99795b5cfe9ff6c781f37965b08e5f574b12197d73f5bd7730f7af23ef219b2",
+    "baseline/seed4/checkpoints/step00204800.pt": "a53661ebb8c3fb0c7a478504b46199e259fffdb3ae71b12fa48b6f274b55d31b",
+    "baseline/seed4/checkpoints/step00307200.pt": "6b389609fb1e7a742daf8e2d68e015d3b8c1360b13f415793de737c0bec17d2b",
+    "baseline/seed4/checkpoints/step00409600.pt": "cb031223bc693ca9328795590c1736bbf6c7cc54767cff9946241073af327854",
+    "baseline/seed4/checkpoints/step00512000.pt": "3f3e1685717dd10afd8af7a1cf4929506482b3eb538c1ae4dbc4f68759174459",
+    "baseline/seed4/checkpoints/step00614400.pt": "6ec9679c7bf51a93a2a38be1fc90a1b790a5edb2a0612d6e3d284477ce2e38e6",
+    "baseline/seed4/checkpoints/step00716800.pt": "44a93498ca0b6f1f6697b30f2027f13c0624edfc7275a32b309f38d5dbd0cac2",
+    "baseline/seed4/checkpoints/step00819200.pt": "7b117718355a075598fa4228d82072c5ecbba94fd422f9d05ad233a841057cb8",
+    "baseline/seed4/checkpoints/step00921600.pt": "80009633788e81d1f9ea7c2a06855c1c475ecb07f3eb21eef57ae07e9963876c",
+    "baseline/seed4/checkpoints/step01024000.pt": "67ba59f2fa820ec83657b54d5679f8e982e00a4254870ea3eb02bbde4712028c",
+    "gae/seed0/metrics.json": "f0b31bb69bdb0abdba4206821aaac6e8cab4c55076bd3c1a8c5680bf6d751eb9",
+    "gae/seed0/config.json": "0e7ed52cee5f0e9e52658978d36f558c4bacf0f77d517675157f0fcdce4fe8d8",
+    "gae/seed0/pending.json": "b81f7148c4daf5994bbdb9dc6f0e34288ae51508b2bde9a2cc246b0b59ae9620",
+    "gae/seed0/checkpoints/step00000000.pt": "1815235b8af6f5dfaa7f8dd8c4d33aebdc1a528f62a309a8d4065eedb6f60665",
+    "gae/seed0/checkpoints/step00102400.pt": "682e7f0b6071ae608a2a02e396916bb3f5a465520c38e51d705a9ea9155dd3b0",
+    "gae/seed0/checkpoints/step00204800.pt": "1473d2250208eac0eff54219d96539697a087634b08bb795c4d544a5ea0dd283",
+    "gae/seed0/checkpoints/step00307200.pt": "14367923afc69ec5c515c4ad68f2147b86d946a6b6a8549d7982266ce4e4c4a4",
+    "gae/seed0/checkpoints/step00409600.pt": "2081fbe1d7c1b2ed4aaf5f22eed90520ca65aa781b2c3e2dcd04cf3ab725d30c",
+    "gae/seed0/checkpoints/step00512000.pt": "f99c08ab6b7b7b6e4c80647d94ea6e526cfb66ff270e552d6d9eb53708b22d42",
+    "gae/seed0/checkpoints/step00614400.pt": "2e2567f2ac4c1616afcbf6b951cdbcc4b0f8420bec1c095decec0200496e9e7a",
+    "gae/seed0/checkpoints/step00716800.pt": "3d9881bc6b7e803b5ff1111776c9361c47a4939b3b9bcd845c0f1238fac7670b",
+    "gae/seed0/checkpoints/step00819200.pt": "a46ae2df1c793c46011c4aa18fabec1018f5818cca6f19ff1e6ce4492acec02d",
+    "gae/seed0/checkpoints/step00921600.pt": "35aca938bc559ae2e34494b3e037f0ce0b1c582367ce915a5341cd59828ab343",
+    "gae/seed0/checkpoints/step01024000.pt": "f0934974ec978a3518fc39cd5e6e6fa271ca66ebd9742ab312719b3cbf433759",
+    "gae/seed1/metrics.json": "7a9cc06e8be30b0333d0ce0634fe37953f01dc12575bc85ba067d8c1a113b1da",
+    "gae/seed1/config.json": "7909be957148e4c62a252f1066464568d176649b59f35e0fccb99ebbd5535240",
+    "gae/seed1/pending.json": "b81f7148c4daf5994bbdb9dc6f0e34288ae51508b2bde9a2cc246b0b59ae9620",
+    "gae/seed1/checkpoints/step00000000.pt": "27bf2a833eed7d07e375f86d0a4a06b4a1281a957509695d85ebf9f12d2a5a41",
+    "gae/seed1/checkpoints/step00102400.pt": "d6f3fba3b0e08cc98d212f6dd7917cbd0442e0c316735302446f946a59179a28",
+    "gae/seed1/checkpoints/step00204800.pt": "972cc8ccc6c025b4532f177e125760a50f3af529b47f306a0c493dae2823c88f",
+    "gae/seed1/checkpoints/step00307200.pt": "4420c3b779be513131867e48d3de9f9e29909ab5c6edf1cc8913635c8f1d7c69",
+    "gae/seed1/checkpoints/step00409600.pt": "6441a13ebc09da0dc616e967c17ef5cca4c583fecb4140683e00eac80ed581ad",
+    "gae/seed1/checkpoints/step00512000.pt": "4710ba07bce8955cf7c4a3378714b18c6541af33324b07c8eb1a30050d259cd7",
+    "gae/seed1/checkpoints/step00614400.pt": "cb85f6c0dc9308cd505eb37f95cc45f4c17724908086890b4c6925a014cb673e",
+    "gae/seed1/checkpoints/step00716800.pt": "b31e18f7dae56d55c55af304b0fd6fb570c5902f43707ce271a4b9f4937e549b",
+    "gae/seed1/checkpoints/step00819200.pt": "31b1c5cdf222c6fc88a6e0cffc35d9fc4e5b188d7abca803597da46ad6cc0209",
+    "gae/seed1/checkpoints/step00921600.pt": "010ce1e6dd72557f77e0579053dc8f90afc85ae3cc691e80c0d9ed8a273eabc7",
+    "gae/seed1/checkpoints/step01024000.pt": "11ecf9cdf546a25ac8c2344f8f1c45b7f2fc33bef36ac6d029e0a44aec943233",
+    "gae/seed2/metrics.json": "6c87ee1b9fea095021a0032f3ad17e00cffa13e693291a0ad6be8ca1103a2548",
+    "gae/seed2/config.json": "336e09d5797363b48d1b6edc9c501320138c9a4347d6a8cc54079cbdfb052718",
+    "gae/seed2/pending.json": "b81f7148c4daf5994bbdb9dc6f0e34288ae51508b2bde9a2cc246b0b59ae9620",
+    "gae/seed2/checkpoints/step00000000.pt": "6d5617fb3d0ac067b61bd1da0487c0aea9706e6d43a76093d643a4ea8c24baa6",
+    "gae/seed2/checkpoints/step00102400.pt": "0f8a978fbb64b3c77281beecee8008b62355099d074b9f4780a49efcb8d157ee",
+    "gae/seed2/checkpoints/step00204800.pt": "d400c48c8f4a62ebfa437eec938602048642a7231f5cbbc7ddc67f9659646f8b",
+    "gae/seed2/checkpoints/step00307200.pt": "964794ae2466a1498f671c0207ffcd2c33c8fd0313b7aba6a76f55fce45b7708",
+    "gae/seed2/checkpoints/step00409600.pt": "181c43212e2c3fd081864aa5695c7ea515f4bbbf315629303892f3c3da1f6f41",
+    "gae/seed2/checkpoints/step00512000.pt": "fa317ea389f9c8c316a0dbeb67c28839fd5f351fcb820e3a122c3b707afdef53",
+    "gae/seed2/checkpoints/step00614400.pt": "2ea127f0c56919ad3f4a0cf7df9eccf20f1ff8bf4d9d7cd279fe71c75d38902a",
+    "gae/seed2/checkpoints/step00716800.pt": "3e313c64c0c20fb890ea06f02664523ed722d5f80def3b00d109419ac70dc0af",
+    "gae/seed2/checkpoints/step00819200.pt": "d7a237f47d828d60987714b98feaac7f5034601eaa782924aaf09b51e08f49aa",
+    "gae/seed2/checkpoints/step00921600.pt": "87666da60d89cde2b533ca0507c556e1078dbb1d1ffc0102ec2fa764cb1165e4",
+    "gae/seed2/checkpoints/step01024000.pt": "f6f04c1202dbbc68347e729155311fd9b650cd0d3758422c0513eb0a8bf615a7",
+    "gae/seed3/metrics.json": "105132464269a19f503c1060e0c96c20d2b5b866058c4fe695b1493d1fec9a89",
+    "gae/seed3/config.json": "f154f0a3c41a622b6eb1eb2d59ea1dd66a8e18ed526e7f1e822e083c9575b7cb",
+    "gae/seed3/pending.json": "b81f7148c4daf5994bbdb9dc6f0e34288ae51508b2bde9a2cc246b0b59ae9620",
+    "gae/seed3/checkpoints/step00000000.pt": "8975d3554cf530e2b09af9f33058780ce02d252b307f6c29a30aebc10b032d66",
+    "gae/seed3/checkpoints/step00102400.pt": "8af3813b3a09ffd504878044216fe366e201aad7520af0c11337d78dabd0008b",
+    "gae/seed3/checkpoints/step00204800.pt": "6f594867feddda39ae56f34166dd166fc3b34c3978688fb7918773a718a17305",
+    "gae/seed3/checkpoints/step00307200.pt": "a2c25211e41be4e935e7264c6f67c519600bca4161cd9cb8f34e69b69d3ec137",
+    "gae/seed3/checkpoints/step00409600.pt": "070b9eb498d34be76f1875eba96120a5186c9bfbc89cbaba66fe5f3975d29494",
+    "gae/seed3/checkpoints/step00512000.pt": "8d10033bdb65c2d2a569b74c5790f32305aa971072e6445abdc39395828e55ca",
+    "gae/seed3/checkpoints/step00614400.pt": "109b3e795c97dc3b6813fb9fdfd6221b4a0ea23c5b16bc3ac09d6edf75c9ad89",
+    "gae/seed3/checkpoints/step00716800.pt": "35aa87011bdf1fc95d5653a1a95c1f56c29a90c38e22aa00a8a5d4d0837a2299",
+    "gae/seed3/checkpoints/step00819200.pt": "4d8bc0b7e51f9c2af366da527e545636af66f197bd1f1d243975675130628a40",
+    "gae/seed3/checkpoints/step00921600.pt": "fb93f1c33e1357347cefa11b74d7136db033009b86382d83f04e6a1eedb598cc",
+    "gae/seed3/checkpoints/step01024000.pt": "5b38a3808c9fdaab5e9c377d51ded679f3fded8f4691f3e0f8a599dc820d9d43",
+    "gae/seed4/metrics.json": "4cdd70e0f4217e9d412b4ae24d93f6524d5771c8f7d20766097309ad7d9233bb",
+    "gae/seed4/config.json": "ad3bc5903e004db5a6df4decc4010b4beaad1451d0a48c49628057dc6bb513eb",
+    "gae/seed4/pending.json": "b81f7148c4daf5994bbdb9dc6f0e34288ae51508b2bde9a2cc246b0b59ae9620",
+    "gae/seed4/checkpoints/step00000000.pt": "f023c1826c2ab25baa8504433fdbcd60b4db8fcf413080e47763f16c12f5eaea",
+    "gae/seed4/checkpoints/step00102400.pt": "51a9324f76a0899324d4322c4bd2731827db28a12460917ca500ee13749ed30f",
+    "gae/seed4/checkpoints/step00204800.pt": "7945f0042e01d6d2edaca2ea9963dd4467da8d9f5a1e11c0d5bc969ef335d438",
+    "gae/seed4/checkpoints/step00307200.pt": "2148a2facab9d1dbacb0128291506ad29fb96837f7b90e641382a6d8bd195777",
+    "gae/seed4/checkpoints/step00409600.pt": "a6f5b6ee0e5a1dc8858d615546d90a94666b9f9236344ca395666d49fe3836eb",
+    "gae/seed4/checkpoints/step00512000.pt": "b5213f230d90d83575b14b6ab7a38b45ea1c411698d83c2242cbf04ace7c0570",
+    "gae/seed4/checkpoints/step00614400.pt": "b339564b98b4d850f8ec418145d70cce1abd25419a5f0b5dc5ba6bb705393d73",
+    "gae/seed4/checkpoints/step00716800.pt": "4759f0bb71578ab80f85404e706cfb21fdd551e06fe6f0760f9688dbfc82feaa",
+    "gae/seed4/checkpoints/step00819200.pt": "bc4bff098ff5d6b4d98de555cd96adb317afeaeb75d3cf5c76346d4579807e70",
+    "gae/seed4/checkpoints/step00921600.pt": "2d21908c1a032d456b7bcdb50a07953d28868e342673b6903b575d2b6202d137",
+    "gae/seed4/checkpoints/step01024000.pt": "c76a24c163e57e1fdffbece39cbdf35e1ff45b32637dcb3e72e0a61e607684b6",
+    "ppo/seed0/metrics.json": "5884397315ce5a65d6753af897769be9f52bb897e6dd6c2de089cb0357977e79",
+    "ppo/seed0/config.json": "c9d612e8176c9e8facd69aa4fce43a75d3e50d22a4ccd688e4ac97f798e95ce7",
+    "ppo/seed0/pending.json": "b81f7148c4daf5994bbdb9dc6f0e34288ae51508b2bde9a2cc246b0b59ae9620",
+    "ppo/seed0/checkpoints/step00000000.pt": "6732fdafddb2a0f8aafd076cdd18cf23db67be1439d47f878251264e6bf19ae6",
+    "ppo/seed0/checkpoints/step00102400.pt": "c9764e6659d4d2f469a79dd0fae0a34c28238350dd2692f1633b645e97ca5509",
+    "ppo/seed0/checkpoints/step00204800.pt": "4b0bb815011fe40bca41e1516b07befaae55899d21e2a8eb9510331a81cc8ed2",
+    "ppo/seed0/checkpoints/step00307200.pt": "cb60897d98cc361d269f555dc4076906307dc70ffad739e675bb355d812caac8",
+    "ppo/seed0/checkpoints/step00409600.pt": "0f1f308cbeb09c85321463ac0b3c718e716b60979b63ba90045a9958736cdd31",
+    "ppo/seed0/checkpoints/step00512000.pt": "ddf57ea624146392aa53c34bfbb924ccdc9223e94c7c0c5032f260d9e42c07a5",
+    "ppo/seed0/checkpoints/step00614400.pt": "2eba686386a34da53d9d3327459a266a2c0d5bcbfbf81f50939460a0a03ddddd",
+    "ppo/seed0/checkpoints/step00716800.pt": "4f2bea25604447f5f271ef03235e38deef3cf4a4d8c1613024d0decbc0be3054",
+    "ppo/seed0/checkpoints/step00819200.pt": "60f30bdb277926938319787d94937c118d2ea01aea471414d64d466ca20ad428",
+    "ppo/seed0/checkpoints/step00921600.pt": "78bc56e6af5c1f9c6ff24b5e403dbab246243ec74df85520340a9b83af95a768",
+    "ppo/seed0/checkpoints/step01024000.pt": "73ad0079878c3f35cb2efbfe48d3164aca18a25af8ee10d9101d886f624b1d50",
+    "ppo/seed1/metrics.json": "f7238c6fa628bd0de3c647a0a80f1fc1a240d1673eb38c505f9e25c6591ac1d4",
+    "ppo/seed1/config.json": "88856660c6ad763233e37637a609ede3322cec1f54c8fcb53a86722b02fdb069",
+    "ppo/seed1/pending.json": "b81f7148c4daf5994bbdb9dc6f0e34288ae51508b2bde9a2cc246b0b59ae9620",
+    "ppo/seed1/checkpoints/step00000000.pt": "08d6bf57c57d368eb38c656fbe78cf8d6084896b6d80f7f8774dfa0b76b1473c",
+    "ppo/seed1/checkpoints/step00102400.pt": "57f8475a202deec18a370b0ea6bfce015e1252f1d433a95e9269ab82a76cdaaa",
+    "ppo/seed1/checkpoints/step00204800.pt": "0a3a2b55062b0dfd8c3eab365adb0be6b9813a2896ef1080b1aceda3683377f2",
+    "ppo/seed1/checkpoints/step00307200.pt": "d24c461f9936ae2b295795f582960e04a0b5975bf8bb687457e6bef9c529009c",
+    "ppo/seed1/checkpoints/step00409600.pt": "6c125fe00718292191653c87dff5eca36fe81b29fbf8e41be7078ea5868c7082",
+    "ppo/seed1/checkpoints/step00512000.pt": "b11c640f6beed197635707a1ce05a550320090acc3a078730e7e9de8714a2103",
+    "ppo/seed1/checkpoints/step00614400.pt": "baa332ea466ffdc4047a530ff933c8c5ad0fa15e30dae3ae625c0b75588703fd",
+    "ppo/seed1/checkpoints/step00716800.pt": "b949d8f50d4a3bba46412989175f0cafbde0fcaec621bbcdf4572b489607be58",
+    "ppo/seed1/checkpoints/step00819200.pt": "31ccb056af9003ce8be8902dab2debad0ac498268f6f017edc35a504e7915b7b",
+    "ppo/seed1/checkpoints/step00921600.pt": "863f76400d025592b6cf34cd4e671f1b9f8d8bc5f9fd4db611f6f7133ef83e5b",
+    "ppo/seed1/checkpoints/step01024000.pt": "7e36da4939c64df7922650114d9cf4a844720c18e791472b4a1c18ac7d3a7287",
+    "ppo/seed2/metrics.json": "1a097e4b74c92929af95fd05ced88164ab9393514f1f69bb9c449e8ed68d35c6",
+    "ppo/seed2/config.json": "58b73121b3615231deb4a7cc324db8ea04766876c48adf477d33fe3001c1fb73",
+    "ppo/seed2/pending.json": "b81f7148c4daf5994bbdb9dc6f0e34288ae51508b2bde9a2cc246b0b59ae9620",
+    "ppo/seed2/checkpoints/step00000000.pt": "3dacb168393b5dba770a03273be5424cd570f6ac538abafb03596edfec1ed1de",
+    "ppo/seed2/checkpoints/step00102400.pt": "f13081ce18bec7cc20fd3dad47c83853f0df62660ffc7a14cd47e7b9d5908e47",
+    "ppo/seed2/checkpoints/step00204800.pt": "0d031d6fedce1c15b7bf039f7d45446071bfcff0f66690a35b771100b8dfcc9a",
+    "ppo/seed2/checkpoints/step00307200.pt": "0acadecce0417ee2e1be4159d9cbe887689b66cf44b275cecca2abe76628c90c",
+    "ppo/seed2/checkpoints/step00409600.pt": "cb1dca0cb136a66e4556913d990d4eec3c88045c6b40f23242c0807f35fb2ed4",
+    "ppo/seed2/checkpoints/step00512000.pt": "95f0ad54c83f31de8c89be0be39cf2b544a380674747aad6af389c386e8f3344",
+    "ppo/seed2/checkpoints/step00614400.pt": "e73eaf71d4aa684bd1dd6e58e4d77ee8a1321be987b34ea8b5019407a62f7eea",
+    "ppo/seed2/checkpoints/step00716800.pt": "552bbd76caffd8f49eb29252c5767f885774ba91f215be0bff9945d72eecffda",
+    "ppo/seed2/checkpoints/step00819200.pt": "96b40e67a731f80bc7d0da6f936b45ddec3be2786919892d3af8737a070ff8f0",
+    "ppo/seed2/checkpoints/step00921600.pt": "86716f97a3edac699ae9c8ea17e5ab5875640b47f0dd07bd764f99650d998c6c",
+    "ppo/seed2/checkpoints/step01024000.pt": "cbf07599ac49d9b628c354a8f82560a11484fed64145156c645d1aa944206a15",
+    "ppo/seed3/metrics.json": "682b89c83d89707840212e9b8896bd59f4a51c8325f242e6f5cfc14f00f9580c",
+    "ppo/seed3/config.json": "8ee66a0c9a2bb7db76104dea792e7d1aa035fe3e744ccd1027a6cf44d573f6e1",
+    "ppo/seed3/pending.json": "b81f7148c4daf5994bbdb9dc6f0e34288ae51508b2bde9a2cc246b0b59ae9620",
+    "ppo/seed3/checkpoints/step00000000.pt": "ac3b410fd3774149ea74add7be85543a53e8e37eadc4626d1b170986b158c04d",
+    "ppo/seed3/checkpoints/step00102400.pt": "86c96ac8bb7f2d063c6f63a56af1ce38e5a57e40a745891a0da28e38effb3243",
+    "ppo/seed3/checkpoints/step00204800.pt": "5b77191b9323e308e93454c266eb93bdee59c317d839174aa9f7ba4b84c8915d",
+    "ppo/seed3/checkpoints/step00307200.pt": "1a957056df3417e40d4e6ffc74f7d0c6e63b50b84e360bdc0282f4f82edf9fe0",
+    "ppo/seed3/checkpoints/step00409600.pt": "d111282f2cd075aabde1ab1708f8a99f6311972bc26e85225844cc25310199fa",
+    "ppo/seed3/checkpoints/step00512000.pt": "02d92cdd74ec2d929adcb12a96ca9a3b78b78feaf28772e9893455bcb8144487",
+    "ppo/seed3/checkpoints/step00614400.pt": "33f16178ea24ba9e5f4eca956caa1c0c8541bd2ceb41140822448627a83a6cd3",
+    "ppo/seed3/checkpoints/step00716800.pt": "9b2c2077c6f24fb323eb71ff69311eb3ffb035c38329cc8749fecebd42cc3963",
+    "ppo/seed3/checkpoints/step00819200.pt": "621535fbe04441f69ea4e9afb74b0fbf1a03cbb1c2e140798d1d443a29aae770",
+    "ppo/seed3/checkpoints/step00921600.pt": "6f9235cb6e341b8b80fc37f3c8e4da83f6f1fa0e62e02afebd6c328925ab2824",
+    "ppo/seed3/checkpoints/step01024000.pt": "87529384aedd9413a983f3abd7886c63e042fa80ec1e21cbe2ff8c5a89341fb6",
+    "ppo/seed4/metrics.json": "efd973bb332fa3974df3bd9a8cfaf1ff1908a04c914b6fef4c8dd44b92119a04",
+    "ppo/seed4/config.json": "6daf45c4b8a3c1b7b72f500080fb7cc703692d1ddbb6d0041c1eebed25c03e9b",
+    "ppo/seed4/pending.json": "b81f7148c4daf5994bbdb9dc6f0e34288ae51508b2bde9a2cc246b0b59ae9620",
+    "ppo/seed4/checkpoints/step00000000.pt": "a3625cb6d87545b6fd5c410b2a27c82f77d95107a4e85fc2c5e4f87522315a1e",
+    "ppo/seed4/checkpoints/step00102400.pt": "a850a8fb4cc8fc3df156a28d24d5179e6c1e0e9d70e47a7ae78427c0390a66af",
+    "ppo/seed4/checkpoints/step00204800.pt": "55655bab794ecefcb5f267793fc78507a68e8c7b9453df34b6148a4b24e0dc04",
+    "ppo/seed4/checkpoints/step00307200.pt": "03bb58c5676eb25aa94d7c1871b2baa20cea9c18435baf89fcc882aed9f53523",
+    "ppo/seed4/checkpoints/step00409600.pt": "805300562222bd1907f32c250210e028e8dc5988f33568fe74c80eb29ceb1f0e",
+    "ppo/seed4/checkpoints/step00512000.pt": "c858d1f97f6a4be41ca10a608e56a5812ba021738fa30d2badb4296875e13240",
+    "ppo/seed4/checkpoints/step00614400.pt": "3d5980eb29c56bcf2bd24fad244cd5c1eb58648192280b9dc5178a6c07731fef",
+    "ppo/seed4/checkpoints/step00716800.pt": "3ffaaa19add9f7cc78c53a5a955c0abf9fcc01445532823f7f438766c8a4c7a2",
+    "ppo/seed4/checkpoints/step00819200.pt": "90c98ac5e91c674a5cbd95555a118fb1c8f303a2866ef5a9688f9e54226ffe45",
+    "ppo/seed4/checkpoints/step00921600.pt": "c00bff5f2369b1f5f569c2a35f422255b98cd3f4cfd3fd781eed5ae4d41f5799",
+    "ppo/seed4/checkpoints/step01024000.pt": "8a93204dc4aae2e8a7e0221ddf173f5c84ede0cd16147db93e093dcaebd04ce6"
+  },
+  "timing": "Three concurrent subprocesses; includes collection, evaluation, optimization and I/O; not an isolated speed benchmark.",
+  "scope": "First complete attempt of every frozen revised seed. No score-based selection or post-result retuning. Original study and its interruption/retry costs remain separately documented; pilots and animation replay are additional work."
+}

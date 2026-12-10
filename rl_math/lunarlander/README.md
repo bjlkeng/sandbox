@@ -1,5 +1,42 @@
 # LunarLander: returns and physical outcomes
 
+The revised follow-up requested longer planning, lower/decaying PPO actor rates
+and smaller complete MC batches. It uses `figures/lunarlander/revised-protocol.json`:
+gamma=.999 for all, lambda=.98 for GAE/PPO, four complete episodes per MC packet,
+and PPO 16×1024 packets, minibatch 64, entropy .01 and actor .0003 linearly to 0. The rate is
+set at each packet's start, fixed through its minibatches. GAE keeps its original
+16×128 packet, actor .001 and entropy 0 because its update-frequency change was not
+requested. Critic rates/fitting rules, network, clipping, rewards, budgets and
+evaluation settings are unchanged. PPO's total actor/critic update counts
+change with its minibatch size. These are bundled changes, not an isolated ablation.
+
+Original protocols/default Config records and figures remain available. The
+schedule is opt-in through ScheduledConfig, so old config JSON still round-trips
+without acquiring new fields. Actual optimizer rates and packet starts are logged.
+All three 65,536-step seed 91 smoke runs completed before the revised 15-run protocol
+was frozen. They check numerical behavior/runtime, not score-based selection;
+their shorter run budgets produce faster decay than final runs.
+
+From this checkout's `rl_math`, using new directories:
+
+```bash
+uv sync --locked --extra lander
+uv run --locked --extra lander python -m lunarlander.revised pilot --output-dir runs/new-revised-pilot
+uv run --locked --extra lander python -m lunarlander.revised freeze runs/new-revised-pilot --output runs/new-revised-protocol.json
+uv run --locked --extra lander python -m lunarlander.comparison run figures/lunarlander/revised-protocol.json --output-dir runs/new-revised-comparison
+uv run --locked --extra lander python -m lunarlander.revised_report runs/new-revised-comparison --output-dir runs/new-revised-report
+uv run --locked --extra lander python -m lunarlander.explorer runs/new-revised-comparison --figure-dir runs/new-revised-report --output-dir runs/new-revised-explorer --device cuda
+```
+
+The full follow-up setup and reproduction notes are in
+[REVISED.md](../figures/lunarlander/REVISED.md).
+Every revised figure includes setup settings; `settings.png`, setup-comparison
+JSON and the report expose all algorithm-specific values. The before/after
+figure uses identical seed labels and evaluation stages. The animation page has
+an expandable settings table. Raw runs and checkpoints remain ignored/preserved.
+
+The sections below describe the original study and shared conventions.
+
 Use discrete `LunarLander-v3` with its default physics and reward function:
 eight state-vector coordinates (position, velocity, angle, angular velocity,
 two leg contacts), four actions (off, left engine, main engine, right engine).

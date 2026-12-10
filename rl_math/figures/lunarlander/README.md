@@ -1,5 +1,9 @@
 # LunarLander final comparison and review
 
+The original study below is preserved. The [revised setup report](REVISED.md)
+documents recommendations 2, 3 and 4, with separate figures in `revised/`,
+before/after curves, full setup tables and checkpoint animations.
+
 The experiment compares baseline REINFORCE, GAE actor-critic and PPO-Clip, using
 the [frozen protocol](protocol.json) committed before the final jobs. All five
 seeds and unsuccessful behavior are retained. The selected `comparison/` files
