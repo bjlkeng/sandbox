@@ -37,3 +37,64 @@ uv run --locked --extra lander python -m unittest discover -s tests -p 'test_lun
 
 Tests exercise real seeded physics, a no-thrust body collision, a heuristic
 settled landing, an external cap, RNG isolation and replay. They do not train.
+
+## A separate neural benchmark convention
+
+All three LunarLander methods use a **uniform mean over packet transitions**
+for the actor. Targets still discount future rewards with gamma=.99. We omit
+the outer gamma**episode_time from this neural benchmark, permitted by PLAN.md,
+to avoid silently freezing late-episode behavior through vanishing time weights.
+This is a declared change from the earlier CartPole study. These neural losses
+are approximate training objectives, not exact gradients of the discounted
+start-state return used by the frozen-policy gridworld probes. None of those
+earlier helpers, experiments or results changes.
+
+REINFORCE-with-baseline uses discounted returns from complete true-terminal
+episodes, subtracts the pre-fit critic, takes one actor step, then fits the
+critic. A packet contains one completed episode per environment. Streams that
+finish wait for the others. A single long episode can delay the entire update;
+at the interaction budget, all incomplete packet data is saved but never given
+a fake terminal return. That lost update opportunity is part of the result.
+
+GAE actor-critic and PPO collect the same number of transitions (16 environments
+times 128 steps by default), use the same architecture/lambda and freeze the
+same type of GAE advantage and A+V target. Each stream computes its recursion
+separately. They can update within continuing physical episodes. Actor-critic
+takes one full-packet actor step and four critic steps. PPO reshuffles the frozen
+packet for up to four epochs of 256-transition minibatches; its existing KL guard
+can stop actor and critic early. Equal interactions do not equal optimizer work.
+
+Advantage standardization is enabled for all methods and changes the actor
+signal only. Its same-packet statistics add another approximation, including
+for Monte Carlo; the critic sees the original unnormalized targets. Entropy
+regularization is zero. The two independent 64/64-tanh networks, critic rate,
+gradient clipping and evaluation protocol are shared. Each model, target and
+gradient resides on the selected device; CPU Box2D environments batch their
+inference requests. Cached action rounds let evaluation pause mid-packet without
+changing updates or the training action stream, checked numerically.
+
+Run a small smoke into a new directory:
+
+```bash
+uv run --locked --extra lander python -m lunarlander.train --mode ppo --seed 91 --budget 2048 --eval-interval 2048 --eval-episodes 2 --device cuda --output-dir runs/lander-smoke
+```
+
+Bounded pilots are eight sequential 65,536-interaction jobs at seed 91:
+all three methods on CPU/CUDA at actor rate .001, then GAE/PPO on CUDA at
+.0003. Keep baseline at .001 and choose **one shared GAE/PPO rate** by the
+average of their last two evaluation means across both algorithms, ties lower.
+This small heuristic does not establish optimal hyperparameters. Pilot settings
+and intended final seeds/budget are written before the jobs. CPU/CUDA differ in
+initialization and sampling streams, so observed timing differences are not
+isolated hardware speedups. Final runs use the requested RTX 3090.
+
+```bash
+uv run --locked --extra lander python -m lunarlander.pilots run --output-dir runs/lander-pilots
+uv run --locked --extra lander python -m lunarlander.pilots freeze runs/lander-pilots --output runs/lander-protocol.json
+```
+
+`train --config saved/config.json --output-dir runs/new-name` starts the saved
+seed/config from scratch. Existing directories are rejected. Run status,
+failures and incomplete MC packets are retained. Checkpoints contain actor/critic
+weights for evaluation; they do not contain the Box2D, optimizer and RNG state
+required for exact training continuation. No exact mid-run resume is claimed.
