@@ -32,6 +32,12 @@ The [revised setup report](figures/lunarlander/REVISED.md) compares longer
 planning horizons, PPO rate decay and smaller MC packets with the preserved
 original study; every revised figure states its settings.
 
+The [recordings notebook](notebooks/04_recordings.ipynb) replays portable saved
+Gridworld, CartPole and LunarLander examples without training. See the
+[recording/export CLI](recordings/README.md) and
+[selected GIF gallery guide](figures/recordings/README.md) for clocks, settings,
+reproduction and exact notebook review commands.
+
 From this directory, create the locked environment and open the worked notebook:
 
 ```bash

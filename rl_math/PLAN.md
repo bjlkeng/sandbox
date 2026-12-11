@@ -352,6 +352,8 @@ rl_math/
     01_gridworld.ipynb
     02_cartpole.ipynb
     03_lunarlander.ipynb
+    04_recordings.ipynb
+  recordings/              # Portable evaluation snapshots and GIF adapters
   figures/                 # Selected figures for the post
   runs/                    # Generated metrics, checkpoints, and recordings
   tests/                   # Names identify shared helpers or the target game

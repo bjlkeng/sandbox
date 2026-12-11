@@ -106,5 +106,62 @@ are not the original full five-seed comparison or confidence intervals.
 
 Both progress modes reuse the same GIF encoder, preserve their real stage/count
 lists and source hashes in sidecars, and label presentation delay separately
-from episode time and training wall time. The final layer adds the CLI and
-worked notebook/gallery. Existing experiment outputs remain preserved.
+from episode time and training wall time. The CLI and
+worked notebook/gallery use these adapters. Existing experiment outputs remain preserved.
+
+## Noninteractive commands
+
+Separate capture/import from export. From `rl_math`, use a new output path on
+every run. These examples run from the final delivery checkout without raw runs:
+
+```bash
+uv sync --locked --extra lander
+recording_demo=$(mktemp -d)
+uv run --locked python -m recordings episode figures/recordings/records/cartpole-full_return-30000.json --output "$recording_demo/cartpole.gif" --width 480 --height 320 --stride 4 --speed 1 --hold-ms 400
+uv run --locked python -m recordings episode figures/recordings/records/lunarlander-ppo-1024000.json --output "$recording_demo/lunar.gif" --episode 0 --width 480 --height 320 --stride 4
+uv run --locked python -m recordings aggregate figures/recordings/records/gridworld-safe_route.json --output "$recording_demo/gridworld.gif" --counts 1 4 16 64 --frame-ms 1000
+```
+
+Optional fixture capture evaluates a hand-chosen policy, with no optimization.
+Both `uniform` and `safe_route` use the documented default Gridworld and seeds
+0 through episodes−1. The CPU reference is available with `--device cpu`.
+
+```bash
+uv run --locked python -m recordings capture-gridworld --policy safe_route --episodes 64 --remaining 8 --device cuda --output "$recording_demo/captured-gridworld.json"
+```
+
+For retained physical explorer caches, supply their matching raw metrics root.
+The following paths are examples: point them to the original saved study.
+Imports verify saved seeds/stages/returns/lengths/outcomes and add source hashes.
+
+```bash
+uv run --locked python -m recordings import-explorer --environment CartPole-v1 --cache runs/learning-explorer/trajectories.json --run-root runs/learning-demo --method ppo --training-seed 0 --stage 30000 --output "$recording_demo/imported.json"
+# Optional NEW evaluation replay, requiring original saved weights/device:
+uv run --locked --extra lander python -m recordings capture-checkpoint --environment LunarLander-v3 --run-root runs/revised-comparison --method ppo --training-seed 0 --stage 1024000 --device cuda --output "$recording_demo/fresh-capture.json"
+```
+
+Progress takes JSON snapshots, grouped by their algorithm metadata. Every group
+must contain exactly the same genuine interaction counts and evaluation setup.
+This example uses all saved CartPole snapshots from the gallery builder:
+
+```bash
+uv run --locked python -m recordings progress runs/recordings-demo/records/cartpole-*.json --output "$recording_demo/progress.gif" --width 960 --height 720 --frame-ms 1000
+```
+
+Rebuild the complete 26-movie offline selectable gallery from retained caches
+and matching raw metrics. The output directory must be new. This performs no
+training or physical evaluation; it additionally evaluates two fixed Gridworld
+fixtures on the declared device. The physical cache paths must already exist.
+
+```bash
+uv run --locked --extra lander python -m recordings.examples --output runs/recordings-demo --cartpole-cache runs/learning-explorer/trajectories.json --cartpole-runs runs/learning-demo --lunar-cache runs/revised-explorer/trajectories.json --lunar-runs runs/revised-comparison --device cuda
+```
+
+Open `runs/recordings-demo/gallery.html` directly in a browser. All media are
+inlined; one GIF is active at a time, no server or internet required. Select
+environment, clock, algorithm and initial/final snapshot; progress contains all
+saved matched stages. The page displays complete per-method settings/selection.
+The selected publication subset and final worked notebook are documented in
+`figures/recordings/README.md`. Export sidecars record Python/Pillow/Matplotlib
+versions in addition to the original environment versions. Reproducibility is
+for the same renderer/options/software, not across rendering-library versions.

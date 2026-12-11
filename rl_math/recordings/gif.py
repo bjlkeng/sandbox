@@ -1,5 +1,7 @@
 """Deterministic RGB GIF export through an environment-provided renderer."""
 from io import BytesIO
+from importlib.metadata import version
+import platform
 import hashlib
 import json
 import math
@@ -92,6 +94,7 @@ def write_frames(frames,durations,path,metadata):
     if encoded_duration != sum(durations):
         raise ValueError('encoded GIF did not preserve the declared timeline')
     manifest = dict(schema_version=1,file=path.name,**metadata,
+        export_versions=dict(python=platform.python_version(),pillow=version('pillow'),matplotlib=version('matplotlib')),
         gif_sha256=hashlib.sha256(payload).hexdigest(),size=list(frames[0].size),
         frame_durations_ms=durations,selected_frames=len(frames),encoded_frames=encoded_count,
         encoded_duration_ms=encoded_duration)
