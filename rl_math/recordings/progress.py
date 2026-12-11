@@ -80,6 +80,8 @@ def export_progress(groups,path,*,width=960,height=720,frame_ms=1000,bins=16):
             pad=max((hi-lo)*.02,1e-4);bounds.append([lo-pad,hi+pad])
     summaries={method:[distribution(r,bounds=bounds,bins=bins) for r in records] for method,records in groups.items()}
     vmax=max(1e-6,max(float(np.max(d['matrix'])) for rows in summaries.values() for d in rows))
+    all_returns=[e.return_ for records in groups.values() for r in records for e in r.episodes]
+    low,high=min(0.,min(all_returns)),max(0.,max(all_returns));pad=max(1.,(high-low)*.05)
     n=len(groups);cols=2 if n+1<=4 else 3;rows=math.ceil((n+1)/cols);frames=[]
     for index,stage in enumerate(stages):
         fig=Figure(figsize=(width/100,height/100),dpi=100,layout='constrained',facecolor='white')
@@ -92,7 +94,7 @@ def export_progress(groups,path,*,width=960,height=720,frame_ms=1000,bins=16):
             label=record.metadata['label'];returns=[e.return_ for e in record.episodes]
             means.append(float(np.mean(returns)));labels.append(label)
             work=record.metadata.get('update_counts',{}).get('actor_updates')
-            ax.set_title(f"{label}\n{len(returns)} examples; mean return {means[-1]:.1f}"+(f'; actor steps {work}' if work is not None else ''),fontsize=9)
+            ax.set_title(f"{label}\n{len(returns)} examples; mean {means[-1]:.1f}"+(f'\nactor optimizer steps {work}' if work is not None else ''),fontsize=8)
             ax.set_xlabel(stats['labels'][0],fontsize=8);ax.set_ylabel(stats['labels'][1],fontsize=8)
             ax.tick_params(labelsize=7);hist_axes.append(ax)
         ax=axes[n];ax.bar(range(n),means,color='#64748b',alpha=.65)
@@ -100,6 +102,7 @@ def export_progress(groups,path,*,width=960,height=720,frame_ms=1000,bins=16):
             returns=[e.return_ for e in records[index].episodes]
             ax.scatter(np.full(len(returns),i),returns,color='#ee7733',s=10,zorder=3)
         ax.set_xticks(range(n),labels,rotation=30,ha='right',fontsize=7)
+        ax.set_ylim(low-pad,high+pad)
         ax.set_ylabel('Recorded episode return',fontsize=8);ax.set_title('Dots = examples; bars = means',fontsize=9)
         ax.tick_params(axis='y',labelsize=7);ax.grid(axis='y',alpha=.15)
         for ax in axes[n+1:]:ax.set_visible(False)
