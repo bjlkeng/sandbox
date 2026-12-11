@@ -7,6 +7,7 @@ dependencies = [
     "gymnasium[classic-control]>=1.0,<2",
     "matplotlib>=3.7,<4",
     "numpy>=1.24,<3",
+    "pillow>=13,<14",
     "torch>=2.6,<3",
 ]
 

@@ -2613,6 +2613,7 @@ dependencies = [
     { name = "matplotlib" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "pillow" },
     { name = "torch" },
 ]
 
@@ -2633,6 +2634,7 @@ requires-dist = [
     { name = "gymnasium", extras = ["classic-control"], specifier = ">=1.0,<2" },
     { name = "matplotlib", specifier = ">=3.7,<4" },
     { name = "numpy", specifier = ">=1.24,<3" },
+    { name = "pillow", specifier = ">=13,<14" },
     { name = "torch", specifier = ">=2.6,<3" },
 ]
 provides-extras = ["lander"]
