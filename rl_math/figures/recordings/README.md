@@ -1,5 +1,10 @@
 # Saved-recording publication examples
 
+For the post, use the [two interactive learning-curve figures](blog/README.md):
+CartPole and Lunar each have checkpoint hover values, four-stage episode
+playback, explicit endings and a one-second pause. `blog/embed.rst` provides
+ready-to-paste iframe embeds.
+
 `notebooks/04_recordings.ipynb` explains the shared recording schema, episode
 boundaries, clocks, denominators and selected failures/successes. It runs using
 only the selected files in this directory. No raw training folders, GPU, policy
