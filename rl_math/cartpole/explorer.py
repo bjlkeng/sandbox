@@ -16,25 +16,29 @@ from cartpole.visuals import load_actor
 
 
 @torch.no_grad()
-def trace_actor(actor, seeds, *, action_seed):
+def trace_actor(actor, seeds, *, action_seed, include_rewards=False):
     """Use exactly evaluation's private action stream; retain every observed state."""
     generator = torch.Generator(device=next(actor.parameters()).device).manual_seed(action_seed)
     traces = []
     with gym.make('CartPole-v1') as env:
         for seed in seeds:
             observation, _ = env.reset(seed=int(seed))
-            states, actions, total = [observation.tolist()], [], 0.
+            states, actions, rewards, total = [observation.tolist()], [], [], 0.
             while True:
                 action = int(torch.multinomial(actor.probabilities(observation), 1, generator=generator).item())
                 observation, reward, terminated, truncated, _ = env.step(action)
                 states.append(observation.tolist())
                 actions.append(action)
+                if include_rewards:
+                    rewards.append(float(reward))
                 total += float(reward)
                 if terminated or truncated:
                     break
             traces.append(dict(environment_seed=int(seed), action_seed=action_seed,
                                states=states, actions=actions, length=len(actions),
                                return_=total, terminated=bool(terminated), truncated=bool(truncated)))
+            if include_rewards:
+                traces[-1]['rewards'] = rewards
     return traces
 
 

@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "file": "gridworld-safe_route-aggregate.gif",
+  "clock": "evaluation_episodes",
+  "recording_sha256": "428f14eba3f0df69392e733073302e879ac54b28e60ed0b1bdd682a0f42e00bb",
+  "episode_prefixes": [
+    1,
+    4,
+    16,
+    64
+  ],
+  "remaining": 8,
+  "statistics": [
+    {
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "fraction": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "denominator": 1,
+      "observed": 1,
+      "ended_before": 0,
+      "remaining": 8
+    },
+    {
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "fraction": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.5,
+          0.25,
+          0.0
+        ],
+        [
+          0.0,
+          0.25,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "denominator": 4,
+      "observed": 4,
+      "ended_before": 0,
+      "remaining": 8
+    },
+    {
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          5,
+          4,
+          0
+        ],
+        [
+          1,
+          1,
+          2,
+          0,
+          0
+        ]
+      ],
+      "fraction": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0625,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.125,
+          0.3125,
+          0.25,
+          0.0
+        ],
+        [
+          0.0625,
+          0.0625,
+          0.125,
+          0.0,
+          0.0
+        ]
+      ],
+      "denominator": 16,
+      "observed": 16,
+      "ended_before": 0,
+      "remaining": 8
+    },
+    {
+      "counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          13,
+          13,
+          10,
+          0
+        ],
+        [
+          2,
+          4,
+          7,
+          0,
+          0
+        ]
+      ],
+      "fraction": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.015625,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0625,
+          0.09375,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0625,
+          0.203125,
+          0.203125,
+          0.15625,
+          0.0
+        ],
+        [
+          0.03125,
+          0.0625,
+          0.109375,
+          0.0,
+          0.0
+        ]
+      ],
+      "denominator": 64,
+      "observed": 64,
+      "ended_before": 0,
+      "remaining": 8
+    }
+  ],
+  "metadata": {
+    "algorithm": "safe_route_fixture",
+    "algorithm_settings": {
+      "gamma": 0.95,
+      "reward_noise_std": 0.0
+    },
+    "checkpoint": null,
+    "device": "cuda:0",
+    "environment": "Gridworld",
+    "environment_settings": {
+      "goal_reward": 10.0,
+      "hazard_penalty": -5.0,
+      "horizon": 12,
+      "layout": [
+        ".....",
+        "..#..",
+        "..#..",
+        ".....",
+        "SHHHG"
+      ],
+      "slip": 0.2,
+      "step_reward": -1.0
+    },
+    "evaluation": {
+      "action_seed": null,
+      "cap": 12,
+      "mode": "stochastic"
+    },
+    "label": "Safe Route fixture; no training",
+    "selection": "All declared evaluation seeds, in supplied order; no score-based selection.",
+    "snapshot_kind": "frozen_policy",
+    "time_units": "display seconds per discrete transition",
+    "timestep_seconds": 0.25,
+    "train_interactions": null,
+    "training_seed": null,
+    "versions": {
+      "numpy": "2.4.6",
+      "python": "3.11.15",
+      "torch": "2.15.0+cu132"
+    }
+  },
+  "timing": "Presentation delay per evaluation prefix; fixed policy, not training.",
+  "export_versions": {
+    "python": "3.11.15",
+    "pillow": "13.0.0",
+    "matplotlib": "3.11.2"
+  },
+  "gif_sha256": "0d606527e52cee24a0b13a75e608de55f16ebbe8db698949df5f068dd2570dd8",
+  "size": [
+    760,
+    440
+  ],
+  "frame_durations_ms": [
+    1000,
+    1000,
+    1000,
+    1000
+  ],
+  "selected_frames": 4,
+  "encoded_frames": 4,
+  "encoded_duration_ms": 4000
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "file": "cartpole-full_return-30000.gif",
+  "clock": "episode",
+  "recording_sha256": "c9b8caa269bc0917b449784397045b46cd0feecf1ec8410571e71e64c5122631",
+  "episode": 0,
+  "evaluation_seed": 2000000000,
+  "return_": 38.0,
+  "outcome": "physical_termination",
+  "terminated": true,
+  "truncated": false,
+  "episode_steps": 38,
+  "episode_seconds": 0.76,
+  "stride": 4,
+  "speed": 1.0,
+  "hold_ms": 400,
+  "selected_steps": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    38
+  ],
+  "timing": "Episode time / speed; nearest10ms GIF delays; explicit final-state hold.",
+  "metadata": {
+    "algorithm": "full_return",
+    "algorithm_settings": {
+      "actor_lr": 0.003,
+      "advantage_normalization": false,
+      "budget": 30000,
+      "critic_epochs": 5,
+      "critic_lr": 0.003,
+      "device": "cuda",
+      "entropy_coefficient": 0.0,
+      "episodes_per_batch": 8,
+      "eval_episodes": 5,
+      "eval_interval": 5000,
+      "evaluation_greedy": false,
+      "gae_lambda": 0.95,
+      "gamma": 0.99,
+      "max_grad_norm": 10.0,
+      "mode": "full_return",
+      "n_steps": 5,
+      "rollout_length": 32,
+      "seed": 0,
+      "threads": 1
+    },
+    "capture_notes": [
+      "Legacy CartPole rewards reconstructed from default +1 rule; total verified."
+    ],
+    "checkpoint": "full_return/seed0/checkpoints/step00030000.pt",
+    "environment": "CartPole-v1",
+    "environment_settings": {
+      "default_physics": true,
+      "default_rewards": true
+    },
+    "evaluation": {
+      "action_seed": 900000000,
+      "cap": 500,
+      "mode": "stochastic"
+    },
+    "label": "Full return",
+    "selection": "First two evaluation episodes for every seed, method and saved stage; no best-case selection",
+    "snapshot_kind": "checkpoint",
+    "sources": {
+      "run_metrics": {
+        "file": "full_return/seed0/metrics.json",
+        "sha256": "7c92ce0191a5699620879e314f99b62fbae5970dfabfb12fa53e0d33ec755083"
+      },
+      "trajectory_cache": {
+        "file": "trajectories.json",
+        "sha256": "f9efea515a6dab892fcba4fae4d9a87fd358b09eaecd91de6d1082c3292b772e"
+      }
+    },
+    "timestep_seconds": 0.02,
+    "train_interactions": 30000,
+    "training_conventions": {
+      "actor_weights": "outer gamma**original_episode_t; mean of complete episode sums",
+      "evaluation": "separate stochastic/greedy undiscounted return capped at500",
+      "training": "discounted return to physical termination; no external TimeLimit"
+    },
+    "training_seed": 0,
+    "update_counts": {
+      "actor_updates": 72,
+      "cycles": 72
+    },
+    "versions": {
+      "cuda": "13.2",
+      "gymnasium": "1.4.0",
+      "numpy": "2.4.6",
+      "python": "3.11.15",
+      "torch": "2.15.0+cu132"
+    }
+  },
+  "export_versions": {
+    "python": "3.11.15",
+    "pillow": "13.0.0",
+    "matplotlib": "3.11.2"
+  },
+  "gif_sha256": "7bcdfe36f805668de430522bf197bca7d861b81f036d1d176b312d788fefcb7d",
+  "size": [
+    480,
+    320
+  ],
+  "frame_durations_ms": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    40,
+    400
+  ],
+  "selected_frames": 11,
+  "encoded_frames": 11,
+  "encoded_duration_ms": 1160
+}
