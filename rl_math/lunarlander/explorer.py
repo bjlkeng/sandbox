@@ -9,17 +9,23 @@ from lunarlander.evaluation import evaluate
 from lunarlander.report import METHODS
 
 
-def capture_actor(actor, evaluation, examples=2):
+def capture_actor(actor, evaluation, examples=2, *, include_observations=False):
     """Replay ALL evaluation streams so GPU batch shapes match the original.
 
     Keep the first two predetermined episodes; other streams are still stepped
     and sampled, preserving the exact inference batches used during training.
+    include_observations also retains actual rewards/flags and state vectors;
+    its default leaves the historical explorer payload unchanged.
     """
     traces=[dict(environment_seed=seed,poses=[],actions=[],cumulative_rewards=[0.])
             for seed in evaluation['seeds'][:examples]]
     def observer(i,env,action,reward,info):
         if i>=len(traces):return
         trace=traces[i];raw=env.unwrapped;bodies=[raw.lander,*raw.legs]
+        if include_observations:
+            trace.setdefault('observations',[]).append(info['observation'])
+            trace['terminated'],trace['truncated']=info['terminated'],info['truncated']
+            if action is not None:trace.setdefault('rewards',[]).append(float(reward))
         if action is None:
             trace['vertices']=[[[float(x),float(y)] for x,y in body.fixtures[0].shape.vertices] for body in bodies]
             trace['terrain']=[[float(x),float(y)] for poly in raw.sky_polys for x,y in poly[:2]]

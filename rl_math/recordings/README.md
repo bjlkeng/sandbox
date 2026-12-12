@@ -47,5 +47,32 @@ uv sync --locked --extra lander
 uv run --locked --extra lander python -m unittest discover -s tests -p 'test_recordings*.py' -v
 ```
 
-The following stack layers add environment adapters, Gridworld aggregate
-overlays, and the export CLI/final worked examples. No existing study is retrained.
+## Physical-task adapters
+
+`recordings.physical.from_explorer` imports an existing explorer trajectory
+snapshot with its original run metadata. It checks selection indices, reset
+seeds, checkpoint/stage, saved returns, lengths and Lunar outcomes. The shared
+renderer draws recorded CartPole observations or Lunar body/leg poses; export
+does not use Gymnasium, policy weights or new physics. GIF sidecars also retain
+the snapshot's full settings/provenance metadata. The camera uses the original
+physical viewport; geometry outside it is clipped, not relocated to fake a landing.
+
+Legacy CartPole records omit individual rewards: the default +1-per-transition
+rule is checked against the saved total. Legacy Lunar captures omit observation
+vectors and retain cumulative rewards; their differences supply rewards and
+missing observations stay `None`. Effective ending flags are derived from the
+saved outcome with termination precedence; simultaneous raw flags were not
+stored. These limitations are explicit in `capture_notes`, not reconstructed
+from guessed dynamics. Geometry, original cumulative totals and outcomes remain.
+
+For new capture, `capture_checkpoint(root, environment, method, training_seed,
+stage, device=...)` loads a genuine saved snapshot and replays its original
+stochastic evaluation. It retains actual observations/rewards/flags. Lunar
+replays all original streams for identical GPU batch shapes; CartPole retains
+the first two episodes of its sequential private stream. The extra evaluation
+cost is recorded; no fitting or training occurs. The original device and exact
+saved evaluation matches are required. Constructor randomness is restored, so
+capture does not consume the caller's global Torch RNG.
+
+The next layers add Gridworld aggregate overlays and the export CLI/final
+worked examples. Existing experiment outputs remain preserved.

@@ -72,6 +72,7 @@ def export_gif(record, renderer, path, *, episode=0, width=480, height=320,
         speed=speed, hold_ms=durations[-1], selected_steps=indices, frame_durations_ms=durations,
         selected_frames=len(indices), encoded_frames=encoded_count, encoded_duration_ms=encoded_duration,
         timing='Episode time / speed; nearest10ms GIF delays; explicit final-state hold.')
+    manifest['metadata'] = record.metadata
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('xb') as handle:
         handle.write(payload)
