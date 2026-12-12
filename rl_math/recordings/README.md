@@ -74,5 +74,37 @@ cost is recorded; no fitting or training occurs. The original device and exact
 saved evaluation matches are required. Constructor randomness is restored, so
 capture does not consume the caller's global Torch RNG.
 
-The next layers add Gridworld aggregate overlays and the export CLI/final
-worked examples. Existing experiment outputs remain preserved.
+## Gridworld and aggregate clocks
+
+`recordings.gridworld.capture_gridworld` snapshots an existing fixed policy,
+seeded episodes, exact values and all four action probabilities at a declared
+remaining horizon. It performs no optimization. Callers may attach genuine
+checkpoint metadata for a trained snapshot; hand-chosen fixtures have no
+training-interaction count. Gridworld seconds per step are a display convention,
+not a continuous physics clock. States include cell AND remaining time.
+
+`render_episode` draws one actual path. `export_aggregate` animates prefixes of
+evaluation episodes for a fixed policy, explicitly **not training progress**.
+Visitation at remaining horizon h is divided by ALL episodes in the prefix;
+episodes ending before h contribute zero mass and are counted separately.
+This avoids inventing absorbing paths or silently renormalizing to survivors.
+Values/arrows stay at the saved h, independent of each episode's current time.
+
+`recordings.progress.export_progress` accepts algorithm groups of saved
+checkpoint recordings. It requires exactly matched training interactions,
+environment/settings, training/evaluation seeds, evaluation mode/cap and horizon.
+Missing stages fail rather than being silently dropped or interpolated. Frozen
+fixtures cannot be labeled as training history.
+
+Physical-task overlays pool recorded decision states, excluding terminal states,
+into fixed-bin occupancy distributions: angle/angular velocity for CartPole,
+lander x/height for Lunar. Longer episodes contribute more states, as labeled.
+Gridworld uses one fixed-horizon cell distribution divided by all episodes.
+The common color scale/bins are fixed across algorithms and checkpoints. Return
+dots are individual selected examples and bars are means; these small examples
+are not the original full five-seed comparison or confidence intervals.
+
+Both progress modes reuse the same GIF encoder, preserve their real stage/count
+lists and source hashes in sidecars, and label presentation delay separately
+from episode time and training wall time. The final layer adds the CLI and
+worked notebook/gallery. Existing experiment outputs remain preserved.
