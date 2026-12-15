@@ -32,6 +32,10 @@ The [revised setup report](figures/lunarlander/REVISED.md) compares longer
 planning horizons, PPO rate decay and smaller MC packets with the preserved
 original study; every revised figure states its settings.
 
+The [blog-ready interactive figures](figures/recordings/blog/README.md) provide
+separate CartPole/Lunar learning curves, checkpoint hover values, four-stage
+episode playback, and copy-ready rst iframe embeds.
+
 The [recordings notebook](notebooks/04_recordings.ipynb) replays portable saved
 Gridworld, CartPole and LunarLander examples without training. See the
 [recording/export CLI](recordings/README.md) and

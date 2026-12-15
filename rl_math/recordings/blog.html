@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__ — learning curves and episodes</title>
+<style>
+:root{font-family:var(--font-sans,system-ui,sans-serif);color:var(--foreground,#18212d);--ink:var(--foreground,#18212d);--line:var(--border,#d9dfe6);--subtle:var(--muted-foreground,#536174);--paper:var(--card,#fff)}
+*{box-sizing:border-box}body{margin:0}button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius,6px);padding:7px 10px;min-height:36px}button{cursor:pointer}button[aria-selected=true]{border-color:var(--primary,#3369a5);box-shadow:inset 0 -2px var(--primary,#3369a5)}.tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 8px}.tabs strong{font-size:15px;margin-right:auto}.tabs button{font-size:13px}.small{font-size:12px;color:var(--subtle);line-height:1.45}p{margin:8px 0}.plot{position:relative}#chart{display:block;width:100%;height:350px;touch-action:pan-y;outline-offset:-2px}.legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12px}.legend span{display:flex;gap:5px;align-items:center}.swatch{width:18px;height:3px;display:inline-block}.plot-options{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0;font-size:12px}.plot-options label{white-space:nowrap}.tip{position:absolute;z-index:2;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius,7px);font-size:12px;box-shadow:0 3px 15px #0002;pointer-events:none;max-width:240px}.tip table{border-spacing:0 3px}.tip td:last-child{text-align:right;padding-left:12px;font-variant-numeric:tabular-nums}.tip strong{display:block;margin-bottom:4px}.controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:8px}.controls label{display:grid;gap:4px;font-size:12px;flex:1;min-width:130px}.controls select{width:100%;min-width:0}.scene{position:relative;max-width:720px;margin:auto}#episode{display:block;width:100%;height:auto;background:#f8fafc;border-radius:var(--radius,6px)}#ending{position:absolute;left:3%;right:3%;bottom:5%;padding:13px 12px;border:2px solid;border-radius:8px;font-size:clamp(14px,2.5vw,20px);font-weight:700;text-align:center;box-shadow:0 3px 15px #0003}#ending.success{background:#e6f5ec;color:#175833;border-color:#23824a}#ending.failure{background:#fff0ed;color:#912c1d;border-color:#c74832}#ending.incomplete{background:#fff5d8;color:#6a4c00;border-color:#ab7c00}.playback{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:7px 0;font-size:12px}.playback input{flex:1;min-width:90px}.playback button{font-size:12px}#episode-status{font-variant-numeric:tabular-nums}details{margin:9px 0;font-size:12px}summary{cursor:pointer;color:var(--subtle)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}#setup{padding:12px;background:var(--secondary,#f5f7f9);border-radius:var(--radius,6px)}[hidden]{display:none!important}#chart text{fill:var(--ink);font-family:inherit}#chart .grid{stroke:var(--line)}
+@media(max-width:440px){#chart{height:310px}.tabs strong{width:100%}.tip{font-size:11px;padding:7px;max-width:220px}.legend{gap:5px 10px}}
+</style>
+<div class="tabs" role="tablist" aria-label="Figure view"><strong>__TITLE__</strong><button id="curve-tab" role="tab" aria-controls="curve-view" aria-selected="true">Learning curve</button><button id="episode-tab" role="tab" aria-controls="episode-view" aria-selected="false">Episode time</button></div>
+<section id="curve-view" role="tabpanel" aria-labelledby="curve-tab">
+<div class="plot"><svg id="chart" role="img" tabindex="0" aria-label="Algorithm learning curves. Hover, tap, or use arrow keys to inspect checkpoint values."></svg><div id="tooltip" class="tip" hidden></div></div>
+<div id="legend" class="legend"></div>
+<div class="plot-options"><span id="chart-summary" class="small"></span><label><input id="spread" type="checkbox"> Show seed SD</label></div>
+<p id="chart-help" class="small">Hover or tap to inspect all curves at the nearest saved checkpoint. Arrow keys also move between points.</p>
+</section>
+<section id="episode-view" role="tabpanel" aria-labelledby="episode-tab" hidden>
+<div class="controls"><label>Algorithm<select id="algorithm"></select></label><label>Training snapshot<select id="snapshot"></select></label></div>
+<div class="scene"><canvas id="episode" width="720" height="360" aria-label="Saved evaluation episode"></canvas><div id="ending" role="status" hidden></div></div>
+<div class="playback"><button id="play">Pause</button><button id="restart">Restart</button><input id="scrub" type="range" min="0" value="0" step="1" aria-label="Episode step"><span id="episode-status"></span></div>
+<p id="episode-note" class="small"></p>
+</section>
+<p id="brief" class="small"></p>
+<details><summary>Setup, selection and source data</summary><div id="setup"><p id="selection"></p><p id="spread-note"></p><pre id="settings"></pre><details><summary>Source hashes</summary><pre id="sources"></pre></details></div></details>
+<script id="study-data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const study=JSON.parse(document.getElementById('study-data').textContent);
+const $=id=>document.getElementById(id),methods=Object.keys(study.methods),svgNS='http://www.w3.org/2000/svg';
+const fmt=n=>n.toLocaleString(undefined,{maximumFractionDigits:1});
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=$('chart');let hover=-1,plot={};
+function element(tag,attrs={},text){const e=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!==undefined)e.textContent=text;svg.append(e);return e;}
+function linePath(values,x,y){return values.map((v,i)=>(i?'L':'M')+x(study.stages[i])+','+y(v)).join(' ');}
+function drawChart(){
+ if(!svg.clientWidth||!svg.clientHeight)return;
+ const w=Math.max(280,svg.clientWidth),h=svg.clientHeight,left=49,right=w-13,top=22,bottom=h-43;
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.replaceChildren();
+ const all=methods.flatMap(k=>study.methods[k].curve.mean.flatMap((v,i)=>[v-study.methods[k].curve.sd[i],v+study.methods[k].curve.sd[i]]));
+ const lo=Math.min(0,...all),hi=Math.max(...all),pad=Math.max(10,(hi-lo)*.05);
+ const ymin=study.environment==='CartPole-v1'?0:Math.floor((lo-pad)/100)*100,ymax=Math.ceil((hi+pad)/100)*100,x=n=>left+n/study.stages.at(-1)*(right-left),y=v=>bottom-(v-ymin)/(ymax-ymin)*(bottom-top);
+ plot={left,right,top,bottom,x,y};
+ const clip=element('clipPath',{id:'plot-bounds'}),rect=document.createElementNS(svgNS,'rect');
+ Object.entries({x:left,y:top,width:right-left,height:bottom-top}).forEach(([k,v])=>rect.setAttribute(k,v));clip.append(rect);
+ for(let v=ymin;v<=ymax;v+=100){
+  const yy=y(v);element('line',{x1:left,x2:right,y1:yy,y2:yy,class:'grid','stroke-width':1});element('text',{x:left-7,y:yy+4,'text-anchor':'end','font-size':11},fmt(v));
+ }
+ const ticks=[0,1,2,3,4].map(i=>study.stages.at(-1)*i/4);
+ ticks.forEach(v=>element('text',{x:x(v),y:bottom+19,'text-anchor':v===0?'start':v===ticks.at(-1)?'end':'middle','font-size':11},v>=1000000?fmt(v/1000000)+'M':v>=1000?fmt(v/1000)+'k':fmt(v)));
+ element('text',{x:(left+right)/2,y:h-5,'text-anchor':'middle','font-size':12},'Training interactions (evaluation extra)');
+ element('text',{x:13,y:(top+bottom)/2,transform:`rotate(-90 13 ${(top+bottom)/2})`,'text-anchor':'middle','font-size':11},'Evaluation return');
+ if(study.environment==='CartPole-v1')element('line',{x1:left,x2:right,y1:y(500),y2:y(500),stroke:'#6b7280','stroke-dasharray':'3 4'});
+ methods.forEach(k=>{
+  const m=study.methods[k],c=m.curve;
+  if($('spread').checked){const high=c.mean.map((v,i)=>[x(study.stages[i]),y(v+c.sd[i])]);const low=c.mean.map((v,i)=>[x(study.stages[i]),y(v-c.sd[i])]).reverse();element('polygon',{points:[...high,...low].map(p=>p.join(',')).join(' '),fill:m.color,opacity:.10,'clip-path':'url(#plot-bounds)'});}
+  element('path',{d:linePath(c.mean,x,y),fill:'none',stroke:m.color,'stroke-width':2.3,'stroke-linejoin':'round'});
+  c.mean.forEach((v,i)=>element('circle',{cx:x(study.stages[i]),cy:y(v),r:2.5,fill:m.color}));
+ });
+ element('line',{id:'crosshair',x1:0,x2:0,y1:top,y2:bottom,stroke:'var(--ink)','stroke-dasharray':'3 3',visibility:'hidden'});
+ methods.forEach(k=>element('circle',{id:'dot-'+k,cx:0,cy:0,r:5,fill:study.methods[k].color,stroke:'var(--paper)','stroke-width':2,visibility:'hidden'}));
+ if(hover>=0)showPoint(hover);
+}
+function showPoint(index){
+ hover=index;const stage=study.stages[index],x=plot.x(stage),cross=$('crosshair');cross.setAttribute('x1',x);cross.setAttribute('x2',x);cross.setAttribute('visibility','visible');
+ methods.forEach(k=>{const dot=$('dot-'+k);dot.setAttribute('cx',x);dot.setAttribute('cy',plot.y(study.methods[k].curve.mean[index]));dot.setAttribute('visibility','visible');});
+ $('tooltip').innerHTML=`<strong>${fmt(stage)} interactions</strong><table>${methods.map(k=>{const m=study.methods[k];return `<tr><td>${escapeHTML(m.label)}</td><td>${fmt(m.curve.mean[index])} ± ${fmt(m.curve.sd[index])}</td></tr>`}).join('')}</table><span class="small">Mean ± seed SD; not a CI</span>`;
+ $('tooltip').hidden=false;
+ const tipWidth=$('tooltip').offsetWidth;
+ $('tooltip').style.left=Math.max(0,Math.min(svg.clientWidth-tipWidth,x+12))+'px';$('tooltip').style.top='25px';
+}
+function pointFromEvent(event){const r=svg.getBoundingClientRect(),px=Math.max(plot.left,Math.min(plot.right,event.clientX-r.left));let best=0;study.stages.forEach((s,i)=>{if(Math.abs(plot.x(s)-px)<Math.abs(plot.x(study.stages[best])-px))best=i;});showPoint(best);}
+svg.addEventListener('pointermove',pointFromEvent);svg.addEventListener('pointerdown',pointFromEvent);
+svg.addEventListener('pointerleave',event=>{if(event.pointerType==='touch')return;$('tooltip').hidden=true;$('crosshair').setAttribute('visibility','hidden');methods.forEach(k=>$('dot-'+k).setAttribute('visibility','hidden'));hover=-1;});
+svg.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();showPoint(event.key==='Home'?0:event.key==='End'?study.stages.length-1:Math.max(0,Math.min(study.stages.length-1,(hover<0?0:hover)+(event.key==='ArrowRight'?1:-1))));}});
+$('spread').addEventListener('change',drawChart);new ResizeObserver(drawChart).observe(svg);
+methods.forEach(k=>{const m=study.methods[k],item=document.createElement('span'),swatch=document.createElement('i');swatch.className='swatch';swatch.style.background=m.color;item.append(swatch,document.createTextNode(m.label));$('legend').append(item);});
+const count=study.training_seeds.length,evals=study.methods[methods[0]].curve.evaluation_episodes;
+$('chart-summary').textContent=`${count} training seeds × ${evals} fixed stochastic evaluations; lines = mean across seeds.`;
+$('selection').textContent=study.selection;$('spread-note').textContent=study.spread;
+$('settings').textContent=JSON.stringify(Object.fromEntries(methods.map(k=>[study.methods[k].label,{settings:study.methods[k].settings,architecture:study.methods[k].architecture,conventions:study.methods[k].conventions,capture_notes:study.methods[k].capture_notes}])),null,2);
+$('sources').textContent=JSON.stringify(study.sources,null,2);
+$('brief').textContent=study.environment==='CartPole-v1'?'CartPole 30k-interaction demonstration: γ=.99; separate 64/64-tanh networks; evaluation cap 500. Full settings and unequal optimizer work are recorded below.':'Revised Lunar: γ=.999; GAE/PPO λ=.98; MC 4 complete episodes; GAE 16×128; PPO 16×1024, 4 epochs, minibatch 64, actor LR .0003→0, entropy .01. Physical landing is separate from the 200-return reference.';
+// Playback uses recorded coordinates and rewards only; no policy or physics.
+methods.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=study.methods[k].label;$('algorithm').append(o);});
+['Initial','Early','Middle','Final'].forEach((label,i)=>{const o=document.createElement('option');o.value=study.snapshots[i];o.textContent=label+' · '+fmt(study.snapshots[i])+' interactions';$('snapshot').append(o);});
+const playback={example:0,elapsed:0,hold:0,frame:0,phase:'playing',paused:matchMedia('(prefers-reduced-motion: reduce)').matches,last:null};
+let active='curve';const context=$('episode').getContext('2d');
+function current(){return study.methods[$('algorithm').value].episodes[$('snapshot').value][playback.example];}
+function resetExample(index=0){playback.example=index;playback.elapsed=0;playback.hold=0;playback.frame=0;playback.phase='playing';playback.last=null;$('scrub').max=current().length;drawEpisode();}
+function polygon(points,fill,stroke){const c=context;c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.stroke();}}
+function drawEpisode(){
+ const e=current(),i=playback.frame,c=context,w=720,h=360;c.clearRect(0,0,w,h);
+ if(study.environment==='CartPole-v1'){
+  c.fillStyle='#f8fafc';c.fillRect(0,0,w,h);const [position,angle]=e.states[i],x=w/2+position/2.4*(w*.43),ground=h*.70;
+  c.strokeStyle='#6b7280';c.lineWidth=2;c.beginPath();c.moveTo(8,ground);c.lineTo(w-8,ground);c.stroke();
+  c.fillStyle='#4477aa';c.fillRect(x-27,ground-29,54,25);c.fillStyle='#1e293b';[x-17,x+17].forEach(wx=>{c.beginPath();c.arc(wx,ground-3,5,0,Math.PI*2);c.fill();});
+  const pivot=ground-26;c.strokeStyle='#ca8a37';c.lineWidth=10;c.lineCap='round';c.beginPath();c.moveTo(x,pivot);c.lineTo(x+Math.sin(angle)*145,pivot-Math.cos(angle)*145);c.stroke();c.lineCap='butt';
+ }else{
+  c.fillStyle='#101b2c';c.fillRect(0,0,w,h);const g=e.geometry,poses=e.states[i],scale=27,ox=90,oy=360;
+  c.save();c.beginPath();c.rect(ox,0,20*scale,h);c.clip();
+  const point=(x,y)=>[ox+x*scale,oy-y*scale];polygon([point(0,0),...g.terrain.map(p=>point(...p)),point(20,0)],'#526073');
+  const [a,b,ground]=g.pad;[a,b].forEach(x=>{const [px,py]=point(x,ground);c.strokeStyle='#b9d7c5';c.lineWidth=2;c.beginPath();c.moveTo(px,py);c.lineTo(px,py-17);c.stroke();polygon([[px,py-17],[px+10,py-12],[px,py-8]],'#b9d7c5');});
+  const transform=(body,v)=>{const [x,y,angle]=poses.slice(body*3,body*3+3);return point(x+Math.cos(angle)*v[0]-Math.sin(angle)*v[1],y+Math.sin(angle)*v[0]+Math.cos(angle)*v[1]);};
+  if(i<e.length&&e.actions[i]===2)polygon([[0,-.3],[-.14,-1.05],[.14,-.65]].map(v=>transform(0,v)),'#ffb54d');
+  g.vertices.forEach((vertices,body)=>polygon(vertices.map(v=>transform(body,v)),body?'#9babbc':'#d6deea','#ee7733'));
+  c.restore();
+  if(poses[1]>13.333){c.fillStyle='white';c.font='14px system-ui';c.fillText('Lander above viewport ↑',16,24);}
+ }
+ const ended=i===e.length;$('ending').hidden=!ended;$('ending').textContent=e.ending;
+ $('ending').className=e.success?'success':(e.outcome==='timeout'||(!e.terminated&&e.length<e.cap))?'incomplete':'failure';
+ const reward=study.environment==='CartPole-v1'?i:e.geometry.cumulative_rewards[i];
+ $('episode-status').textContent=`${i}/${e.cap} steps · ${(i*study.timestep_seconds).toFixed(2)}s · return ${fmt(reward)}`;
+ $('episode-note').textContent=`Example ${playback.example+1}/2 · training seed 0 · evaluation seed ${e.seed}. ${ended?'Ending shown for 1 second before the next example.':'Saved stochastic episode at 1×.'} ${study.environment==='CartPole-v1'?'Success = reaches the 500-step cap.':'Success = recorded physical landing, which can end before the cap.'}`;
+ $('scrub').value=i;$('play').textContent=playback.paused?'Play':'Pause';
+}
+function advance(milliseconds){
+ if(playback.paused)return;
+ if(playback.phase==='ending'){
+  playback.hold+=milliseconds;
+  if(playback.hold>=study.ending_hold_ms)resetExample((playback.example+1)%2);
+ }else{
+  playback.elapsed+=milliseconds;const e=current();playback.frame=Math.min(e.length,Math.floor(playback.elapsed/(study.timestep_seconds*1000)));
+  if(playback.frame===e.length){playback.phase='ending';playback.hold=0;}
+ }
+ drawEpisode();
+}
+function tick(now){if(active==='episode'&&!document.hidden){if(playback.last!==null)advance(Math.min(now-playback.last,100));playback.last=now;}else playback.last=null;requestAnimationFrame(tick);}
+$('algorithm').addEventListener('change',()=>resetExample());$('snapshot').addEventListener('change',()=>resetExample());
+$('play').addEventListener('click',()=>{playback.paused=!playback.paused;playback.last=null;drawEpisode();});$('restart').addEventListener('click',()=>resetExample());
+$('scrub').addEventListener('input',()=>{playback.paused=true;playback.frame=+$('scrub').value;playback.elapsed=playback.frame*study.timestep_seconds*1000;playback.phase=playback.frame===current().length?'ending':'playing';playback.hold=0;drawEpisode();});
+function selectView(view){active=view;['curve','episode'].forEach(k=>{$(k+'-view').hidden=k!==view;$(k+'-tab').setAttribute('aria-selected',String(k===view));});playback.last=null;if(view==='curve')drawChart();else drawEpisode();}
+$('curve-tab').onclick=()=>selectView('curve');$('episode-tab').onclick=()=>selectView('episode');
+resetExample();requestAnimationFrame(tick);drawChart();
+</script></html>

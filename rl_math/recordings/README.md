@@ -165,3 +165,12 @@ The selected publication subset and final worked notebook are documented in
 `figures/recordings/README.md`. Export sidecars record Python/Pillow/Matplotlib
 versions in addition to the original environment versions. Reproducibility is
 for the same renderer/options/software, not across rendering-library versions.
+
+
+## Blog figures
+
+`python -m recordings.blog` builds separate self-contained CartPole/Lunar pages
+from the saved studies: full multi-seed learning curves with synchronized hover,
+four genuine episode snapshots, explicit outcomes and a1000ms ending hold.
+See `figures/recordings/blog/README.md` for exact build/test commands and the
+copy-ready `embed.rst` matched to the post’s static-file mapping.
